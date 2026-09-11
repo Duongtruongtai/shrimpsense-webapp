@@ -1,0 +1,15 @@
+{
+  "num_instances": 4580,
+  "area_normalized_mean": 0.005792252703286832,
+  "area_normalized_std": 0.002181960399907807,
+  "tertile_small_max": 0.004919208180596907,
+  "tertile_medium_max": 0.006256771336142969,
+  "percentiles": {
+    "10": 0.00345908583758589,
+    "25": 0.004523319169115992,
+    "50": 0.005576181239570724,
+    "75": 0.006674649339166873,
+    "90": 0.008158773489733678
+  },
+  "note": "area la dien tich chuan hoa (ti le tren tong dien tich anh patch 640x640)"
+}

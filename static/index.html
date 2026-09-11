@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShrimpSense — Đếm tôm giống</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <span class="topbar-title">Đếm tôm giống</span>
+    </header>
+
+    <main class="content">
+      <section id="upload-section" class="card">
+        <h2>Ảnh tôm giống</h2>
+        <div id="drop-zone" class="drop-zone">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div class="drop-zone-hint">
+            <span class="icon">📷</span>
+            <p>Nhấn để chọn ảnh, hoặc kéo-thả ảnh vào đây</p>
+          </div>
+          <img id="preview-img" class="preview-img" hidden />
+        </div>
+
+        <div class="samples-row">
+          <span class="samples-label">Hoặc thử ảnh mẫu:</span>
+          <div id="samples-list" class="samples-list"></div>
+        </div>
+
+        <div class="field-row">
+          <label for="model-select">Mô hình</label>
+          <select id="model-select">
+            <option value="yolo11n" selected>YOLOv11n (nhẹ hơn, khuyến nghị)</option>
+            <option value="yolov8n">YOLOv8n</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="conf-slider">Ngưỡng tin cậy: <span id="conf-value">0.25</span></label>
+          <input id="conf-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.25" />
+        </div>
+
+        <button id="detect-btn" class="btn-primary" disabled>Đếm tôm giống</button>
+        <p id="error-msg" class="error-msg" hidden></p>
+      </section>
+
+      <section id="result-section" class="card" hidden>
+        <h2>Kết quả đếm</h2>
+        <img id="result-img" class="result-img" />
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Tổng số (con)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-mean">0</div>
+            <div class="stat-label">Kích thước TB (px)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-cv">0%</div>
+            <div class="stat-label">Hệ số biến thiên (CV)</div>
+          </div>
+        </div>
+
+        <h3>Phân loại kích thước tương đối</h3>
+        <div class="size-breakdown">
+          <div class="size-row size-small">
+            <span class="dot"></span><span class="size-name">Nhỏ</span>
+            <span class="size-count" id="count-nho">0</span>
+            <span class="size-pct" id="pct-nho">0%</span>
+          </div>
+          <div class="size-row size-medium">
+            <span class="dot"></span><span class="size-name">Vừa</span>
+            <span class="size-count" id="count-vua">0</span>
+            <span class="size-pct" id="pct-vua">0%</span>
+          </div>
+          <div class="size-row size-large">
+            <span class="dot"></span><span class="size-name">Lớn</span>
+            <span class="size-count" id="count-lon">0</span>
+            <span class="size-pct" id="pct-lon">0%</span>
+          </div>
+        </div>
+
+        <h3>Biểu đồ phân bố kích thước (px)</h3>
+        <canvas id="hist-chart" height="180"></canvas>
+        <p class="note">
+          * Kích thước tính bằng cạnh tương đương (√diện tích khung bao) theo pixel, KHÔNG quy đổi ra
+          mm/mg vì ảnh chưa có hiệu chỉnh khoảng cách camera thực tế. Đây là phân loại tương đối trong
+          phạm vi ảnh đang xét, dùng để tham khảo độ đồng đều của lô tôm giống.
+        </p>
+
+        <button id="reset-btn" class="btn-secondary">Đếm ảnh khác</button>
+      </section>
+
+      <section id="loading-section" class="card" hidden>
+        <div class="spinner"></div>
+        <p>Đang nhận diện…</p>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <span>ShrimpSense — đồ án nghiên cứu YOLOv8/YOLOv11 cho đếm &amp; phân loại kích thước tôm giống</span>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
