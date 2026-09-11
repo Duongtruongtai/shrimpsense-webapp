@@ -26,7 +26,39 @@ uvicorn app.main:app --reload --port 8000
 Mở trình duyệt: http://localhost:8000
 
 Có 3 ảnh mẫu có sẵn trong `sample_images/` để bấm thử ngay mà không cần
-ảnh riêng.
+ảnh riêng. Trên máy tính, nút "Chụp ảnh" sẽ mở webcam (nếu trình duyệt
+hỗ trợ); nút "Chọn từ thư viện" mở hộp thoại chọn file như bình thường.
+
+## Dùng camera điện thoại để chụp và phân tích trực tiếp
+
+Web app đã hỗ trợ mở thẳng camera sau của điện thoại khi bấm nút "📷 Chụp
+ảnh" (dùng thuộc tính `capture="environment"` của HTML, được hầu hết
+trình duyệt di động — Chrome/Safari trên Android/iOS — hỗ trợ sẵn, không
+cần cài app riêng).
+
+Để điện thoại truy cập được server đang chạy trên máy tính (cùng mạng
+WiFi):
+
+```bash
+# Chạy server, mở cho toàn mạng LAN thay vì chỉ localhost
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Sau đó tìm địa chỉ IP LAN của máy tính (Windows: `ipconfig`, tìm dòng
+"IPv4 Address", thường dạng `192.168.x.x`), rồi trên điện thoại (đã kết
+nối **cùng WiFi** với máy tính) mở trình duyệt và truy cập:
+
+```
+http://<IP-máy-tính>:8000
+```
+
+Ví dụ: `http://192.168.1.63:8000` (IP thực tế của bạn có thể khác, kiểm
+tra lại bằng `ipconfig`).
+
+Nếu muốn truy cập từ điện thoại ở **bất kỳ đâu** (không cùng WiFi), cần
+deploy server lên một dịch vụ public (xem mục "Deploy" bên dưới) — khi
+đó mọi bước chụp ảnh/phân tích đều thực hiện được trực tiếp trên điện
+thoại qua trình duyệt, không cần mở máy tính.
 
 ## Chạy bằng Docker
 

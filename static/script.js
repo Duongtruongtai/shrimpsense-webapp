@@ -1,5 +1,8 @@
 const dropZone = document.getElementById("drop-zone");
-const fileInput = document.getElementById("file-input");
+const cameraInput = document.getElementById("file-input-camera");
+const galleryInput = document.getElementById("file-input-gallery");
+const cameraBtn = document.getElementById("camera-btn");
+const galleryBtn = document.getElementById("gallery-btn");
 const previewImg = document.getElementById("preview-img");
 const dropHint = document.querySelector(".drop-zone-hint");
 const detectBtn = document.getElementById("detect-btn");
@@ -37,9 +40,15 @@ function setPreview(file) {
   [...samplesList.children].forEach((el) => el.classList.remove("selected"));
 }
 
-dropZone.addEventListener("click", () => fileInput.click());
-fileInput.addEventListener("change", () => {
-  if (fileInput.files && fileInput.files[0]) setPreview(fileInput.files[0]);
+cameraBtn.addEventListener("click", () => cameraInput.click());
+galleryBtn.addEventListener("click", () => galleryInput.click());
+dropZone.addEventListener("click", () => galleryInput.click());
+
+cameraInput.addEventListener("change", () => {
+  if (cameraInput.files && cameraInput.files[0]) setPreview(cameraInput.files[0]);
+});
+galleryInput.addEventListener("change", () => {
+  if (galleryInput.files && galleryInput.files[0]) setPreview(galleryInput.files[0]);
 });
 
 ["dragover", "dragenter"].forEach((evt) =>
@@ -132,7 +141,15 @@ function renderResult(data) {
 }
 
 function renderHistogram(values) {
-  const ctx = document.getElementById("hist-chart").getContext("2d");
+  const canvas = document.getElementById("hist-chart");
+  if (typeof Chart === "undefined") {
+    // CDN Chart.js khong tai duoc (vi du mat mang tren dien thoai) - bo qua
+    // bieu do, cac so lieu khac (tong dem, breakdown kich thuoc) van hien thi binh thuong.
+    canvas.hidden = true;
+    return;
+  }
+  canvas.hidden = false;
+  const ctx = canvas.getContext("2d");
   if (histChart) histChart.destroy();
   if (!values || values.length === 0) return;
 
@@ -179,7 +196,8 @@ resetBtn.addEventListener("click", () => {
   previewImg.src = "";
   dropHint.hidden = false;
   detectBtn.disabled = true;
-  fileInput.value = "";
+  cameraInput.value = "";
+  galleryInput.value = "";
   [...samplesList.children].forEach((el) => el.classList.remove("selected"));
   resultSection.hidden = true;
   uploadSection.hidden = false;

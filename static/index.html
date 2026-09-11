@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ShrimpSense — Đếm tôm giống</title>
   <link rel="stylesheet" href="/static/style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
   <div class="phone">
@@ -17,12 +17,23 @@
       <section id="upload-section" class="card">
         <h2>Ảnh tôm giống</h2>
         <div id="drop-zone" class="drop-zone">
-          <input id="file-input" type="file" accept="image/*" hidden />
           <div class="drop-zone-hint">
-            <span class="icon">📷</span>
-            <p>Nhấn để chọn ảnh, hoặc kéo-thả ảnh vào đây</p>
+            <span class="icon">🦐</span>
+            <p>Chụp ảnh hoặc chọn ảnh tôm giống để bắt đầu</p>
           </div>
           <img id="preview-img" class="preview-img" hidden />
+        </div>
+
+        <input id="file-input-camera" type="file" accept="image/*" capture="environment" hidden />
+        <input id="file-input-gallery" type="file" accept="image/*" hidden />
+
+        <div class="capture-buttons">
+          <button type="button" id="camera-btn" class="btn-capture btn-camera">
+            <span class="icon">📷</span> Chụp ảnh
+          </button>
+          <button type="button" id="gallery-btn" class="btn-capture btn-gallery">
+            <span class="icon">🖼️</span> Chọn từ thư viện
+          </button>
         </div>
 
         <div class="samples-row">
