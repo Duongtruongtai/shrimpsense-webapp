@@ -1,11 +1,12 @@
 // ===================== State =====================
 let currentPondId = null;
+let currentPondName = null;
 let currentFile = null;
 let lastResult = null;
 let histChart = null;
 
 // ===================== Navigation =====================
-const screens = ["screen-ponds", "screen-pond-detail", "screen-capture", "screen-loading", "screen-result"];
+const screens = ["screen-capture", "screen-ponds", "screen-pond-detail", "screen-loading", "screen-result"];
 
 function showScreen(id) {
   screens.forEach((s) => {
@@ -15,14 +16,36 @@ function showScreen(id) {
 }
 
 document.querySelectorAll("[data-nav]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.nav;
-    if (target === "back-from-capture") {
-      showScreen(currentPondId ? "screen-pond-detail" : "screen-ponds");
-    } else {
-      showScreen(target);
-    }
-  });
+  btn.addEventListener("click", () => showScreen(btn.dataset.nav));
+});
+
+function goHome() {
+  currentPondId = null;
+  currentPondName = null;
+  updatePondBanner();
+  resetCaptureScreen();
+  showScreen("screen-capture");
+}
+
+document.getElementById("open-ponds-btn").addEventListener("click", async () => {
+  showScreen("screen-ponds");
+  await loadPonds();
+});
+document.getElementById("ponds-back-btn").addEventListener("click", goHome);
+
+function updatePondBanner() {
+  const banner = document.getElementById("capture-pond-banner");
+  if (currentPondId) {
+    document.getElementById("capture-pond-name").textContent = currentPondName;
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+  }
+}
+document.getElementById("capture-pond-clear").addEventListener("click", () => {
+  currentPondId = null;
+  currentPondName = null;
+  updatePondBanner();
 });
 
 // ===================== API helpers =====================
@@ -39,6 +62,16 @@ async function apiJson(url, method, body) {
   });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || "Loi API");
   return res.json();
+}
+
+function escapeHtml(s) {
+  const d = document.createElement("div");
+  d.textContent = s;
+  return d.innerHTML;
+}
+function formatDate(iso) {
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
 }
 
 // ===================== Pond list =====================
@@ -70,16 +103,6 @@ async function loadPonds() {
   });
 }
 
-function escapeHtml(s) {
-  const d = document.createElement("div");
-  d.textContent = s;
-  return d.innerHTML;
-}
-function formatDate(iso) {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
-}
-
 document.getElementById("add-pond-btn").addEventListener("click", () => {
   document.getElementById("new-pond-name").value = "";
   document.getElementById("new-pond-note").value = "";
@@ -97,6 +120,7 @@ document.getElementById("confirm-add-pond").addEventListener("click", async () =
 // ===================== Pond detail / history =====================
 async function openPond(id, name) {
   currentPondId = id;
+  currentPondName = name;
   document.getElementById("pond-detail-title").textContent = name;
   showScreen("screen-pond-detail");
   await loadHistory();
@@ -105,6 +129,7 @@ async function openPond(id, name) {
 async function loadHistory() {
   const data = await apiGet(`/api/ponds/${currentPondId}/history`);
   document.getElementById("pond-detail-title").textContent = data.pond.name;
+  currentPondName = data.pond.name;
   const list = document.getElementById("history-list");
   const empty = document.getElementById("history-empty");
   list.innerHTML = "";
@@ -121,23 +146,40 @@ async function loadHistory() {
         <div class="species">${escapeHtml(r.species_name)}</div>
         <div class="meta">Ngày thả: ${formatDate(r.stocking_date)}${r.ai_count_result ? " · từ ảnh AI" : ""}</div>
       </div>
-      <div class="history-qty">${r.quantity.toLocaleString("vi-VN")} con</div>
+      <div class="history-right">
+        <div class="history-qty">${r.quantity.toLocaleString("vi-VN")} con</div>
+        <button class="history-delete" data-record-id="${r.id}" title="Xóa lần thả này">🗑</button>
+      </div>
     `;
+    card.querySelector(".history-delete").addEventListener("click", (e) => {
+      e.stopPropagation();
+      deleteStockingRecord(r.id);
+    });
     list.appendChild(card);
   });
 }
 
+async function deleteStockingRecord(recordId) {
+  if (!confirm("Xóa lần thả giống này? Chỉ mục này sẽ bị xóa, các lần khác vẫn giữ nguyên.")) return;
+  await fetch(`/api/ponds/${currentPondId}/stocking/${recordId}`, { method: "DELETE" });
+  await loadHistory();
+}
+
 document.getElementById("delete-pond-btn").addEventListener("click", async () => {
   if (!currentPondId) return;
-  if (!confirm("Xóa hồ này và toàn bộ lịch sử thả giống?")) return;
+  if (!confirm("Xóa TOÀN BỘ hồ này và toàn bộ lịch sử thả giống? Hành động này không thể hoàn tác.")) return;
   await fetch(`/api/ponds/${currentPondId}`, { method: "DELETE" });
   currentPondId = null;
+  currentPondName = null;
   showScreen("screen-ponds");
   loadPonds();
 });
 
 document.getElementById("open-capture-btn").addEventListener("click", () => {
+  // currentPondId da duoc set khi mo man hinh chi tiet ho - giu nguyen de
+  // sau khi dem xong, luu lich su se tu dong gan vao dung ho nay.
   resetCaptureScreen();
+  updatePondBanner();
   showScreen("screen-capture");
 });
 
@@ -156,7 +198,6 @@ const detectBtn = document.getElementById("detect-btn");
 const errorMsg = document.getElementById("error-msg");
 const confSlider = document.getElementById("conf-slider");
 const confValue = document.getElementById("conf-value");
-const samplesList = document.getElementById("samples-list");
 
 function showError(msg) {
   errorMsg.textContent = msg;
@@ -177,7 +218,6 @@ function resetCaptureScreen() {
   galleryInput.value = "";
   videoInput.value = "";
   clearError();
-  [...samplesList.children].forEach((el) => el.classList.remove("selected"));
 }
 
 function setPreviewImage(file) {
@@ -189,7 +229,6 @@ function setPreviewImage(file) {
   dropHint.hidden = true;
   detectBtn.disabled = false;
   clearError();
-  [...samplesList.children].forEach((el) => el.classList.remove("selected"));
 }
 
 async function setPreviewFromVideoFile(file) {
@@ -210,7 +249,6 @@ async function setPreviewFromVideoFile(file) {
 function extractFrameFromVideo(videoEl) {
   return new Promise((resolve, reject) => {
     const onReady = () => {
-      // lay khung gan cuoi video (tom da boi vao khung hinh ro nhat thuong o giua/cuoi doan quay)
       const targetTime = Math.max(0, videoEl.duration - 0.3);
       const onSeeked = () => {
         const canvas = document.createElement("canvas");
@@ -247,30 +285,6 @@ videoInput.addEventListener("change", () => {
 confSlider.addEventListener("input", () => {
   confValue.textContent = confSlider.value;
 });
-
-async function loadSamples() {
-  try {
-    const res = await fetch("/api/samples");
-    const data = await res.json();
-    samplesList.innerHTML = "";
-    data.samples.forEach((src) => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.addEventListener("click", async () => {
-        const resp = await fetch(src);
-        const blob = await resp.blob();
-        const file = new File([blob], src.split("/").pop(), { type: blob.type });
-        setPreviewImage(file);
-        [...samplesList.children].forEach((el) => el.classList.remove("selected"));
-        img.classList.add("selected");
-      });
-      samplesList.appendChild(img);
-    });
-  } catch (e) {
-    // khong co mau, bo qua
-  }
-}
-loadSamples();
 
 detectBtn.addEventListener("click", async () => {
   if (!currentFile) return;
@@ -364,11 +378,34 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   showScreen("screen-capture");
 });
 
-document.getElementById("save-history-btn").addEventListener("click", () => {
+// ===================== Save to history =====================
+document.getElementById("save-history-btn").addEventListener("click", async () => {
   if (!lastResult) return;
   document.getElementById("stocking-species").value = "";
   document.getElementById("stocking-quantity").value = lastResult.total_count;
   document.getElementById("stocking-date").value = new Date().toISOString().slice(0, 10);
+
+  const picker = document.getElementById("stocking-pond-picker");
+  if (currentPondId) {
+    picker.hidden = true;
+  } else {
+    picker.hidden = false;
+    const select = document.getElementById("stocking-pond-select");
+    select.innerHTML = "";
+    const data = await apiGet("/api/ponds");
+    data.ponds.forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.name;
+      select.appendChild(opt);
+    });
+    const optNew = document.createElement("option");
+    optNew.value = "__new__";
+    optNew.textContent = "+ Tạo hồ mới…";
+    select.appendChild(optNew);
+    if (!data.ponds.length) select.value = "__new__";
+  }
+
   document.getElementById("modal-save-stocking").hidden = false;
 });
 
@@ -378,7 +415,21 @@ document.getElementById("confirm-save-stocking").addEventListener("click", async
   const stockingDate = document.getElementById("stocking-date").value;
   if (!species || !quantity || !stockingDate) return;
 
-  await apiJson(`/api/ponds/${currentPondId}/stocking`, "POST", {
+  let targetPondId = currentPondId;
+  if (!targetPondId) {
+    const select = document.getElementById("stocking-pond-select");
+    if (select.value === "__new__") {
+      const name = prompt("Tên hồ mới:");
+      if (!name || !name.trim()) return;
+      const pond = await apiJson("/api/ponds", "POST", { name: name.trim() });
+      targetPondId = pond.id;
+    } else {
+      targetPondId = parseInt(select.value, 10);
+    }
+  }
+  if (!targetPondId) return;
+
+  await apiJson(`/api/ponds/${targetPondId}/stocking`, "POST", {
     species_name: species,
     quantity,
     stocking_date: stockingDate,
@@ -387,8 +438,13 @@ document.getElementById("confirm-save-stocking").addEventListener("click", async
       : null,
   });
   document.getElementById("modal-save-stocking").hidden = true;
-  await loadHistory();
-  showScreen("screen-pond-detail");
+
+  if (currentPondId) {
+    await loadHistory();
+    showScreen("screen-pond-detail");
+  } else {
+    goHome();
+  }
 });
 
 // ===================== Modal close =====================
@@ -406,4 +462,4 @@ if ("serviceWorker" in navigator) {
 }
 
 // ===================== Init =====================
-loadPonds();
+// Man hinh mo dau la Chup & Dem (trang chu) - khong can tai gi truoc.

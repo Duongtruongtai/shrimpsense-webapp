@@ -21,25 +21,17 @@ from .core_pipeline import analyze_image
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(APP_DIR)
 STATIC_DIR = os.path.join(ROOT_DIR, "static")
-SAMPLE_DIR = os.path.join(ROOT_DIR, "sample_images")
 
 app = FastAPI(title="ShrimpSense API", description="Dem & phan loai kich thuoc tom giong bang YOLOv11n")
 
 db.init_db()
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/sample_images", StaticFiles(directory=SAMPLE_DIR), name="sample_images")
 
 
 @app.get("/")
 def index():
     return FileResponse(os.path.join(STATIC_DIR, "index.html"))
-
-
-@app.get("/api/samples")
-def list_samples():
-    files = sorted(f for f in os.listdir(SAMPLE_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png")))
-    return {"samples": [f"/sample_images/{f}" for f in files]}
 
 
 @app.post("/api/detect")
