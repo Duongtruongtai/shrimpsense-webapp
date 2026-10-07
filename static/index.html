@@ -2,8 +2,22 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>ShrimpSense — Đếm tôm giống</title>
+
+  <!-- PWA: cho phep "Them vao Man hinh chinh" tren Android (manifest) -->
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#f5820b" />
+
+  <!-- iOS Safari khong doc manifest.json cho hanh vi "Add to Home Screen",
+       can khai bao rieng bang cac meta tag nay de mo nhu app chuan (an
+       thanh dia chi, dung icon rieng, splash mau nen). -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ShrimpSense" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png" />
+
+  <link rel="icon" href="/static/icons/icon-192.png" />
   <link rel="stylesheet" href="/static/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
@@ -99,10 +113,11 @@
         <h3>Biểu đồ phân bố kích thước (px)</h3>
         <canvas id="hist-chart" height="180"></canvas>
         <p class="note">
-          * Kích thước tính bằng cạnh tương đương (√diện tích khung bao) theo pixel, KHÔNG quy đổi ra
-          mm/mg vì ảnh chưa có hiệu chỉnh khoảng cách camera thực tế. Đây là phân loại tương đối trong
-          phạm vi ảnh đang xét, dùng để tham khảo độ đồng đều của lô tôm giống.
+          * Kích thước đo bằng hình chữ nhật xoay nhỏ nhất bao quanh từng cá thể (bất biến góc nghiêng),
+          tính bằng pixel — KHÔNG quy đổi ra mm/mg vì ảnh chưa có hiệu chỉnh khoảng cách camera thực tế.
         </p>
+
+        <p id="pipeline-info" class="note" hidden></p>
 
         <button id="reset-btn" class="btn-secondary">Đếm ảnh khác</button>
       </section>

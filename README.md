@@ -1,17 +1,36 @@
-# ShrimpSense Web App — Đếm & Phân loại kích thước tôm giống
+# ShrimpSense Web App — Đếm & Phân loại kích thước tôm giống (PWA, dùng được trên iPhone)
 
-Web app minh họa phần lõi AI của đồ án ShrimpSense: tải/chụp ảnh tôm
-giống → phát hiện bằng YOLOv8n hoặc YOLOv11n (đã huấn luyện) → đếm số
-lượng, phân loại kích thước tương đối (nhỏ/vừa/lớn) và vẽ biểu đồ phân
-bố. Giao diện lấy cảm hứng từ màn hình "Đếm tôm giống" của các app quản
-lý trại nuôi tôm thương mại, nhưng chỉ tập trung vào tính năng AI liên
-quan trực tiếp tới đồ án (không có quản lý ao/đơn hàng/nhà cung cấp).
+Web app minh họa 2 đóng góp kỹ thuật cốt lõi của đồ án ShrimpSense:
 
-**Lưu ý quan trọng:** ứng dụng hiển thị kích thước theo **pixel tương
-đối** (cạnh tương đương √diện tích khung bao), KHÔNG quy đổi ra mm/gam
-thật, vì dữ liệu ảnh hiện chưa có thông tin hiệu chỉnh khoảng cách
-camera / tỷ lệ pixel-trên-mm. Muốn có số đo thật (mm/mg) cần bổ sung
-hiệu chỉnh camera (xem phần "Hướng phát triển" bên dưới).
+1. **Pipeline suy luận cắt mảnh chồng lấp (overlapping tiling) + gộp biên bằng Soft-NMS** — ảnh
+   lớn hơn 640px (ví dụ ảnh chụp thẳng từ camera điện thoại) được tự động cắt thành các mảnh
+   640×640 chồng lấp 20%, chạy YOLO trên từng mảnh, ánh xạ về tọa độ toàn cục rồi khử trùng lặp ở
+   biên mảnh bằng Soft-NMS (Gaussian) thay vì NMS cứng.
+2. **Đo kích thước bất biến góc nghiêng** — thay vì dùng diện tích khung bao trục ngang (phình to
+   3–4 lần khi tôm nằm chéo góc), ứng dụng tách vùng tôm bên trong mỗi khung bao bằng Otsu
+   threshold rồi dùng `cv2.minAreaRect` để lấy kích thước thật không phụ thuộc hướng nằm của tôm.
+
+Ứng dụng được đóng gói như một **Progressive Web App (PWA)**: có thể "Thêm vào Màn hình chính"
+trên iPhone để dùng như app thật (icon riêng, mở toàn màn hình, không thanh địa chỉ) mà không cần
+qua App Store/Xcode.
+
+**Lưu ý quan trọng:** kích thước hiển thị là **pixel tương đối** (không quy đổi ra mm/gam thật) vì
+chưa có hiệu chỉnh khoảng cách camera / tỷ lệ pixel-trên-mm — xem "Hướng phát triển" bên dưới.
+
+## Cài lên iPhone như một app (PWA — không cần App Store)
+
+1. Chạy server và đảm bảo iPhone truy cập được (xem mục "Dùng camera điện thoại" bên dưới để lấy
+   địa chỉ, hoặc dùng link deploy public nếu đã có).
+2. Trên iPhone, mở link đó bằng **Safari** (bắt buộc Safari — Chrome/Facebook trên iOS không hỗ
+   trợ "Add to Home Screen" kiểu PWA).
+3. Bấm nút **Chia sẻ** (hình vuông mũi tên đi lên) ở thanh dưới → chọn **"Thêm vào MH chính"** (Add
+   to Home Screen) → Thêm.
+4. Icon "ShrimpSense" xuất hiện ngoài màn hình chính như một app thật — mở lên sẽ chạy toàn màn
+   hình, không có thanh địa chỉ trình duyệt, nút Chụp ảnh mở thẳng camera sau.
+
+Lưu ý: tính năng cache-ngoại-tuyến (service worker) chỉ hoạt động khi truy cập qua **HTTPS** hoặc
+`localhost` (giới hạn bảo mật của trình duyệt) — khi chạy qua IP LAN (`http://192.168.x.x`), app
+vẫn cài và dùng được bình thường, chỉ không cache được để mở nhanh hơn lúc mất mạng.
 
 ## Chạy thử trên máy (local)
 
@@ -74,9 +93,9 @@ docker run -p 8000:8000 shrimpsense-webapp
 webapp/
 ├── app/
 │   ├── main.py          FastAPI: route "/" (giao diện), "/api/detect", "/api/samples"
-│   ├── inference.py     Load model YOLO, chạy detect, phân loại kích thước
+│   ├── core_pipeline.py Tiling chồng lấp + Soft-NMS + đo kích thước bất biến góc xoay (minAreaRect)
 │   └── models/           2 file model đã train (yolov8n_best.pt, yolo11n_best.pt) + ngưỡng kích thước
-├── static/               Giao diện web (HTML/CSS/JS thuần, không cần build tool)
+├── static/               Giao diện web (HTML/CSS/JS thuần) + manifest.json, sw.js, icons/ (PWA)
 ├── sample_images/        3 ảnh mẫu để demo nhanh
 ├── requirements.txt
 ├── Dockerfile
@@ -92,7 +111,11 @@ webapp/
 
 Trả về JSON: `total_count`, `size_counts` (nho/vua/lon), `size_percent`,
 `relative_sizes_px`, `mean_relative_size_px`, `cv_percent`,
-`annotated_image_base64` (ảnh JPEG đã vẽ khung, base64).
+`annotated_image_base64` (ảnh JPEG đã vẽ khung xoay, base64), `num_tiles`
+(số mảnh đã cắt — >1 nghĩa là pipeline tiling đã kích hoạt),
+`num_raw_detections_before_merge` (số phát hiện trước khi gộp Soft-NMS),
+`rotation_fallback_count` (số cá thể phải dùng bbox trục ngang do không
+tách được contour bằng Otsu).
 
 ## Deploy để có link demo công khai (tùy chọn)
 
@@ -114,7 +137,8 @@ ngay không cần chỉnh sửa gì thêm.
 - Hiệu chỉnh camera (biết khoảng cách chụp + độ phân giải, hoặc đặt vật
   tham chiếu có kích thước biết trước trong khung hình) để quy đổi kích
   thước tương đối sang mm thật.
-- Lượng tử hóa model (INT8/FP16) hoặc export TFLite/NCNN để chạy trực
-  tiếp trên điện thoại/Raspberry Pi thay vì gọi qua backend Python.
+- Lượng tử hóa model (INT8/FP16) và export TFLite/Core ML để chạy suy
+  luận trực tiếp trên thiết bị (on-device), không cần gọi qua backend
+  Python — đúng tinh thần "Edge AI offline" của thuyết minh đề tài.
 - Thêm xác thực người dùng + lưu lịch sử các lần đếm nếu muốn phát triển
   thành sản phẩm quản lý trại nuôi đầy đủ.

@@ -12,7 +12,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .inference import run_detection
+from .core_pipeline import analyze_image
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(APP_DIR)
@@ -52,7 +52,7 @@ async def detect(
         raise HTTPException(status_code=400, detail="Anh qua lon (toi da 15MB)")
 
     try:
-        result = run_detection(content, model_key=model, conf=conf)
+        result = analyze_image(content, model_key=model, conf=conf)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

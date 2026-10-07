@@ -138,6 +138,17 @@ function renderResult(data) {
   document.getElementById("pct-lon").textContent = data.size_percent.lon + "%";
 
   renderHistogram(data.relative_sizes_px);
+
+  const info = document.getElementById("pipeline-info");
+  if (data.num_tiles > 1) {
+    const saved = data.num_raw_detections_before_merge - data.total_count;
+    info.textContent =
+      `Ảnh lớn (${data.image_width}×${data.image_height}px) được xử lý bằng pipeline cắt ${data.num_tiles} mảnh ` +
+      `chồng lấp + gộp Soft-NMS (loại ${saved} phát hiện trùng lặp ở biên mảnh).`;
+    info.hidden = false;
+  } else {
+    info.hidden = true;
+  }
 }
 
 function renderHistogram(values) {
@@ -202,3 +213,12 @@ resetBtn.addEventListener("click", () => {
   resultSection.hidden = true;
   uploadSection.hidden = false;
 });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/static/sw.js").catch(() => {
+      // Khong chan trang neu dang ky that bai (vd: dang chay qua http
+      // khong phai localhost/https - PWA yeu cau boi canh bao mat)
+    });
+  });
+}
