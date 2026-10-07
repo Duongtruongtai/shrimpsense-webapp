@@ -1,36 +1,56 @@
-# ShrimpSense Web App — Đếm & Phân loại kích thước tôm giống (PWA, dùng được trên iPhone)
+# ShrimpSense — Quản lý hồ giống & đếm tôm giống bằng AI (PWA cho iPhone)
 
-Web app minh họa 2 đóng góp kỹ thuật cốt lõi của đồ án ShrimpSense:
+Web app đếm và phân loại kích thước tôm giống bằng YOLOv11n, tích hợp quản
+lý hồ giống (thêm/xóa hồ, lịch sử thả giống), đóng gói dạng Progressive
+Web App để cài lên iPhone như một ứng dụng thật (không cần App Store).
 
-1. **Pipeline suy luận cắt mảnh chồng lấp (overlapping tiling) + gộp biên bằng Soft-NMS** — ảnh
-   lớn hơn 640px (ví dụ ảnh chụp thẳng từ camera điện thoại) được tự động cắt thành các mảnh
-   640×640 chồng lấp 20%, chạy YOLO trên từng mảnh, ánh xạ về tọa độ toàn cục rồi khử trùng lặp ở
-   biên mảnh bằng Soft-NMS (Gaussian) thay vì NMS cứng.
-2. **Đo kích thước bất biến góc nghiêng** — thay vì dùng diện tích khung bao trục ngang (phình to
-   3–4 lần khi tôm nằm chéo góc), ứng dụng tách vùng tôm bên trong mỗi khung bao bằng Otsu
-   threshold rồi dùng `cv2.minAreaRect` để lấy kích thước thật không phụ thuộc hướng nằm của tôm.
+## Model sản xuất: YOLOv11n (đã kiểm chứng, không còn cho chọn giữa 2 model)
 
-Ứng dụng được đóng gói như một **Progressive Web App (PWA)**: có thể "Thêm vào Màn hình chính"
-trên iPhone để dùng như app thật (icon riêng, mở toàn màn hình, không thanh địa chỉ) mà không cần
-qua App Store/Xcode.
+Sau khi test thực nghiệm trên cả tập test lẫn ảnh thật ngoài dataset,
+**YOLOv11n được chốt làm model duy nhất** dùng trong app (không còn
+dropdown chọn YOLOv8n/YOLOv11n như bản trước):
 
-**Lưu ý quan trọng:** kích thước hiển thị là **pixel tương đối** (không quy đổi ra mm/gam thật) vì
-chưa có hiệu chỉnh khoảng cách camera / tỷ lệ pixel-trên-mm — xem "Hướng phát triển" bên dưới.
+| Tiêu chí | YOLOv8n | YOLOv11n |
+|---|---|---|
+| mAP50 (tập test) | 96,66% | 96,52% |
+| mAP50-95 (tập test) | 67,55% | **67,81%** |
+| Tham số / GFLOPs | 3,01M / 8,2 | **2,59M / 6,5** (nhẹ hơn) |
+| Số cá thể phát hiện trên ảnh thật ngoài dataset, ở điểm vận hành tối ưu của mỗi model | 245 (imgsz=928) | **256 (imgsz=640)** |
 
-## Cài lên iPhone như một app (PWA — không cần App Store)
+YOLOv11n vừa nhẹ hơn, vừa đạt recall cao hơn trên ảnh thực tế khi dùng
+đúng chiến lược suy luận (xem mục dưới) — nên được chọn làm model chính
+thức.
 
-1. Chạy server và đảm bảo iPhone truy cập được (xem mục "Dùng camera điện thoại" bên dưới để lấy
-   địa chỉ, hoặc dùng link deploy public nếu đã có).
-2. Trên iPhone, mở link đó bằng **Safari** (bắt buộc Safari — Chrome/Facebook trên iOS không hỗ
-   trợ "Add to Home Screen" kiểu PWA).
-3. Bấm nút **Chia sẻ** (hình vuông mũi tên đi lên) ở thanh dưới → chọn **"Thêm vào MH chính"** (Add
-   to Home Screen) → Thêm.
-4. Icon "ShrimpSense" xuất hiện ngoài màn hình chính như một app thật — mở lên sẽ chạy toàn màn
-   hình, không có thanh địa chỉ trình duyệt, nút Chụp ảnh mở thẳng camera sau.
+### Phát hiện quan trọng: chiến lược suy luận thích ứng
 
-Lưu ý: tính năng cache-ngoại-tuyến (service worker) chỉ hoạt động khi truy cập qua **HTTPS** hoặc
-`localhost` (giới hạn bảo mật của trình duyệt) — khi chạy qua IP LAN (`http://192.168.x.x`), app
-vẫn cài và dùng được bình thường, chỉ không cache được để mở nhanh hơn lúc mất mạng.
+Test thực nghiệm cho thấy việc luôn cắt mảnh chồng lấp (tiling) cho ảnh
+>640px **không phải lúc nào cũng tốt hơn** — với ảnh cỡ vừa (ví dụ
+1240×831px chụp từ điện thoại), chạy suy luận **1 lần trực tiếp** (để
+YOLO tự letterbox-resize) cho kết quả tốt hơn hẳn so với cắt mảnh + gộp
+Soft-NMS (256 so với 154 cá thể trên cùng 1 ảnh thử nghiệm) — có thể do
+việc cắt mảnh làm gián đoạn ngữ cảnh không gian mà model cần.
+
+Vì vậy, `core_pipeline.run_tiled_detection()` giờ chạy **cả hai chiến
+lược** (single-pass và tiled) khi ảnh lớn hơn 1 patch train, rồi **giữ
+lại chiến lược tìm được nhiều cá thể hơn**. Chỉ với ảnh thật sự lớn
+(nhiều lần kích thước 640px), tiling mới thắng rõ rệt vì single-pass
+phải thu nhỏ ảnh quá nhiều, mất chi tiết cá thể nhỏ.
+
+## Tính năng chính
+
+- **3 cách đưa ảnh vào**: Chụp ảnh (camera sau), chọn ảnh từ thư viện,
+  hoặc quay video (tự động trích khung hình gần cuối video để phân
+  tích).
+- **Đo kích thước bất biến góc xoay**: Otsu threshold + `cv2.minAreaRect`
+  thay vì bbox trục ngang (vốn phóng đại 3–4 lần khi tôm nằm nghiêng).
+- **Quản lý hồ giống**: thêm/xóa hồ; mỗi hồ có nút "📷 Đếm tôm giống"
+  riêng; sau khi đếm có thể lưu thành một lần thả giống trong lịch sử
+  (tên giống tôm, số lượng — mặc định lấy từ kết quả AI nhưng có thể
+  sửa tay, ngày thả) — ví dụ "100.000 con tôm thẻ giống, ngày thả
+  07/10/2027". Dữ liệu lưu trong SQLite cục bộ (`app/data/shrimpsense.db`,
+  không commit lên Git).
+- **PWA cài lên iPhone**: Safari → Chia sẻ → "Thêm vào Màn hình chính" →
+  chạy như app thật, icon riêng, toàn màn hình.
 
 ## Chạy thử trên máy (local)
 
@@ -44,40 +64,68 @@ uvicorn app.main:app --reload --port 8000
 
 Mở trình duyệt: http://localhost:8000
 
-Có 3 ảnh mẫu có sẵn trong `sample_images/` để bấm thử ngay mà không cần
-ảnh riêng. Trên máy tính, nút "Chụp ảnh" sẽ mở webcam (nếu trình duyệt
-hỗ trợ); nút "Chọn từ thư viện" mở hộp thoại chọn file như bình thường.
+## Dùng trên iPhone — 2 cách
 
-## Dùng camera điện thoại để chụp và phân tích trực tiếp
-
-Web app đã hỗ trợ mở thẳng camera sau của điện thoại khi bấm nút "📷 Chụp
-ảnh" (dùng thuộc tính `capture="environment"` của HTML, được hầu hết
-trình duyệt di động — Chrome/Safari trên Android/iOS — hỗ trợ sẵn, không
-cần cài app riêng).
-
-Để điện thoại truy cập được server đang chạy trên máy tính (cùng mạng
-WiFi):
+### Cách 1: Link public tạm thời (nhanh nhất, không cần cấu hình)
 
 ```bash
-# Chạy server, mở cho toàn mạng LAN thay vì chỉ localhost
+# Terminal 1: chạy server
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# Terminal 2: mở tunnel HTTPS công khai (dùng cloudflared, không cần tài khoản)
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+Cloudflared in ra một link dạng `https://<tên-ngẫu-nhiên>.trycloudflare.com`
+— mở link đó thẳng trên Safari iPhone, dùng được ngay từ bất kỳ đâu có
+mạng (không cần cùng WiFi). **Lưu ý: link này chỉ tồn tại khi lệnh
+`cloudflared` còn chạy, và là link công khai tạm thời** (ai có link đều
+truy cập được) — chỉ dùng để demo/test, dừng lệnh là link hết hạn.
+
+### Cách 2: Cùng mạng WiFi (ổn định hơn để dùng lâu dài)
+
+```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Sau đó tìm địa chỉ IP LAN của máy tính (Windows: `ipconfig`, tìm dòng
-"IPv4 Address", thường dạng `192.168.x.x`), rồi trên điện thoại (đã kết
-nối **cùng WiFi** với máy tính) mở trình duyệt và truy cập:
+Tìm IP LAN máy tính (`ipconfig`, dòng "IPv4 Address", dạng `192.168.x.x`),
+trên iPhone (cùng WiFi) mở `http://<IP-máy-tính>:8000`.
+
+### Cài thành app trên màn hình chính
+
+Dù dùng cách 1 hay 2, trên Safari: bấm nút **Chia sẻ** → **"Thêm vào Màn
+hình chính"** → icon "ShrimpSense" xuất hiện, mở lên chạy toàn màn hình
+như app thật. (Cache ngoại tuyến của service worker chỉ hoạt động với
+link HTTPS ở Cách 1 — qua IP LAN ở Cách 2 vẫn cài/dùng được, chỉ không
+cache được lúc mất mạng.)
+
+## Cấu trúc
 
 ```
-http://<IP-máy-tính>:8000
+webapp/
+├── app/
+│   ├── main.py          FastAPI: "/" (giao diện), /api/detect, /api/ponds, /api/ponds/{id}/history...
+│   ├── core_pipeline.py Chiến lược suy luận thích ứng + Soft-NMS + đo kích thước bất biến góc xoay
+│   ├── db.py             SQLite: quản lý hồ giống + lịch sử thả giống
+│   └── models/            yolov8n_best.pt, yolo11n_best.pt (v8n giữ lại để tham khảo/so sánh sau này)
+├── static/                Giao diện nhiều màn hình (danh sách hồ / chi tiết hồ / chụp-đếm / kết quả)
+│                          + manifest.json, sw.js, icons/ (PWA)
+├── sample_images/         3 ảnh mẫu để demo nhanh
+├── requirements.txt
+├── Dockerfile
+└── .gitignore
 ```
 
-Ví dụ: `http://192.168.1.63:8000` (IP thực tế của bạn có thể khác, kiểm
-tra lại bằng `ipconfig`).
+## API chính
 
-Nếu muốn truy cập từ điện thoại ở **bất kỳ đâu** (không cùng WiFi), cần
-deploy server lên một dịch vụ public (xem mục "Deploy" bên dưới) — khi
-đó mọi bước chụp ảnh/phân tích đều thực hiện được trực tiếp trên điện
-thoại qua trình duyệt, không cần mở máy tính.
+- `GET /api/ponds` — danh sách hồ (kèm tổng số lần thả, tổng số lượng).
+- `POST /api/ponds` `{name, note?}` — tạo hồ.
+- `DELETE /api/ponds/{id}` — xóa hồ (xóa luôn lịch sử).
+- `GET /api/ponds/{id}/history` — lịch sử thả giống của 1 hồ.
+- `POST /api/ponds/{id}/stocking` `{species_name, quantity, stocking_date, ai_count_result?}` — lưu 1 lần thả giống.
+- `POST /api/detect` (multipart: `file`, `conf`) — đếm + phân loại kích thước; trả về `total_count`,
+  `size_counts`, `size_percent`, `cv_percent`, `annotated_image_base64`, `inference_strategy`
+  (`single_pass` hoặc `tiled`), `num_tiles`, `rotation_fallback_count`.
 
 ## Chạy bằng Docker
 
@@ -87,58 +135,19 @@ docker build -t shrimpsense-webapp .
 docker run -p 8000:8000 shrimpsense-webapp
 ```
 
-## Cấu trúc
+## Deploy để có link công khai lâu dài (tùy chọn)
 
-```
-webapp/
-├── app/
-│   ├── main.py          FastAPI: route "/" (giao diện), "/api/detect", "/api/samples"
-│   ├── core_pipeline.py Tiling chồng lấp + Soft-NMS + đo kích thước bất biến góc xoay (minAreaRect)
-│   └── models/           2 file model đã train (yolov8n_best.pt, yolo11n_best.pt) + ngưỡng kích thước
-├── static/               Giao diện web (HTML/CSS/JS thuần) + manifest.json, sw.js, icons/ (PWA)
-├── sample_images/        3 ảnh mẫu để demo nhanh
-├── requirements.txt
-├── Dockerfile
-└── .gitignore
-```
-
-## API
-
-`POST /api/detect` — multipart form:
-- `file`: ảnh (JPG/PNG, tối đa 15MB)
-- `model`: `yolo11n` (mặc định) hoặc `yolov8n`
-- `conf`: ngưỡng tin cậy (0.05–0.8, mặc định 0.25)
-
-Trả về JSON: `total_count`, `size_counts` (nho/vua/lon), `size_percent`,
-`relative_sizes_px`, `mean_relative_size_px`, `cv_percent`,
-`annotated_image_base64` (ảnh JPEG đã vẽ khung xoay, base64), `num_tiles`
-(số mảnh đã cắt — >1 nghĩa là pipeline tiling đã kích hoạt),
-`num_raw_detections_before_merge` (số phát hiện trước khi gộp Soft-NMS),
-`rotation_fallback_count` (số cá thể phải dùng bbox trục ngang do không
-tách được contour bằng Otsu).
-
-## Deploy để có link demo công khai (tùy chọn)
-
-Repo này có sẵn `Dockerfile` nên deploy được lên bất kỳ dịch vụ nào hỗ
-trợ Docker miễn phí, ví dụ:
-
-- **Render.com** — New → Web Service → Connect repo này → Render tự
-  nhận Dockerfile → Deploy.
-- **Hugging Face Spaces** (chọn Docker Space) — push repo lên Space là
-  chạy được ngay, có sẵn link public dạng `huggingface.co/spaces/...`.
-- **Railway.app** — tương tự Render, connect GitHub repo và deploy.
-
-Các bước tạo tài khoản/kết nối dịch vụ trên cần bạn tự thao tác (cần
-đăng nhập tài khoản cá nhân), nhưng code trong repo đã sẵn sàng deploy
-ngay không cần chỉnh sửa gì thêm.
+Link cloudflared ở trên chỉ tạm thời. Muốn link cố định, deploy lên dịch
+vụ hỗ trợ Docker miễn phí (Render.com, Hugging Face Spaces, Railway.app)
+bằng `Dockerfile` có sẵn — cần bạn tự đăng nhập tài khoản cá nhân và
+connect repo, code đã sẵn sàng deploy không cần sửa gì thêm.
 
 ## Hướng phát triển tiếp theo
 
-- Hiệu chỉnh camera (biết khoảng cách chụp + độ phân giải, hoặc đặt vật
-  tham chiếu có kích thước biết trước trong khung hình) để quy đổi kích
+- Hiệu chỉnh camera (khoảng cách chụp/vật tham chiếu) để quy đổi kích
   thước tương đối sang mm thật.
-- Lượng tử hóa model (INT8/FP16) và export TFLite/Core ML để chạy suy
-  luận trực tiếp trên thiết bị (on-device), không cần gọi qua backend
-  Python — đúng tinh thần "Edge AI offline" của thuyết minh đề tài.
-- Thêm xác thực người dùng + lưu lịch sử các lần đếm nếu muốn phát triển
-  thành sản phẩm quản lý trại nuôi đầy đủ.
+- Lượng tử hóa model (FP16/INT8) và export Core ML để chạy suy luận
+  trực tiếp trên thiết bị (on-device), không qua backend Python.
+- Trích nhiều khung hình từ video (hiện chỉ lấy 1 khung gần cuối) và
+  lấy trung bình/khung tốt nhất để đếm chính xác hơn.
+- Thêm xác thực người dùng nếu triển khai cho nhiều người dùng thật.

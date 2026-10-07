@@ -100,15 +100,15 @@ def soft_nms(boxes, scores, sigma=0.5, score_thresh=0.3):
     return [i for i in keep if scores[i] > score_thresh]
 
 
-def run_tiled_detection(model, image, window=640, overlap=0.2, conf=0.25, sigma=0.5, soft_nms_score_thresh=0.3):
-    h, w = image.shape[:2]
-    if h <= window and w <= window:
-        # Anh nho hon 1 patch train -> chay truc tiep, khong can tiling
-        results = model.predict(image, verbose=False, device="cpu", conf=conf)[0]
-        boxes = np.array([b.xyxy[0].tolist() for b in results.boxes]) if len(results.boxes) else np.zeros((0, 4))
-        scores = np.array([float(b.conf[0]) for b in results.boxes]) if len(results.boxes) else np.zeros((0,))
-        return boxes, scores, len(boxes), [(0, 0, w, h)]
+def _single_pass_detect(model, image, conf):
+    results = model.predict(image, verbose=False, device="cpu", conf=conf)[0]
+    boxes = np.array([b.xyxy[0].tolist() for b in results.boxes]) if len(results.boxes) else np.zeros((0, 4))
+    scores = np.array([float(b.conf[0]) for b in results.boxes]) if len(results.boxes) else np.zeros((0,))
+    return boxes, scores
 
+
+def _tiled_pass_detect(model, image, window, overlap, conf, sigma, soft_nms_score_thresh):
+    h, w = image.shape[:2]
     tiles = generate_tiles(h, w, window=window, overlap=overlap)
     all_boxes, all_scores = [], []
     for (x0, y0, x1, y1) in tiles:
@@ -126,6 +126,36 @@ def run_tiled_detection(model, image, window=640, overlap=0.2, conf=0.25, sigma=
     all_scores = np.array(all_scores)
     keep_idx = soft_nms(all_boxes, all_scores, sigma=sigma, score_thresh=soft_nms_score_thresh)
     return all_boxes[keep_idx], all_scores[keep_idx], len(all_boxes), tiles
+
+
+def run_tiled_detection(model, image, window=640, overlap=0.2, conf=0.25, sigma=0.5, soft_nms_score_thresh=0.3):
+    """Chon chien luoc suy luan thich ung.
+
+    Thuc nghiem tren anh thuc te cho thay: voi anh co kich thuoc khong qua
+    lon (vai lan kich thuoc patch train 640px), chay 1 lan truc tiep
+    (single-pass, YOLO tu letterbox-resize) cho ket qua TOT HON cat manh
+    chong lap - vi cat manh lam gian doan ngu canh khong gian va Soft-NMS
+    o bien manh co the loai nham. Nguoc lai, voi anh that su lon (nhieu
+    lan 640px), cat manh van thang ro rang vi single-pass phai thu nho
+    anh qua nhieu, mat chi tiet cac ca the nho.
+
+    Vi khong co mot nguong kich thuoc "dung" tuyet doi (phu thuoc khoang
+    cach chup, mat do...), ham nay chay CA HAI chien luoc khi anh lon hon
+    1 patch, roi GIU LAI chien luoc tim duoc nhieu ca the hon - single-pass
+    luon re (~50ms) nen chi phi them khong dang ke so voi loi ich on dinh."""
+    h, w = image.shape[:2]
+    if h <= window and w <= window:
+        boxes, scores = _single_pass_detect(model, image, conf)
+        return boxes, scores, len(boxes), [(0, 0, w, h)], "single_pass"
+
+    sp_boxes, sp_scores = _single_pass_detect(model, image, conf)
+    tiled_boxes, tiled_scores, tiled_raw, tiles = _tiled_pass_detect(
+        model, image, window, overlap, conf, sigma, soft_nms_score_thresh
+    )
+
+    if len(sp_boxes) >= len(tiled_boxes):
+        return sp_boxes, sp_scores, len(sp_boxes), [(0, 0, w, h)], "single_pass"
+    return tiled_boxes, tiled_scores, tiled_raw, tiles, "tiled"
 
 
 # ---------------- Module 4: rotation-invariant sizing ----------------
@@ -172,9 +202,16 @@ def classify_size(norm_area, small_max, medium_max):
 
 # ---------------- Pipeline tong hop (dung cho API + script) ----------------
 
+# YOLOv11n duoc chon la model san xuat duy nhat sau khi so sanh thuc
+# nghiem: mAP tren tap test tuong duong YOLOv8n, it tham so/GFLOPs hon,
+# va khi suy luan single-pass dung (xem run_tiled_detection) cho recall
+# cao hon ro ret tren anh thuc te ngoai dataset (256 vs 245 ca the tren
+# cung 1 anh kiem thu, o diem van hanh toi uu cua moi model).
+PRODUCTION_MODEL_KEY = "yolo11n"
+
+
 def analyze_image(
     image_bytes: bytes,
-    model_key: str = "yolo11n",
     conf: float = 0.25,
     tiling_window: int = 640,
     tiling_overlap: float = 0.2,
@@ -183,7 +220,7 @@ def analyze_image(
     small_max = thresholds["tertile_small_max"]
     medium_max = thresholds["tertile_medium_max"]
 
-    model = load_model(model_key)
+    model = load_model(PRODUCTION_MODEL_KEY)
 
     file_bytes = np.frombuffer(image_bytes, dtype=np.uint8)
     img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
@@ -195,7 +232,7 @@ def analyze_image(
     # Soft-NMS se luon loc bo moi box co diem < 0.3 bat ke conf la bao
     # nhieu (vi Soft-NMS chi LAM GIAM diem, khong bao gio tang) - khien
     # thanh truot nguong tin cay tren giao dien mat tac dung voi conf < 0.3.
-    boxes, scores, num_raw, tiles = run_tiled_detection(
+    boxes, scores, num_raw, tiles, strategy = run_tiled_detection(
         model, img, window=tiling_window, overlap=tiling_overlap, conf=conf, soft_nms_score_thresh=conf
     )
 
@@ -244,7 +281,8 @@ def analyze_image(
         "cv_percent": cv_percent,
         "image_width": w,
         "image_height": h,
-        "model_used": model_key,
+        "model_used": PRODUCTION_MODEL_KEY,
+        "inference_strategy": strategy,
         "num_tiles": len(tiles),
         "num_raw_detections_before_merge": int(num_raw),
         "rotation_fallback_count": fallback_count,

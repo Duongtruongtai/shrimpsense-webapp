@@ -3,64 +3,86 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>ShrimpSense — Đếm tôm giống</title>
+  <title>ShrimpSense</title>
 
-  <!-- PWA: cho phep "Them vao Man hinh chinh" tren Android (manifest) -->
   <link rel="manifest" href="/static/manifest.json" />
-  <meta name="theme-color" content="#f5820b" />
-
-  <!-- iOS Safari khong doc manifest.json cho hanh vi "Add to Home Screen",
-       can khai bao rieng bang cac meta tag nay de mo nhu app chuan (an
-       thanh dia chi, dung icon rieng, splash mau nen). -->
+  <meta name="theme-color" content="#ED7D31" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ShrimpSense" />
   <link rel="apple-touch-icon" href="/static/icons/icon-180.png" />
-
   <link rel="icon" href="/static/icons/icon-192.png" />
+
   <link rel="stylesheet" href="/static/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <div class="phone">
-    <header class="topbar">
-      <span class="topbar-title">Đếm tôm giống</span>
-    </header>
+  <div class="app">
 
-    <main class="content">
-      <section id="upload-section" class="card">
-        <h2>Ảnh tôm giống</h2>
+    <!-- ===================== SCREEN: Danh sach ho ===================== -->
+    <section id="screen-ponds" class="screen">
+      <header class="appbar">
+        <span class="appbar-title">🦐 ShrimpSense</span>
+      </header>
+      <main class="content">
+        <div id="pond-list" class="pond-list"></div>
+        <div id="pond-empty" class="empty-hint" hidden>
+          <p>Chưa có hồ nào.</p>
+          <p>Bấm "Thêm hồ" để bắt đầu quản lý.</p>
+        </div>
+        <button id="add-pond-btn" class="btn-primary btn-block">+ Thêm hồ</button>
+      </main>
+    </section>
+
+    <!-- ===================== SCREEN: Chi tiet ho ===================== -->
+    <section id="screen-pond-detail" class="screen" hidden>
+      <header class="appbar">
+        <button class="btn-back" data-nav="screen-ponds">‹</button>
+        <span class="appbar-title" id="pond-detail-title">Hồ</span>
+        <button class="btn-icon-danger" id="delete-pond-btn" title="Xóa hồ">🗑</button>
+      </header>
+      <main class="content">
+        <button id="open-capture-btn" class="btn-primary btn-block btn-capture-cta">📷 Đếm tôm giống</button>
+
+        <h3 class="section-title">Lịch sử thả giống</h3>
+        <div id="history-list" class="history-list"></div>
+        <div id="history-empty" class="empty-hint" hidden>
+          <p>Hồ này chưa có lịch sử thả giống.</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ===================== SCREEN: Chup/chon anh ===================== -->
+    <section id="screen-capture" class="screen" hidden>
+      <header class="appbar">
+        <button class="btn-back" data-nav="back-from-capture">‹</button>
+        <span class="appbar-title">Đếm tôm giống</span>
+        <span class="appbar-spacer"></span>
+      </header>
+      <main class="content">
         <div id="drop-zone" class="drop-zone">
           <div class="drop-zone-hint">
             <span class="icon">🦐</span>
-            <p>Chụp ảnh hoặc chọn ảnh tôm giống để bắt đầu</p>
+            <p>Chụp ảnh, chọn ảnh hoặc quay video tôm giống</p>
           </div>
           <img id="preview-img" class="preview-img" hidden />
+          <video id="preview-video" class="preview-img" hidden muted playsinline></video>
         </div>
 
         <input id="file-input-camera" type="file" accept="image/*" capture="environment" hidden />
         <input id="file-input-gallery" type="file" accept="image/*" hidden />
+        <input id="file-input-video" type="file" accept="video/*" capture="environment" hidden />
 
-        <div class="capture-buttons">
+        <div class="capture-buttons three">
           <button type="button" id="camera-btn" class="btn-capture btn-camera">
             <span class="icon">📷</span> Chụp ảnh
           </button>
           <button type="button" id="gallery-btn" class="btn-capture btn-gallery">
-            <span class="icon">🖼️</span> Chọn từ thư viện
+            <span class="icon">🖼️</span> Thư viện
           </button>
-        </div>
-
-        <div class="samples-row">
-          <span class="samples-label">Hoặc thử ảnh mẫu:</span>
-          <div id="samples-list" class="samples-list"></div>
-        </div>
-
-        <div class="field-row">
-          <label for="model-select">Mô hình</label>
-          <select id="model-select">
-            <option value="yolo11n" selected>YOLOv11n (nhẹ hơn, khuyến nghị)</option>
-            <option value="yolov8n">YOLOv8n</option>
-          </select>
+          <button type="button" id="video-btn" class="btn-capture btn-gallery">
+            <span class="icon">🎥</span> Quay video
+          </button>
         </div>
 
         <div class="field-row">
@@ -68,12 +90,32 @@
           <input id="conf-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.25" />
         </div>
 
-        <button id="detect-btn" class="btn-primary" disabled>Đếm tôm giống</button>
-        <p id="error-msg" class="error-msg" hidden></p>
-      </section>
+        <div class="samples-row">
+          <span class="samples-label">Hoặc thử ảnh mẫu:</span>
+          <div id="samples-list" class="samples-list"></div>
+        </div>
 
-      <section id="result-section" class="card" hidden>
-        <h2>Kết quả đếm</h2>
+        <button id="detect-btn" class="btn-primary btn-block" disabled>Đếm tôm giống</button>
+        <p id="error-msg" class="error-msg" hidden></p>
+      </main>
+    </section>
+
+    <!-- ===================== SCREEN: Dang xu ly ===================== -->
+    <section id="screen-loading" class="screen" hidden>
+      <main class="content loading-content">
+        <div class="spinner"></div>
+        <p>Đang nhận diện…</p>
+      </main>
+    </section>
+
+    <!-- ===================== SCREEN: Ket qua ===================== -->
+    <section id="screen-result" class="screen" hidden>
+      <header class="appbar">
+        <button class="btn-back" data-nav="screen-capture">‹</button>
+        <span class="appbar-title">Kết quả</span>
+        <span class="appbar-spacer"></span>
+      </header>
+      <main class="content">
         <img id="result-img" class="result-img" />
 
         <div class="stat-grid">
@@ -87,11 +129,10 @@
           </div>
           <div class="stat-box">
             <div class="stat-value" id="stat-cv">0%</div>
-            <div class="stat-label">Hệ số biến thiên (CV)</div>
+            <div class="stat-label">Độ biến thiên (CV)</div>
           </div>
         </div>
 
-        <h3>Phân loại kích thước tương đối</h3>
         <div class="size-breakdown">
           <div class="size-row size-small">
             <span class="dot"></span><span class="size-name">Nhỏ</span>
@@ -110,27 +151,47 @@
           </div>
         </div>
 
-        <h3>Biểu đồ phân bố kích thước (px)</h3>
-        <canvas id="hist-chart" height="180"></canvas>
-        <p class="note">
-          * Kích thước đo bằng hình chữ nhật xoay nhỏ nhất bao quanh từng cá thể (bất biến góc nghiêng),
-          tính bằng pixel — KHÔNG quy đổi ra mm/mg vì ảnh chưa có hiệu chỉnh khoảng cách camera thực tế.
-        </p>
-
+        <canvas id="hist-chart" height="160"></canvas>
         <p id="pipeline-info" class="note" hidden></p>
+        <p class="note">* Kích thước đo bằng hình chữ nhật xoay bất biến góc nghiêng (pixel), không quy đổi mm.</p>
 
-        <button id="reset-btn" class="btn-secondary">Đếm ảnh khác</button>
-      </section>
+        <button id="save-history-btn" class="btn-primary btn-block">💾 Lưu vào lịch sử hồ</button>
+        <button id="reset-btn" class="btn-secondary btn-block">Đếm ảnh khác</button>
+      </main>
+    </section>
 
-      <section id="loading-section" class="card" hidden>
-        <div class="spinner"></div>
-        <p>Đang nhận diện…</p>
-      </section>
-    </main>
+  </div>
 
-    <footer class="bottombar">
-      <span>ShrimpSense — đồ án nghiên cứu YOLOv8/YOLOv11 cho đếm &amp; phân loại kích thước tôm giống</span>
-    </footer>
+  <!-- ===================== MODAL: Them ho ===================== -->
+  <div id="modal-add-pond" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3>Thêm hồ mới</h3>
+      <label>Tên hồ</label>
+      <input id="new-pond-name" type="text" placeholder="VD: Ao A1" maxlength="100" />
+      <label>Ghi chú (tùy chọn)</label>
+      <input id="new-pond-note" type="text" placeholder="VD: Khu nuôi phía Đông" maxlength="500" />
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close-modal>Hủy</button>
+        <button class="btn-primary" id="confirm-add-pond">Tạo hồ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: Luu lich su tha giong ===================== -->
+  <div id="modal-save-stocking" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3>Lưu lần thả giống</h3>
+      <label>Tên giống tôm</label>
+      <input id="stocking-species" type="text" placeholder="VD: Tôm thẻ giống" maxlength="100" />
+      <label>Số lượng (con)</label>
+      <input id="stocking-quantity" type="number" min="1" />
+      <label>Ngày thả</label>
+      <input id="stocking-date" type="date" />
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close-modal>Hủy</button>
+        <button class="btn-primary" id="confirm-save-stocking">Lưu</button>
+      </div>
+    </div>
   </div>
 
   <script src="/static/script.js"></script>
