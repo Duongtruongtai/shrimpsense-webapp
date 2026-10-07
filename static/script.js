@@ -139,12 +139,14 @@ async function loadHistory() {
   }
   empty.hidden = true;
   data.records.forEach((r) => {
+    const photo = r.ai_count_result && r.ai_count_result.annotated_image_base64;
     const card = document.createElement("div");
     card.className = "history-card";
     card.innerHTML = `
+      ${photo ? `<img class="history-thumb" src="data:image/jpeg;base64,${photo}" />` : ""}
       <div class="history-main">
         <div class="species">${escapeHtml(r.species_name)}</div>
-        <div class="meta">Ngày thả: ${formatDate(r.stocking_date)}${r.ai_count_result ? " · từ ảnh AI" : ""}</div>
+        <div class="meta">Ngày thả: ${formatDate(r.stocking_date)}${photo ? " · có ảnh đếm AI" : ""}</div>
       </div>
       <div class="history-right">
         <div class="history-qty">${r.quantity.toLocaleString("vi-VN")} con</div>
@@ -155,8 +157,19 @@ async function loadHistory() {
       e.stopPropagation();
       deleteStockingRecord(r.id);
     });
+    if (photo) {
+      card.querySelector(".history-thumb").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openImageViewer(`data:image/jpeg;base64,${photo}`);
+      });
+    }
     list.appendChild(card);
   });
+}
+
+function openImageViewer(src) {
+  document.getElementById("viewer-img").src = src;
+  document.getElementById("modal-image-viewer").hidden = false;
 }
 
 async function deleteStockingRecord(recordId) {
@@ -434,7 +447,12 @@ document.getElementById("confirm-save-stocking").addEventListener("click", async
     quantity,
     stocking_date: stockingDate,
     ai_count_result: lastResult
-      ? { total_count: lastResult.total_count, size_counts: lastResult.size_counts, cv_percent: lastResult.cv_percent }
+      ? {
+          total_count: lastResult.total_count,
+          size_counts: lastResult.size_counts,
+          cv_percent: lastResult.cv_percent,
+          annotated_image_base64: lastResult.annotated_image_base64,
+        }
       : null,
   });
   document.getElementById("modal-save-stocking").hidden = true;

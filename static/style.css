@@ -322,7 +322,11 @@ input[type="range"] { width: 100%; accent-color: var(--orange); }
 .history-list { display: flex; flex-direction: column; gap: 8px; }
 .history-card {
   background: white; border-radius: var(--radius-sm); padding: 12px 14px;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.history-thumb {
+  width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+  flex-shrink: 0; cursor: pointer; border: 1px solid var(--border);
 }
 .history-main .species { font-weight: 700; font-size: 14px; }
 .history-main .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -361,5 +365,17 @@ input[type="range"] { width: 100%; accent-color: var(--orange); }
 }
 .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
 .modal-actions button { flex: 1; }
+
+.viewer-backdrop {
+  align-items: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.viewer-img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
 
 [hidden] { display: none !important; }
