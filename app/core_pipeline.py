@@ -33,10 +33,11 @@ MODEL_FILES = {
     "yolo11n": os.path.join(MODELS_DIR, "yolo11n_best.pt"),
 }
 
-COLOR_SMALL = (255, 140, 0)
-COLOR_MEDIUM = (0, 200, 0)
-COLOR_LARGE = (0, 0, 255)
-COLOR_FALLBACK_OUTLINE = (0, 165, 255)
+# Luu y: OpenCV dung thu tu BGR (khong phai RGB) cho moi ham ve.
+COLOR_SMALL = (0, 140, 255)  # BGR -> hien thi mau cam
+COLOR_MEDIUM = (0, 200, 0)  # BGR -> xanh la
+COLOR_LARGE = (0, 0, 255)  # BGR -> do
+COLOR_FALLBACK_OUTLINE = (0, 165, 255)  # BGR -> cam nhat (vien fallback)
 
 
 @lru_cache(maxsize=1)
@@ -190,8 +191,12 @@ def analyze_image(
         raise ValueError("Khong doc duoc anh. Vui long thu anh JPG/PNG khac.")
     h, w = img.shape[:2]
 
+    # soft_nms_score_thresh phai bam theo conf nguoi dung chon, neu khong
+    # Soft-NMS se luon loc bo moi box co diem < 0.3 bat ke conf la bao
+    # nhieu (vi Soft-NMS chi LAM GIAM diem, khong bao gio tang) - khien
+    # thanh truot nguong tin cay tren giao dien mat tac dung voi conf < 0.3.
     boxes, scores, num_raw, tiles = run_tiled_detection(
-        model, img, window=tiling_window, overlap=tiling_overlap, conf=conf
+        model, img, window=tiling_window, overlap=tiling_overlap, conf=conf, soft_nms_score_thresh=conf
     )
 
     counts = {"nho": 0, "vua": 0, "lon": 0}
