@@ -105,26 +105,31 @@ async function loadPonds() {
   data.ponds.forEach((p) => {
     const card = document.createElement("div");
     card.className = "pond-card";
-    const sub = p.last_stocking_date
-      ? `${p.record_count} lần thả · tổng ${p.total_quantity.toLocaleString("vi-VN")} con · gần nhất ${formatDate(p.last_stocking_date)}`
+    const dateLine = p.last_stocking_date
+      ? `Cập nhật gần nhất ${formatDate(p.last_stocking_date)} · ${p.record_count} lần thả`
       : "Chưa có lịch sử thả giống";
     card.innerHTML = `
-      <div>
+      <div class="pond-card-top">
         <div class="pond-card-name">${escapeHtml(p.name)}</div>
-        <div class="pond-card-sub">${sub}</div>
+        <div class="pond-card-arrow">›</div>
       </div>
-      <div class="pond-card-arrow">›</div>
+      <div class="pond-card-stats">
+        <div class="pond-card-qty">${(p.total_quantity || 0).toLocaleString("vi-VN")}<span>con hiện có</span></div>
+        <div class="pond-card-date">${dateLine}</div>
+      </div>
     `;
     card.addEventListener("click", () => openPond(p.id, p.name));
     list.appendChild(card);
   });
 }
 
-document.getElementById("add-pond-btn").addEventListener("click", () => {
+function openAddPondModal() {
   document.getElementById("new-pond-name").value = "";
   document.getElementById("new-pond-note").value = "";
   document.getElementById("modal-add-pond").hidden = false;
-});
+}
+document.getElementById("add-pond-btn").addEventListener("click", openAddPondModal);
+document.getElementById("add-pond-top-btn").addEventListener("click", openAddPondModal);
 
 document.getElementById("confirm-add-pond").addEventListener("click", async () => {
   const name = document.getElementById("new-pond-name").value.trim();
@@ -296,7 +301,10 @@ function captureFrameFromCamera() {
   const ctx = canvas.getContext("2d");
   ctx.drawImage(viewfinderVideo, 0, 0, canvas.width, canvas.height);
   canvas.toBlob((blob) => {
-    if (blob) setPreviewImage(new File([blob], "capture.jpg", { type: "image/jpeg" }));
+    if (blob) {
+      setPreviewImage(new File([blob], "capture.jpg", { type: "image/jpeg" }));
+      runDetection();
+    }
   }, "image/jpeg", 0.92);
 }
 
@@ -309,7 +317,6 @@ const galleryBtn = document.getElementById("gallery-btn");
 const videoBtn = document.getElementById("video-btn");
 const previewImg = document.getElementById("preview-img");
 const previewVideo = document.getElementById("preview-video");
-const detectBtn = document.getElementById("detect-btn");
 const errorMsg = document.getElementById("error-msg");
 const confSlider = document.getElementById("conf-slider");
 const confValue = document.getElementById("conf-value");
@@ -327,7 +334,6 @@ function resetCaptureScreen() {
   previewImg.hidden = true;
   previewVideo.hidden = true;
   previewImg.src = "";
-  detectBtn.disabled = true;
   cameraInput.value = "";
   galleryInput.value = "";
   videoInput.value = "";
@@ -341,7 +347,6 @@ function setPreviewImage(file) {
   const url = URL.createObjectURL(file);
   previewImg.src = url;
   previewImg.hidden = false;
-  detectBtn.disabled = false;
   clearError();
   stopCamera();
 }
@@ -354,7 +359,6 @@ async function setPreviewFromVideoFile(file) {
   try {
     const frameBlob = await extractFrameFromVideo(previewVideo);
     currentFile = new File([frameBlob], "video_frame.jpg", { type: "image/jpeg" });
-    detectBtn.disabled = false;
     clearError();
   } catch (e) {
     showError("Không trích được khung hình từ video. Vui lòng thử quay lại hoặc chụp ảnh thường.");
@@ -393,20 +397,31 @@ galleryBtn.addEventListener("click", () => galleryInput.click());
 videoBtn.addEventListener("click", () => videoInput.click());
 
 cameraInput.addEventListener("change", () => {
-  if (cameraInput.files && cameraInput.files[0]) setPreviewImage(cameraInput.files[0]);
+  if (cameraInput.files && cameraInput.files[0]) {
+    setPreviewImage(cameraInput.files[0]);
+    runDetection();
+  }
 });
 galleryInput.addEventListener("change", () => {
-  if (galleryInput.files && galleryInput.files[0]) setPreviewImage(galleryInput.files[0]);
+  if (galleryInput.files && galleryInput.files[0]) {
+    setPreviewImage(galleryInput.files[0]);
+    runDetection();
+  }
 });
-videoInput.addEventListener("change", () => {
-  if (videoInput.files && videoInput.files[0]) setPreviewFromVideoFile(videoInput.files[0]);
+videoInput.addEventListener("change", async () => {
+  if (videoInput.files && videoInput.files[0]) {
+    await setPreviewFromVideoFile(videoInput.files[0]);
+    if (currentFile) runDetection();
+  }
 });
 
 confSlider.addEventListener("input", () => {
   confValue.textContent = confSlider.value;
 });
 
-detectBtn.addEventListener("click", async () => {
+// Chụp/chọn ảnh và đếm AI là một thao tác gộp: không còn nút "Đếm tôm giống"
+// riêng, runDetection() được gọi ngay sau khi có ảnh từ camera/thư viện/video.
+async function runDetection() {
   if (!currentFile) return;
   clearError();
   showScreen("screen-loading");
@@ -428,7 +443,7 @@ detectBtn.addEventListener("click", async () => {
     showScreen("screen-capture");
     showError("Lỗi: " + e.message);
   }
-});
+}
 
 // ===================== Result dashboard =====================
 function renderResult(data) {

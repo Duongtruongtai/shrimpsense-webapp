@@ -70,7 +70,6 @@
           </button>
         </div>
 
-        <button id="detect-btn" class="btn-primary btn-block" disabled>Đếm tôm giống</button>
         <p id="error-msg" class="error-msg" hidden></p>
       </main>
 
@@ -88,15 +87,15 @@
     <section id="screen-ponds" class="screen" hidden>
       <header class="appbar">
         <span class="appbar-title">Hồ nuôi</span>
-        <span class="appbar-spacer"></span>
+        <button class="btn-icon" id="add-pond-top-btn" title="Thêm hồ">+</button>
       </header>
       <main class="content">
         <div id="pond-list" class="pond-list"></div>
         <div id="pond-empty" class="empty-hint" hidden>
           <p>Chưa có hồ nào.</p>
-          <p>Bấm "Thêm hồ" để bắt đầu quản lý.</p>
+          <p>Bấm nút "+" ở góc trên để bắt đầu quản lý.</p>
+          <button id="add-pond-btn" class="btn-secondary">+ Thêm hồ</button>
         </div>
-        <button id="add-pond-btn" class="btn-primary btn-block">+ Thêm hồ</button>
       </main>
 
       <nav class="bottom-nav">
