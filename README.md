@@ -1,4 +1,23 @@
+---
+title: ShrimpSense
+emoji: 🦐
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # ShrimpSense — Quản lý hồ giống & đếm tôm giống bằng AI (PWA cho iPhone)
+
+> **Deploy trên Hugging Face Spaces (khuyến nghị thay cho Render free):**
+> Render free chỉ có 512MB RAM, không đủ cho PyTorch + Ultralytics YOLO khi
+> suy luận ảnh thật — server bị kill (OOM) và trả lỗi 502 mỗi khi nhận
+> ảnh. Hugging Face Spaces (SDK Docker, tier CPU Basic miễn phí) cấp 16GB
+> RAM, dùng đúng `Dockerfile` hiện có của repo, không cần sửa code. Tạo
+> Space mới tại huggingface.co/new-space, chọn SDK "Docker", mục "Sync
+> with a GitHub repository" trỏ vào repo này — Space sẽ tự build lại mỗi
+> khi có commit mới trên `main`, giống hệt cách Render đang hoạt động.
 
 Web app đếm và phân loại kích thước tôm giống bằng YOLOv11n, tích hợp quản
 lý hồ giống (thêm/xóa hồ, lịch sử thả giống), đóng gói dạng Progressive
