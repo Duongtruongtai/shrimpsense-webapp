@@ -15,6 +15,7 @@ Day la module loi dung chung cho ca web app (app/main.py) va cac script
 phan tich/bao cao trong thu muc goc cua du an.
 """
 import base64
+import io
 import json
 import os
 import statistics
@@ -22,7 +23,15 @@ from functools import lru_cache
 
 import cv2
 import numpy as np
+from PIL import Image
 from ultralytics import YOLO
+
+try:
+    import pillow_heif
+
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 MODELS_DIR = os.path.join(APP_DIR, "models")
@@ -98,6 +107,47 @@ def soft_nms(boxes, scores, sigma=0.5, score_thresh=0.3):
         scores[rest] = scores[rest] * np.exp(-(ious ** 2) / sigma)
         indices = rest[scores[rest] > score_thresh]
     return [i for i in keep if scores[i] > score_thresh]
+
+
+def wbf_merge(boxes, scores, iou_thresh=0.55):
+    """Weighted Boxes Fusion (Solovyev et al., 2021), ban don-model: thay vi
+    loai bo/suy giam diem theo IoU (Hard/Soft-NMS), moi box moi duoc so
+    sanh voi box trung binh (fused) hien tai cua tung cum; neu IoU vuot
+    nguong, box duoc nhap vao cum va toa do cum duoc tinh lai bang trung
+    binh co trong so theo diem tin cay. Muc tieu: voi vat the manh/dai bi
+    duong cat tile chia doi (IoU giua hai phan rat thap, xem Muc 5.1), WBF
+    van co co hoi hop nhat chung thanh mot box duy nhat thay vi giu ca hai
+    nhu hai ca the rieng biet (nhu Hard/Soft-NMS lam)."""
+    if len(boxes) == 0:
+        return np.zeros((0, 4)), np.zeros((0,))
+    order = np.argsort(-scores)
+    boxes = boxes[order]
+    scores = scores[order]
+
+    cluster_boxes = []   # list cua list box trong moi cum
+    cluster_scores = []  # list cua list diem trong moi cum
+    fused = []            # box dai dien (trung binh co trong so) cua moi cum
+
+    for b, s in zip(boxes, scores):
+        best_cluster, best_iou = -1, 0.0
+        if fused:
+            ious = _iou(b, np.array(fused))
+            best_cluster = int(np.argmax(ious))
+            best_iou = float(ious[best_cluster])
+        if best_iou > iou_thresh:
+            cluster_boxes[best_cluster].append(b)
+            cluster_scores[best_cluster].append(s)
+            ws = np.array(cluster_scores[best_cluster])
+            bs = np.array(cluster_boxes[best_cluster])
+            fused[best_cluster] = (bs * ws[:, None]).sum(axis=0) / ws.sum()
+        else:
+            cluster_boxes.append([b])
+            cluster_scores.append([s])
+            fused.append(b.copy())
+
+    fused_boxes = np.array(fused)
+    fused_scores = np.array([float(np.mean(cs)) for cs in cluster_scores])
+    return fused_boxes, fused_scores
 
 
 def _single_pass_detect(model, image, conf):
@@ -192,6 +242,24 @@ def rotated_rect_measure(img, x1, y1, x2, y2, pad_ratio=0.15):
     return length, width, angle, length * width, False
 
 
+def calibrate_px_to_mm(reference_length_px, reference_length_mm):
+    """He so quy doi k (mm/pixel) = L_mm / L_px cua mot vat chuan da biet
+    kich thuoc thuc (vi du canh khay dem hoac the ArUco), dat cung mat
+    phang tieu cu voi tom luc chup. Xem cong thuc (8)-(9), Muc 3.7 bai bao.
+
+    LUU Y: ham nay chua duoc kiem chung bang du lieu anh co vat chuan
+    thuc trong nghien cuu hien tai (xem han che Muc 5.4) - he so k phai
+    duoc do lai cho moi thiet lap camera/khoang cach chup cu the."""
+    if reference_length_px <= 0:
+        raise ValueError("reference_length_px phai > 0")
+    return reference_length_mm / reference_length_px
+
+
+def px_to_mm(length_px, k):
+    """Quy doi chieu dai tu pixel sang mm: Length_mm = length_px * k."""
+    return length_px * k
+
+
 def classify_size(norm_area, small_max, medium_max):
     if norm_area < small_max:
         return "nho", COLOR_SMALL
@@ -224,6 +292,15 @@ def analyze_image(
 
     file_bytes = np.frombuffer(image_bytes, dtype=np.uint8)
     img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+    if img is None:
+        # cv2.imdecode khong doc duoc HEIC/HEIF (dinh dang mac dinh cua anh
+        # chon tu Thu vien anh tren iPhone, khac voi anh JPEG chup truc
+        # tiep qua input[capture]) - thu lai bang Pillow + pillow-heif.
+        try:
+            pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+            img = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+        except Exception:
+            img = None
     if img is None:
         raise ValueError("Khong doc duoc anh. Vui long thu anh JPG/PNG khac.")
     h, w = img.shape[:2]
