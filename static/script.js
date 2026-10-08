@@ -294,20 +294,6 @@ function stopCamera() {
   viewfinderVideo.srcObject = null;
 }
 
-function captureFrameFromCamera() {
-  const canvas = document.createElement("canvas");
-  canvas.width = viewfinderVideo.videoWidth;
-  canvas.height = viewfinderVideo.videoHeight;
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(viewfinderVideo, 0, 0, canvas.width, canvas.height);
-  canvas.toBlob((blob) => {
-    if (blob) {
-      setPreviewImage(new File([blob], "capture.jpg", { type: "image/jpeg" }));
-      runDetection();
-    }
-  }, "image/jpeg", 0.92);
-}
-
 // ===================== Capture screen =====================
 const cameraInput = document.getElementById("file-input-camera");
 const galleryInput = document.getElementById("file-input-gallery");
@@ -342,6 +328,14 @@ function resetCaptureScreen() {
 }
 
 function setPreviewImage(file) {
+  if (!file || file.size < 2048) {
+    // Anh qua nho (<2KB) gan nhu chac chan la file rong/hong, vd camera
+    // tra ve 0 byte do loi phan quyen - bao loi ngay thay vi gui len
+    // server roi nguoi dung thay "0 con tom" ma khong hieu vi sao.
+    currentFile = null;
+    showError("Ảnh chụp bị lỗi hoặc rỗng, vui lòng thử chụp lại.");
+    return false;
+  }
   currentFile = file;
   previewVideo.hidden = true;
   const url = URL.createObjectURL(file);
@@ -349,6 +343,7 @@ function setPreviewImage(file) {
   previewImg.hidden = false;
   clearError();
   stopCamera();
+  return true;
 }
 
 async function setPreviewFromVideoFile(file) {
@@ -386,26 +381,28 @@ function extractFrameFromVideo(videoEl) {
   });
 }
 
+// QUAN TRONG: luon dung camera goc cua may (input file capture) thay vi
+// chup tu luong video truc tiep (getUserMedia). Ly do: Safari tren iOS o
+// che do PWA da cai (standalone) co nhieu loi WebKit da biet khi dung
+// getUserMedia - co the cap quyen thanh cong nhung tra ve khung hinh
+// den/trong, khien anh chup duoc khong co noi dung that va model tra ve
+// 0 ket qua (dung nhu loi nguoi dung gap phai). Luong video "viewfinder"
+// chi de xem truoc cho dep giao dien; ANH THAT DUA VAO MODEL luon qua
+// cameraInput (da kiem chung on dinh tren moi trinh duyet/thiet bi).
 fabBtn.addEventListener("click", () => {
-  if (cameraStream && viewfinderVideo.videoWidth) {
-    captureFrameFromCamera();
-  } else {
-    cameraInput.click();
-  }
+  cameraInput.click();
 });
 galleryBtn.addEventListener("click", () => galleryInput.click());
 videoBtn.addEventListener("click", () => videoInput.click());
 
 cameraInput.addEventListener("change", () => {
   if (cameraInput.files && cameraInput.files[0]) {
-    setPreviewImage(cameraInput.files[0]);
-    runDetection();
+    if (setPreviewImage(cameraInput.files[0])) runDetection();
   }
 });
 galleryInput.addEventListener("change", () => {
   if (galleryInput.files && galleryInput.files[0]) {
-    setPreviewImage(galleryInput.files[0]);
-    runDetection();
+    if (setPreviewImage(galleryInput.files[0])) runDetection();
   }
 });
 videoInput.addEventListener("change", async () => {
@@ -441,7 +438,14 @@ async function runDetection() {
     showScreen("screen-result");
   } catch (e) {
     showScreen("screen-capture");
-    showError("Lỗi: " + e.message);
+    if (e instanceof TypeError) {
+      // fetch() nem TypeError khi khong ket noi duoc server (mat mang,
+      // link hong/het han...) - "Failed to fetch" rat kho hieu voi
+      // nguoi dung thuong, thay bang thong bao ro nghia hon.
+      showError("Không kết nối được tới máy chủ. Kiểm tra lại mạng, hoặc link đang dùng có thể đã hết hạn.");
+    } else {
+      showError("Lỗi: " + e.message);
+    }
   }
 }
 
@@ -451,6 +455,7 @@ function renderResult(data) {
   resetZoom();
   document.getElementById("stat-total").textContent = data.total_count;
   document.getElementById("stat-mean").textContent = data.mean_relative_size_px;
+  document.getElementById("zero-hint").hidden = data.total_count > 0;
 
   const cvTag = document.getElementById("cv-tag");
   cvTag.textContent = `CV ${data.cv_percent}%`;

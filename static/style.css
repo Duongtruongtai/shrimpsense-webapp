@@ -277,6 +277,13 @@ input[type="range"] { width: 100%; accent-color: var(--primary); }
 
 .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 
+.zero-hint {
+  background: #fff3e0; border: 1px solid var(--small); border-radius: var(--radius-sm);
+  padding: 12px 14px; margin-top: 14px; font-size: 13px; color: #8a4a12;
+}
+.zero-hint strong { display: block; margin-bottom: 4px; }
+.zero-hint p { margin: 0; line-height: 1.5; }
+
 .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
 
 /* ---------- History timeline ---------- */
