@@ -101,7 +101,7 @@ def soft_nms(boxes, scores, sigma=0.5, score_thresh=0.3):
 
 
 def _single_pass_detect(model, image, conf):
-    results = model.predict(image, verbose=False, device="cpu", conf=conf)[0]
+    results = model.predict(image, verbose=False, device="cpu", conf=conf, max_det=3000)[0]
     boxes = np.array([b.xyxy[0].tolist() for b in results.boxes]) if len(results.boxes) else np.zeros((0, 4))
     scores = np.array([float(b.conf[0]) for b in results.boxes]) if len(results.boxes) else np.zeros((0,))
     return boxes, scores
@@ -113,7 +113,7 @@ def _tiled_pass_detect(model, image, window, overlap, conf, sigma, soft_nms_scor
     all_boxes, all_scores = [], []
     for (x0, y0, x1, y1) in tiles:
         patch = image[y0:y1, x0:x1]
-        results = model.predict(patch, verbose=False, device="cpu", conf=conf)[0]
+        results = model.predict(patch, verbose=False, device="cpu", conf=conf, max_det=3000)[0]
         for box in results.boxes:
             bx1, by1, bx2, by2 = box.xyxy[0].tolist()
             all_boxes.append([bx1 + x0, by1 + y0, bx2 + x0, by2 + y0])

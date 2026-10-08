@@ -4,6 +4,9 @@ let currentPondName = null;
 let currentFile = null;
 let lastResult = null;
 let histChart = null;
+let donutChart = null;
+let cameraStream = null;
+let pendingDeleteRecordId = null;
 
 // ===================== Navigation =====================
 const screens = ["screen-capture", "screen-ponds", "screen-pond-detail", "screen-loading", "screen-result"];
@@ -12,6 +15,11 @@ function showScreen(id) {
   screens.forEach((s) => {
     document.getElementById(s).hidden = s !== id;
   });
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.nav === id);
+  });
+  if (id === "screen-capture") startCamera();
+  else stopCamera();
   window.scrollTo(0, 0);
 }
 
@@ -27,11 +35,10 @@ function goHome() {
   showScreen("screen-capture");
 }
 
-document.getElementById("open-ponds-btn").addEventListener("click", async () => {
+document.getElementById("nav-ponds-btn").addEventListener("click", async () => {
   showScreen("screen-ponds");
   await loadPonds();
 });
-document.getElementById("ponds-back-btn").addEventListener("click", goHome);
 
 function updatePondBanner() {
   const banner = document.getElementById("capture-pond-banner");
@@ -46,6 +53,16 @@ document.getElementById("capture-pond-clear").addEventListener("click", () => {
   currentPondId = null;
   currentPondName = null;
   updatePondBanner();
+});
+
+// ===================== Settings bottom sheet =====================
+document.getElementById("open-settings-btn").addEventListener("click", () => {
+  document.getElementById("sheet-settings").hidden = false;
+});
+document.querySelectorAll("[data-close-sheet]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.closest(".sheet-backdrop").hidden = true;
+  });
 });
 
 // ===================== API helpers =====================
@@ -117,7 +134,7 @@ document.getElementById("confirm-add-pond").addEventListener("click", async () =
   loadPonds();
 });
 
-// ===================== Pond detail / history =====================
+// ===================== Pond detail / history (timeline + swipe-to-delete) =====================
 async function openPond(id, name) {
   currentPondId = id;
   currentPondName = name;
@@ -140,43 +157,86 @@ async function loadHistory() {
   empty.hidden = true;
   data.records.forEach((r) => {
     const photo = r.ai_count_result && r.ai_count_result.annotated_image_base64;
-    const card = document.createElement("div");
-    card.className = "history-card";
-    card.innerHTML = `
-      ${photo ? `<img class="history-thumb" src="data:image/jpeg;base64,${photo}" />` : ""}
-      <div class="history-main">
-        <div class="species">${escapeHtml(r.species_name)}</div>
-        <div class="meta">Ngày thả: ${formatDate(r.stocking_date)}${photo ? " · có ảnh đếm AI" : ""}</div>
-      </div>
-      <div class="history-right">
-        <div class="history-qty">${r.quantity.toLocaleString("vi-VN")} con</div>
-        <button class="history-delete" data-record-id="${r.id}" title="Xóa lần thả này">🗑</button>
+    const item = document.createElement("div");
+    item.className = "timeline-item";
+    item.innerHTML = `
+      <span class="timeline-dot"></span>
+      <div class="timeline-card-wrap">
+        <div class="timeline-delete-bg">Xóa 🗑</div>
+        <div class="timeline-card" data-record-id="${r.id}">
+          ${photo ? `<img class="history-thumb" src="data:image/jpeg;base64,${photo}" />` : ""}
+          <div class="history-main">
+            <div class="species">${escapeHtml(r.species_name)}</div>
+            <div class="meta">Ngày thả: ${formatDate(r.stocking_date)}${photo ? " · có ảnh đếm AI" : ""}</div>
+          </div>
+          <div class="history-qty">${r.quantity.toLocaleString("vi-VN")} con</div>
+        </div>
       </div>
     `;
-    card.querySelector(".history-delete").addEventListener("click", (e) => {
-      e.stopPropagation();
-      deleteStockingRecord(r.id);
-    });
+    const cardEl = item.querySelector(".timeline-card");
     if (photo) {
-      card.querySelector(".history-thumb").addEventListener("click", (e) => {
+      cardEl.querySelector(".history-thumb").addEventListener("click", (e) => {
         e.stopPropagation();
         openImageViewer(`data:image/jpeg;base64,${photo}`);
       });
     }
-    list.appendChild(card);
+    item.querySelector(".timeline-delete-bg").addEventListener("click", () => openDeleteConfirm(r.id));
+    attachSwipeToDelete(cardEl, r.id);
+    list.appendChild(item);
   });
 }
 
-function openImageViewer(src) {
-  document.getElementById("viewer-img").src = src;
-  document.getElementById("modal-image-viewer").hidden = false;
+function attachSwipeToDelete(cardEl, recordId) {
+  const REVEAL = -80;
+  let startX = 0;
+  let dx = 0;
+  let dragging = false;
+
+  cardEl.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    startX = e.clientX;
+    cardEl.setPointerCapture(e.pointerId);
+    cardEl.style.transition = "none";
+  });
+  cardEl.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    dx = Math.min(0, Math.max(REVEAL * 1.2, e.clientX - startX));
+    cardEl.style.transform = `translateX(${dx}px)`;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    cardEl.style.transition = "transform 0.15s ease";
+    if (dx < REVEAL / 2) {
+      cardEl.style.transform = `translateX(${REVEAL}px)`;
+    } else {
+      cardEl.style.transform = "translateX(0)";
+    }
+    if (Math.abs(dx) < 4) {
+      // coi nhu 1 cu tap/click, khong phai vuot
+    }
+    dx = 0;
+  }
+  cardEl.addEventListener("pointerup", endDrag);
+  cardEl.addEventListener("pointercancel", endDrag);
 }
 
-async function deleteStockingRecord(recordId) {
-  if (!confirm("Xóa lần thả giống này? Chỉ mục này sẽ bị xóa, các lần khác vẫn giữ nguyên.")) return;
-  await fetch(`/api/ponds/${currentPondId}/stocking/${recordId}`, { method: "DELETE" });
-  await loadHistory();
+function openDeleteConfirm(recordId) {
+  pendingDeleteRecordId = recordId;
+  document.getElementById("modal-confirm-delete").hidden = false;
 }
+document.getElementById("cancel-delete-record").addEventListener("click", () => {
+  document.getElementById("modal-confirm-delete").hidden = true;
+  pendingDeleteRecordId = null;
+  loadHistory(); // snap moi the ve vi tri dong lai
+});
+document.getElementById("confirm-delete-record").addEventListener("click", async () => {
+  if (pendingDeleteRecordId == null) return;
+  await fetch(`/api/ponds/${currentPondId}/stocking/${pendingDeleteRecordId}`, { method: "DELETE" });
+  pendingDeleteRecordId = null;
+  document.getElementById("modal-confirm-delete").hidden = true;
+  await loadHistory();
+});
 
 document.getElementById("delete-pond-btn").addEventListener("click", async () => {
   if (!currentPondId) return;
@@ -189,24 +249,66 @@ document.getElementById("delete-pond-btn").addEventListener("click", async () =>
 });
 
 document.getElementById("open-capture-btn").addEventListener("click", () => {
-  // currentPondId da duoc set khi mo man hinh chi tiet ho - giu nguyen de
-  // sau khi dem xong, luu lich su se tu dong gan vao dung ho nay.
   resetCaptureScreen();
   updatePondBanner();
   showScreen("screen-capture");
 });
 
+function openImageViewer(src) {
+  document.getElementById("viewer-img").src = src;
+  document.getElementById("modal-image-viewer").hidden = false;
+}
+
+// ===================== Live camera viewfinder =====================
+const viewfinderVideo = document.getElementById("viewfinder-video");
+const viewfinderHint = document.getElementById("viewfinder-hint");
+
+async function startCamera() {
+  if (cameraStream || currentFile) return; // da chay hoac dang xem preview
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment", width: { ideal: 1280 } },
+      audio: false,
+    });
+    viewfinderVideo.srcObject = cameraStream;
+    viewfinderVideo.hidden = false;
+    viewfinderHint.querySelector("p").textContent = "Căn khay tôm vào khung hình rồi bấm nút chụp";
+  } catch (e) {
+    // khong co quyen / khong co camera -> giu hint, dung nut Chup anh (file input) lam fallback
+    cameraStream = null;
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach((t) => t.stop());
+    cameraStream = null;
+  }
+  viewfinderVideo.hidden = true;
+  viewfinderVideo.srcObject = null;
+}
+
+function captureFrameFromCamera() {
+  const canvas = document.createElement("canvas");
+  canvas.width = viewfinderVideo.videoWidth;
+  canvas.height = viewfinderVideo.videoHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(viewfinderVideo, 0, 0, canvas.width, canvas.height);
+  canvas.toBlob((blob) => {
+    if (blob) setPreviewImage(new File([blob], "capture.jpg", { type: "image/jpeg" }));
+  }, "image/jpeg", 0.92);
+}
+
 // ===================== Capture screen =====================
-const dropZone = document.getElementById("drop-zone");
 const cameraInput = document.getElementById("file-input-camera");
 const galleryInput = document.getElementById("file-input-gallery");
 const videoInput = document.getElementById("file-input-video");
-const cameraBtn = document.getElementById("camera-btn");
+const fabBtn = document.getElementById("fab-capture-btn");
 const galleryBtn = document.getElementById("gallery-btn");
 const videoBtn = document.getElementById("video-btn");
 const previewImg = document.getElementById("preview-img");
 const previewVideo = document.getElementById("preview-video");
-const dropHint = document.querySelector(".drop-zone-hint");
 const detectBtn = document.getElementById("detect-btn");
 const errorMsg = document.getElementById("error-msg");
 const confSlider = document.getElementById("conf-slider");
@@ -225,12 +327,12 @@ function resetCaptureScreen() {
   previewImg.hidden = true;
   previewVideo.hidden = true;
   previewImg.src = "";
-  dropHint.hidden = false;
   detectBtn.disabled = true;
   cameraInput.value = "";
   galleryInput.value = "";
   videoInput.value = "";
   clearError();
+  startCamera();
 }
 
 function setPreviewImage(file) {
@@ -239,16 +341,16 @@ function setPreviewImage(file) {
   const url = URL.createObjectURL(file);
   previewImg.src = url;
   previewImg.hidden = false;
-  dropHint.hidden = true;
   detectBtn.disabled = false;
   clearError();
+  stopCamera();
 }
 
 async function setPreviewFromVideoFile(file) {
-  dropHint.hidden = true;
   previewImg.hidden = true;
   previewVideo.hidden = false;
   previewVideo.src = URL.createObjectURL(file);
+  stopCamera();
   try {
     const frameBlob = await extractFrameFromVideo(previewVideo);
     currentFile = new File([frameBlob], "video_frame.jpg", { type: "image/jpeg" });
@@ -280,10 +382,15 @@ function extractFrameFromVideo(videoEl) {
   });
 }
 
-cameraBtn.addEventListener("click", () => cameraInput.click());
+fabBtn.addEventListener("click", () => {
+  if (cameraStream && viewfinderVideo.videoWidth) {
+    captureFrameFromCamera();
+  } else {
+    cameraInput.click();
+  }
+});
 galleryBtn.addEventListener("click", () => galleryInput.click());
 videoBtn.addEventListener("click", () => videoInput.click());
-dropZone.addEventListener("click", () => galleryInput.click());
 
 cameraInput.addEventListener("change", () => {
   if (cameraInput.files && cameraInput.files[0]) setPreviewImage(cameraInput.files[0]);
@@ -323,12 +430,23 @@ detectBtn.addEventListener("click", async () => {
   }
 });
 
-// ===================== Result screen =====================
+// ===================== Result dashboard =====================
 function renderResult(data) {
   document.getElementById("result-img").src = "data:image/jpeg;base64," + data.annotated_image_base64;
+  resetZoom();
   document.getElementById("stat-total").textContent = data.total_count;
   document.getElementById("stat-mean").textContent = data.mean_relative_size_px;
-  document.getElementById("stat-cv").textContent = data.cv_percent + "%";
+
+  const cvTag = document.getElementById("cv-tag");
+  cvTag.textContent = `CV ${data.cv_percent}%`;
+  cvTag.classList.remove("good", "warn");
+  if (data.cv_percent < 15) {
+    cvTag.classList.add("good");
+    cvTag.textContent += " · Rất đều";
+  } else if (data.cv_percent > 25) {
+    cvTag.classList.add("warn");
+    cvTag.textContent += " · Thiếu đồng đều";
+  }
 
   document.getElementById("count-nho").textContent = data.size_counts.nho;
   document.getElementById("count-vua").textContent = data.size_counts.vua;
@@ -337,6 +455,7 @@ function renderResult(data) {
   document.getElementById("pct-vua").textContent = data.size_percent.vua + "%";
   document.getElementById("pct-lon").textContent = data.size_percent.lon + "%";
 
+  renderDonut(data.size_counts);
   renderHistogram(data.relative_sizes_px);
 
   const info = document.getElementById("pipeline-info");
@@ -346,6 +465,30 @@ function renderResult(data) {
   } else {
     info.hidden = true;
   }
+}
+
+function renderDonut(sizeCounts) {
+  const canvas = document.getElementById("donut-chart");
+  if (typeof Chart === "undefined") {
+    canvas.hidden = true;
+    return;
+  }
+  canvas.hidden = false;
+  if (donutChart) donutChart.destroy();
+  donutChart = new Chart(canvas.getContext("2d"), {
+    type: "doughnut",
+    data: {
+      labels: ["Nhỏ", "Vừa", "Lớn"],
+      datasets: [
+        {
+          data: [sizeCounts.nho, sizeCounts.vua, sizeCounts.lon],
+          backgroundColor: ["#ED7D31", "#2CA02C", "#D62728"],
+          borderWidth: 0,
+        },
+      ],
+    },
+    options: { cutout: "65%", plugins: { legend: { display: false }, tooltip: { enabled: true } } },
+  });
 }
 
 function renderHistogram(values) {
@@ -374,7 +517,7 @@ function renderHistogram(values) {
 
   histChart = new Chart(ctx, {
     type: "bar",
-    data: { labels, datasets: [{ label: "Số lượng", data: bins, backgroundColor: "#ED7D31", borderRadius: 4 }] },
+    data: { labels, datasets: [{ label: "Số lượng", data: bins, backgroundColor: "#0F766E", borderRadius: 4 }] },
     options: {
       responsive: true,
       plugins: { legend: { display: false } },
@@ -390,6 +533,69 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   resetCaptureScreen();
   showScreen("screen-capture");
 });
+
+document.getElementById("export-pdf-btn").addEventListener("click", () => {
+  window.print();
+});
+
+// ===================== Pinch-to-zoom tren anh ket qua =====================
+const zoomWrap = document.getElementById("zoom-wrap");
+const resultImg = document.getElementById("result-img");
+let zoomScale = 1;
+let zoomTranslate = { x: 0, y: 0 };
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+let panStart = null;
+
+function applyZoomTransform() {
+  resultImg.style.transform = `translate(${zoomTranslate.x}px, ${zoomTranslate.y}px) scale(${zoomScale})`;
+}
+function resetZoom() {
+  zoomScale = 1;
+  zoomTranslate = { x: 0, y: 0 };
+  applyZoomTransform();
+}
+
+zoomWrap.addEventListener(
+  "touchstart",
+  (e) => {
+    if (e.touches.length === 2) {
+      const [a, b] = e.touches;
+      pinchStartDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      pinchStartScale = zoomScale;
+    } else if (e.touches.length === 1 && zoomScale > 1) {
+      panStart = { x: e.touches[0].clientX - zoomTranslate.x, y: e.touches[0].clientY - zoomTranslate.y };
+    }
+  },
+  { passive: true }
+);
+
+zoomWrap.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length === 2 && pinchStartDist) {
+      const [a, b] = e.touches;
+      const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      zoomScale = Math.min(4, Math.max(1, pinchStartScale * (dist / pinchStartDist)));
+      applyZoomTransform();
+    } else if (e.touches.length === 1 && panStart) {
+      zoomTranslate.x = e.touches[0].clientX - panStart.x;
+      zoomTranslate.y = e.touches[0].clientY - panStart.y;
+      applyZoomTransform();
+    }
+  },
+  { passive: true }
+);
+
+zoomWrap.addEventListener("touchend", (e) => {
+  if (e.touches.length === 0) {
+    pinchStartDist = 0;
+    panStart = null;
+    if (zoomScale <= 1.02) resetZoom();
+  }
+});
+
+zoomWrap.addEventListener("dblclick", resetZoom);
 
 // ===================== Save to history =====================
 document.getElementById("save-history-btn").addEventListener("click", async () => {
@@ -480,4 +686,4 @@ if ("serviceWorker" in navigator) {
 }
 
 // ===================== Init =====================
-// Man hinh mo dau la Chup & Dem (trang chu) - khong can tai gi truoc.
+startCamera();

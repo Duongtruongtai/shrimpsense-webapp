@@ -1,7 +1,7 @@
 // Service worker toi gian cho ShrimpSense PWA - chi cache "vo" giao dien
 // tinh (HTML/CSS/JS/icon) de mo app nhanh hon va co bieu tuong ngoai man
 // hinh chinh; KHONG cache /api/* vi ket qua detect la du lieu dong.
-const CACHE_NAME = "shrimpsense-shell-v1";
+const CACHE_NAME = "shrimpsense-shell-v2";
 const SHELL_FILES = [
   "/",
   "/static/style.css",

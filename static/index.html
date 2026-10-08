@@ -6,12 +6,16 @@
   <title>ShrimpSense</title>
 
   <link rel="manifest" href="/static/manifest.json" />
-  <meta name="theme-color" content="#ED7D31" />
+  <meta name="theme-color" content="#0F766E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ShrimpSense" />
   <link rel="apple-touch-icon" href="/static/icons/icon-180.png" />
   <link rel="icon" href="/static/icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/static/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
@@ -19,58 +23,71 @@
 <body>
   <div class="app">
 
-    <!-- ===================== SCREEN: Chup/chon anh (TRANG CHU) ===================== -->
+    <!-- ===================== SCREEN: Chup & Dem (TRANG CHU) ===================== -->
     <section id="screen-capture" class="screen">
       <header class="appbar">
-        <span class="appbar-title" id="capture-title">🦐 ShrimpSense</span>
-        <button class="btn-icon" id="open-ponds-btn" title="Quản lý hồ giống">🗂</button>
+        <span class="appbar-title">🦐 ShrimpSense</span>
+        <button class="btn-icon" id="open-settings-btn" title="Cài đặt">⚙️</button>
       </header>
-      <main class="content">
+      <main class="content content-capture">
         <div id="capture-pond-banner" class="pond-banner" hidden>
           Đang đếm cho hồ: <strong id="capture-pond-name"></strong>
           <button id="capture-pond-clear" class="link-btn">Bỏ chọn</button>
         </div>
 
-        <div id="drop-zone" class="drop-zone">
-          <div class="drop-zone-hint">
-            <span class="icon">🦐</span>
-            <p>Chụp ảnh, chọn ảnh hoặc quay video tôm giống</p>
+        <!-- Viewfinder: camera truc tiep (neu duoc cap quyen), fallback ve nut chup anh thuong -->
+        <div id="viewfinder" class="viewfinder">
+          <video id="viewfinder-video" class="viewfinder-video" autoplay muted playsinline hidden></video>
+          <div class="viewfinder-corners" aria-hidden="true">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
           </div>
+
           <img id="preview-img" class="preview-img" hidden />
           <video id="preview-video" class="preview-img" hidden muted playsinline></video>
+
+          <div id="viewfinder-hint" class="viewfinder-hint">
+            <span class="icon">🦐</span>
+            <p>Căn khay tôm vào khung hình rồi bấm nút chụp</p>
+          </div>
         </div>
 
         <input id="file-input-camera" type="file" accept="image/*" capture="environment" hidden />
         <input id="file-input-gallery" type="file" accept="image/*" hidden />
         <input id="file-input-video" type="file" accept="video/*" capture="environment" hidden />
 
-        <div class="capture-buttons three">
-          <button type="button" id="camera-btn" class="btn-capture btn-camera">
-            <span class="icon">📷</span> Chụp ảnh
+        <div class="capture-row">
+          <button type="button" id="gallery-btn" class="btn-side" title="Chọn từ thư viện">
+            <span class="icon">🖼️</span>
           </button>
-          <button type="button" id="gallery-btn" class="btn-capture btn-gallery">
-            <span class="icon">🖼️</span> Thư viện
-          </button>
-          <button type="button" id="video-btn" class="btn-capture btn-gallery">
-            <span class="icon">🎥</span> Quay video
-          </button>
-        </div>
 
-        <div class="field-row">
-          <label for="conf-slider">Ngưỡng tin cậy: <span id="conf-value">0.25</span></label>
-          <input id="conf-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.25" />
+          <button type="button" id="fab-capture-btn" class="fab" title="Chụp ảnh">
+            <span class="fab-ring"></span>
+          </button>
+
+          <button type="button" id="video-btn" class="btn-side" title="Quay video">
+            <span class="icon">🎥</span>
+          </button>
         </div>
 
         <button id="detect-btn" class="btn-primary btn-block" disabled>Đếm tôm giống</button>
         <p id="error-msg" class="error-msg" hidden></p>
       </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="screen-capture">
+          <span class="nav-icon">📷</span><span>Chụp &amp; Đếm</span>
+        </button>
+        <button class="nav-item" id="nav-ponds-btn">
+          <span class="nav-icon">🗂</span><span>Hồ nuôi</span>
+        </button>
+      </nav>
     </section>
 
-    <!-- ===================== SCREEN: Danh sach ho (THEM) ===================== -->
+    <!-- ===================== SCREEN: Danh sach ho ===================== -->
     <section id="screen-ponds" class="screen" hidden>
       <header class="appbar">
-        <button class="btn-back" id="ponds-back-btn">‹</button>
-        <span class="appbar-title">Quản lý hồ giống</span>
+        <span class="appbar-title">Hồ nuôi</span>
         <span class="appbar-spacer"></span>
       </header>
       <main class="content">
@@ -81,9 +98,18 @@
         </div>
         <button id="add-pond-btn" class="btn-primary btn-block">+ Thêm hồ</button>
       </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" data-nav="screen-capture">
+          <span class="nav-icon">📷</span><span>Chụp &amp; Đếm</span>
+        </button>
+        <button class="nav-item active" data-nav="screen-ponds">
+          <span class="nav-icon">🗂</span><span>Hồ nuôi</span>
+        </button>
+      </nav>
     </section>
 
-    <!-- ===================== SCREEN: Chi tiet ho (THEM) ===================== -->
+    <!-- ===================== SCREEN: Chi tiet ho ===================== -->
     <section id="screen-pond-detail" class="screen" hidden>
       <header class="appbar">
         <button class="btn-back" data-nav="screen-ponds">‹</button>
@@ -94,7 +120,8 @@
         <button id="open-capture-btn" class="btn-primary btn-block btn-capture-cta">📷 Đếm tôm giống cho hồ này</button>
 
         <h3 class="section-title">Lịch sử thả giống</h3>
-        <div id="history-list" class="history-list"></div>
+        <p class="note">Vuốt sang trái trên một mục để xóa riêng mục đó.</p>
+        <div id="history-list" class="history-timeline"></div>
         <div id="history-empty" class="empty-hint" hidden>
           <p>Hồ này chưa có lịch sử thả giống.</p>
         </div>
@@ -109,7 +136,7 @@
       </main>
     </section>
 
-    <!-- ===================== SCREEN: Ket qua ===================== -->
+    <!-- ===================== SCREEN: Ket qua (Dashboard) ===================== -->
     <section id="screen-result" class="screen" hidden>
       <header class="appbar">
         <button class="btn-back" data-nav="screen-capture">‹</button>
@@ -117,50 +144,78 @@
         <span class="appbar-spacer"></span>
       </header>
       <main class="content">
-        <img id="result-img" class="result-img" />
+        <div id="zoom-wrap" class="zoom-wrap">
+          <img id="result-img" class="result-img" draggable="false" />
+        </div>
+        <p class="note zoom-hint">Chụm hai ngón tay để phóng to / thu nhỏ ảnh</p>
 
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-value" id="stat-total">0</div>
-            <div class="stat-label">Tổng số (con)</div>
+        <div class="summary-card">
+          <div class="summary-total">
+            <div class="summary-total-value" id="stat-total">0</div>
+            <div class="summary-total-label">con tôm giống</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value" id="stat-mean">0</div>
-            <div class="stat-label">Kích thước TB (px)</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="stat-cv">0%</div>
-            <div class="stat-label">Độ biến thiên (CV)</div>
+          <div class="summary-side">
+            <div class="cv-row">
+              <span id="cv-tag" class="cv-tag">CV 0%</span>
+            </div>
+            <div class="summary-mini">
+              <span id="stat-mean">0</span> px kích thước TB
+            </div>
           </div>
         </div>
 
-        <div class="size-breakdown">
-          <div class="size-row size-small">
-            <span class="dot"></span><span class="size-name">Nhỏ</span>
-            <span class="size-count" id="count-nho">0</span>
-            <span class="size-pct" id="pct-nho">0%</span>
-          </div>
-          <div class="size-row size-medium">
-            <span class="dot"></span><span class="size-name">Vừa</span>
-            <span class="size-count" id="count-vua">0</span>
-            <span class="size-pct" id="pct-vua">0%</span>
-          </div>
-          <div class="size-row size-large">
-            <span class="dot"></span><span class="size-name">Lớn</span>
-            <span class="size-count" id="count-lon">0</span>
-            <span class="size-pct" id="pct-lon">0%</span>
+        <h3 class="section-title">Phân bố kích thước</h3>
+        <div class="donut-wrap">
+          <canvas id="donut-chart" width="160" height="160"></canvas>
+          <div class="size-breakdown">
+            <div class="size-row size-small">
+              <span class="dot"></span><span class="size-name">Nhỏ</span>
+              <span class="size-count" id="count-nho">0</span>
+              <span class="size-pct" id="pct-nho">0%</span>
+            </div>
+            <div class="size-row size-medium">
+              <span class="dot"></span><span class="size-name">Vừa</span>
+              <span class="size-count" id="count-vua">0</span>
+              <span class="size-pct" id="pct-vua">0%</span>
+            </div>
+            <div class="size-row size-large">
+              <span class="dot"></span><span class="size-name">Lớn</span>
+              <span class="size-count" id="count-lon">0</span>
+              <span class="size-pct" id="pct-lon">0%</span>
+            </div>
           </div>
         </div>
 
-        <canvas id="hist-chart" height="160"></canvas>
+        <details class="hist-details">
+          <summary>Chi tiết phân bố kích thước (biểu đồ cột, px)</summary>
+          <canvas id="hist-chart" height="160"></canvas>
+        </details>
+
         <p id="pipeline-info" class="note" hidden></p>
-        <p class="note">* Kích thước đo bằng hình chữ nhật xoay bất biến góc nghiêng (pixel), không quy đổi mm.</p>
+        <p class="note">* Kích thước đo bằng hình chữ nhật xoay bất biến góc nghiêng (pixel), không quy đổi mm trừ khi đã hiệu chỉnh camera.</p>
 
-        <button id="save-history-btn" class="btn-primary btn-block">💾 Lưu vào lịch sử hồ</button>
+        <div class="cta-row">
+          <button id="save-history-btn" class="btn-primary">💾 Lưu vào Hồ nuôi</button>
+          <button id="export-pdf-btn" class="btn-secondary-solid">🖨️ Xuất báo cáo</button>
+        </div>
         <button id="reset-btn" class="btn-secondary btn-block">Đếm ảnh khác</button>
       </main>
     </section>
 
+  </div>
+
+  <!-- ===================== BOTTOM SHEET: Cai dat ===================== -->
+  <div id="sheet-settings" class="sheet-backdrop" hidden>
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <h3>Cài đặt nhận diện</h3>
+      <div class="field-row">
+        <label for="conf-slider">Ngưỡng tin cậy (Soft-NMS): <span id="conf-value">0.25</span></label>
+        <input id="conf-slider" type="range" min="0.05" max="0.8" step="0.05" value="0.25" />
+        <p class="note">Ngưỡng thấp hơn giữ lại nhiều phát hiện mờ hơn (có thể lẫn nhiễu); ngưỡng cao hơn chặt chẽ hơn nhưng dễ bỏ sót tôm nhỏ/mờ.</p>
+      </div>
+      <button class="btn-primary btn-block" data-close-sheet>Xong</button>
+    </div>
   </div>
 
   <!-- ===================== MODAL: Them ho ===================== -->
@@ -195,6 +250,18 @@
       <div class="modal-actions">
         <button class="btn-secondary" data-close-modal>Hủy</button>
         <button class="btn-primary" id="confirm-save-stocking">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: Xac nhan xoa 1 ban ghi ===================== -->
+  <div id="modal-confirm-delete" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3>Xóa lần thả giống này?</h3>
+      <p class="note" id="confirm-delete-text">Chỉ mục này sẽ bị xóa, các lần khác vẫn giữ nguyên.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancel-delete-record">Hủy</button>
+        <button class="btn-danger" id="confirm-delete-record">Xóa</button>
       </div>
     </div>
   </div>
