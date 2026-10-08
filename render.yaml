@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: shrimpsense-webapp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8000
+    # Luu y: goi free cua Render KHONG co persistent disk - moi lan deploy
+    # lai hoac service "ngu" roi thuc day (sau ~15 phut khong co request)
+    # se lam MAT du lieu SQLite (ho/lich su tha giong). Neu can du lieu
+    # ton tai lau dai, nang cap len goi tra phi va bo comment phan disk
+    # ben duoi.
+    # disk:
+    #   name: shrimpsense-data
+    #   mountPath: /app/app/data
+    #   sizeGB: 1

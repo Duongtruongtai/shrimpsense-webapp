@@ -135,12 +135,30 @@ docker build -t shrimpsense-webapp .
 docker run -p 8000:8000 shrimpsense-webapp
 ```
 
-## Deploy để có link công khai lâu dài (tùy chọn)
+## Deploy để có link cố định (khuyến nghị — thay cho cloudflared tunnel)
 
-Link cloudflared ở trên chỉ tạm thời. Muốn link cố định, deploy lên dịch
-vụ hỗ trợ Docker miễn phí (Render.com, Hugging Face Spaces, Railway.app)
-bằng `Dockerfile` có sẵn — cần bạn tự đăng nhập tài khoản cá nhân và
-connect repo, code đã sẵn sàng deploy không cần sửa gì thêm.
+Link cloudflared chỉ tạm thời: nó chết ngay khi máy chạy server tắt, ngủ,
+mất mạng, hoặc tiến trình bị dừng — **không dùng để cài app lâu dài trên
+iPhone được**. Muốn icon trên Màn hình chính luôn mở được app, cần deploy
+lên một dịch vụ chạy 24/7 thật sự. Repo này đã có sẵn `Dockerfile` +
+`render.yaml` nên deploy lên Render.com chỉ mất 1-2 phút:
+
+1. Mở: **https://render.com/deploy?repo=https://github.com/Duongtruongtai/shrimpsense-webapp**
+   (đăng nhập bằng tài khoản GitHub của bạn — cùng tài khoản chứa repo này;
+   lần đầu Render sẽ xin quyền truy cập repo private, bạn cần bấm chấp thuận).
+2. Render tự đọc `render.yaml` và `Dockerfile`, không cần chỉnh gì thêm →
+   bấm **Apply/Deploy**.
+3. Sau khi build xong (~3-5 phút lần đầu), Render cho một link cố định
+   dạng `https://shrimpsense-webapp.onrender.com` — mở link đó trên
+   Safari iPhone, "Thêm vào Màn hình chính" như cũ.
+
+**Lưu ý quan trọng với gói Free của Render:**
+- Service "ngủ" sau ~15 phút không có ai truy cập, lần mở tiếp theo sẽ
+  mất ~30-60 giây để "thức dậy" — không phải lỗi, chỉ cần đợi.
+- Gói Free **không có persistent disk**: mỗi lần service ngủ-rồi-thức
+  hoặc deploy lại, dữ liệu SQLite (hồ/lịch sử thả giống) **sẽ bị xóa**.
+  Nếu cần dữ liệu tồn tại lâu dài, nâng cấp gói trả phí rồi bỏ comment
+  phần `disk:` trong `render.yaml`.
 
 ## Hướng phát triển tiếp theo
 
