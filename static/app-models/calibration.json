@@ -1,0 +1,14 @@
+{
+  "px_to_mm": 0.09638051074662833,
+  "marker_id": 0,
+  "marker_length_mm": 20.0,
+  "source_image": "calibration/ (trung binh 4 anh hieu chinh, cam tay)",
+  "note": "He so trung binh tu 4 lan do rieng (dao dong CV~7.9% do cam tay, chua gan co dinh). Can gan dien thoai co dinh tren gia do o dot chup tiep theo de giam dao dong nay.",
+  "calibration_samples_k": [
+    0.09280092925539878,
+    0.08583137603958124,
+    0.10178051251300944,
+    0.10510922517852388
+  ],
+  "calibration_cv_percent": 7.86
+}
