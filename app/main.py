@@ -43,7 +43,7 @@ def assetlinks():
                 "namespace": "android_app",
                 "package_name": "com.shrimpsense.twa",
                 "sha256_cert_fingerprints": [
-                    "99:39:F6:B9:60:13:84:F3:C5:E5:04:18:41:FB:68:3F:3D:91:27:1A:7E:9C:21:BE:7A:FD:E5:DC:44:77:AE:FC"
+                    "C2:E2:98:1C:70:F3:69:42:61:A1:10:D2:65:22:77:36:96:FB:01:60:C1:70:93:2C:74:00:CE:0B:62:F9:00:CB"
                 ],
             },
         }
