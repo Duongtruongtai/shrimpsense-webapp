@@ -5,7 +5,7 @@ import * as ort from "onnxruntime-node";
 import { createCanvas } from "canvas";
 import { analyzeImageClientSide } from "./pipeline.js";
 
-const MODEL_PATH = "../../app/models/yolo11n_best.onnx";
+const MODEL_PATH = "../app-models/yolo11n_best.onnx";
 const THRESHOLDS = { tertile_small_max: 0.0006835937500000001, tertile_medium_max: 0.00103271484375 };
 
 const session = await ort.InferenceSession.create(MODEL_PATH);
