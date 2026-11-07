@@ -5,3 +5,4 @@ venv/
 .env
 *.onnx
 app/data/
+node_modules/

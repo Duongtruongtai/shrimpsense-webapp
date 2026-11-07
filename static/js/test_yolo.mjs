@@ -6,7 +6,7 @@ import * as ort from "onnxruntime-node";
 import { createCanvas, loadImage } from "canvas";
 import { inferPatch } from "./yolo.js";
 
-const MODEL_PATH = "../../app/models/yolo11n_best.onnx";
+const MODEL_PATH = "../app-models/yolo11n_best.onnx";
 const IMAGE_PATH = "../../../Dataset/test/images/patch_10_IMG20240109164333_jpg.rf.2f724f79e3e4326119d83a704f77a256.jpg";
 
 const session = await ort.InferenceSession.create(MODEL_PATH);

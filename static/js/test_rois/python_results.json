@@ -1,0 +1,98 @@
+[
+  {
+    "idx": 0,
+    "bw": 15.00018310546875,
+    "bh": 13.2059326171875,
+    "python_length": 7.0,
+    "python_width": 5.0,
+    "python_angle": -90.0,
+    "python_area": 35.0,
+    "fallback": false,
+    "roi_w": 20,
+    "roi_h": 17
+  },
+  {
+    "idx": 1,
+    "bw": 18.947235107421875,
+    "bh": 15.61572265625,
+    "python_length": 13.416406631469727,
+    "python_width": 6.260990142822266,
+    "python_angle": -63.4349479675293,
+    "python_area": 83.99998967172723,
+    "fallback": false,
+    "roi_w": 25,
+    "roi_h": 20
+  },
+  {
+    "idx": 2,
+    "bw": 18.82318115234375,
+    "bh": 15.60394287109375,
+    "python_length": 13.0,
+    "python_width": 8.0,
+    "python_angle": -90.0,
+    "python_area": 104.0,
+    "fallback": false,
+    "roi_w": 25,
+    "roi_h": 20
+  },
+  {
+    "idx": 3,
+    "bw": 16.81866455078125,
+    "bh": 17.358642578125,
+    "python_length": 11.0,
+    "python_width": 9.0,
+    "python_angle": -90.0,
+    "python_area": 99.0,
+    "fallback": false,
+    "roi_w": 22,
+    "roi_h": 22
+  },
+  {
+    "idx": 4,
+    "bw": 19.5047607421875,
+    "bh": 17.2398681640625,
+    "python_length": 15.0,
+    "python_width": 10.0,
+    "python_angle": -90.0,
+    "python_area": 150.0,
+    "fallback": false,
+    "roi_w": 25,
+    "roi_h": 22
+  },
+  {
+    "idx": 5,
+    "bw": 19.991943359375,
+    "bh": 15.95269775390625,
+    "python_length": 14.0,
+    "python_width": 8.0,
+    "python_angle": -90.0,
+    "python_area": 112.0,
+    "fallback": false,
+    "roi_w": 26,
+    "roi_h": 21
+  },
+  {
+    "idx": 6,
+    "bw": 20.02880859375,
+    "bh": 17.460968017578125,
+    "python_length": 15.55634880065918,
+    "python_width": 9.192387580871582,
+    "python_angle": -45.0,
+    "python_area": 142.99998751888597,
+    "fallback": false,
+    "roi_w": 26,
+    "roi_h": 23
+  },
+  {
+    "idx": 7,
+    "bw": 15.578872680664062,
+    "bh": 18.18994140625,
+    "python_length": 15.0,
+    "python_width": 7.0,
+    "python_angle": -90.0,
+    "python_area": 105.0,
+    "fallback": false,
+    "roi_w": 20,
+    "roi_h": 24
+  }
+]

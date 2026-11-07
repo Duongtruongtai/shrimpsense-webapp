@@ -5,7 +5,7 @@ import * as ort from "onnxruntime-node";
 import { createCanvas, loadImage } from "canvas";
 import { analyzeImageClientSide } from "./pipeline.js";
 
-const MODEL_PATH = "../../app/models/yolo11n_best.onnx";
+const MODEL_PATH = "../app-models/yolo11n_best.onnx";
 const IMAGE_PATH = "./test_rois/mosaic_2x2.png";
 const THRESHOLDS = { tertile_small_max: 0.0006835937500000001, tertile_medium_max: 0.00103271484375 };
 
