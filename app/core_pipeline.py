@@ -14,6 +14,8 @@ Pipeline suy luan day du cho ShrimpSense - ket hop 3 dong gop khoa hoc:
 Day la module loi dung chung cho ca web app (app/main.py) va cac script
 phan tich/bao cao trong thu muc goc cua du an.
 """
+from __future__ import annotations
+
 import base64
 import io
 import json
@@ -24,7 +26,6 @@ from functools import lru_cache
 import cv2
 import numpy as np
 from PIL import Image
-from ultralytics import YOLO
 
 try:
     import pillow_heif
@@ -57,7 +58,12 @@ def load_thresholds():
 
 
 @lru_cache(maxsize=2)
-def load_model(model_key: str) -> YOLO:
+def load_model(model_key: str) -> "YOLO":
+    # Import tai cho (khong o dau file) de server khoi dong nhe, khong keo
+    # theo PyTorch/Ultralytics tru khi endpoint du phong /api/detect thuc
+    # su duoc goi - tranh OOM tren host free RAM thap (vd Render free).
+    from ultralytics import YOLO
+
     if model_key not in MODEL_FILES:
         raise ValueError(f"Model khong hop le: {model_key}")
     return YOLO(MODEL_FILES[model_key])
