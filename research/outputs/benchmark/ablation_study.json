@@ -1,0 +1,92 @@
+{
+  "num_canvases": 10,
+  "canvas_size": "1280x1280 (ghep 2x2 tu 4 anh that khac nhau, GT = tong GT 4 anh nguon)",
+  "Baseline (resize 640, NMS cung)": {
+    "MAE": 12.8,
+    "RMSE": 14.792,
+    "MAPE_percent": 9.18
+  },
+  "Cai tien 1 (Tiling + NMS cung)": {
+    "MAE": 23.6,
+    "RMSE": 26.518,
+    "MAPE_percent": 16.057
+  },
+  "Cai tien 2 - He thong de xuat (Tiling + Soft-NMS)": {
+    "MAE": 24.0,
+    "RMSE": 27.118,
+    "MAPE_percent": 16.455
+  },
+  "per_canvas": [
+    {
+      "canvas_id": 0,
+      "gt": 39,
+      "baseline": 42,
+      "tiling_hard_nms": 45,
+      "tiling_soft_nms": 46
+    },
+    {
+      "canvas_id": 1,
+      "gt": 292,
+      "baseline": 313,
+      "tiling_hard_nms": 326,
+      "tiling_soft_nms": 326
+    },
+    {
+      "canvas_id": 2,
+      "gt": 131,
+      "baseline": 146,
+      "tiling_hard_nms": 151,
+      "tiling_soft_nms": 149
+    },
+    {
+      "canvas_id": 3,
+      "gt": 118,
+      "baseline": 126,
+      "tiling_hard_nms": 139,
+      "tiling_soft_nms": 141
+    },
+    {
+      "canvas_id": 4,
+      "gt": 149,
+      "baseline": 157,
+      "tiling_hard_nms": 168,
+      "tiling_soft_nms": 168
+    },
+    {
+      "canvas_id": 5,
+      "gt": 281,
+      "baseline": 309,
+      "tiling_hard_nms": 321,
+      "tiling_soft_nms": 323
+    },
+    {
+      "canvas_id": 6,
+      "gt": 95,
+      "baseline": 111,
+      "tiling_hard_nms": 111,
+      "tiling_soft_nms": 111
+    },
+    {
+      "canvas_id": 7,
+      "gt": 56,
+      "baseline": 64,
+      "tiling_hard_nms": 65,
+      "tiling_soft_nms": 65
+    },
+    {
+      "canvas_id": 8,
+      "gt": 170,
+      "baseline": 186,
+      "tiling_hard_nms": 196,
+      "tiling_soft_nms": 195
+    },
+    {
+      "canvas_id": 9,
+      "gt": 178,
+      "baseline": 173,
+      "tiling_hard_nms": 223,
+      "tiling_soft_nms": 225
+    }
+  ],
+  "note": "Anh lon la ghep 2x2 tu anh that co nhan (chua phai anh goc do phan giai cao chup truc tiep tu dien thoai) - xem gioi han trong bao cao."
+}

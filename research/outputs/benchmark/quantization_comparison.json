@@ -1,0 +1,50 @@
+[
+  {
+    "model": "YOLOv8n",
+    "format": "PyTorch FP32",
+    "size_mb": 5.98,
+    "latency_ms": 46.66
+  },
+  {
+    "model": "YOLOv8n",
+    "format": "ONNX FP16",
+    "size_mb": 5.88,
+    "latency_ms": 62.47
+  },
+  {
+    "model": "YOLOv8n",
+    "format": "ONNX INT8",
+    "size_mb": 3.23,
+    "latency_ms": 69.74
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "PyTorch FP32",
+    "size_mb": 5.24,
+    "latency_ms": 47.06
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "ONNX FP16",
+    "size_mb": 5.11,
+    "latency_ms": 65.98
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "ONNX INT8",
+    "size_mb": 2.92,
+    "latency_ms": 83.86
+  },
+  {
+    "model": "YOLOv8n",
+    "format": "ONNX FP32",
+    "size_mb": 11.7,
+    "latency_ms": 59.53
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "ONNX FP32",
+    "size_mb": 10.11,
+    "latency_ms": 44.99
+  }
+]

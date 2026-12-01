@@ -1,0 +1,9 @@
+{
+  "demo_window_px": 320,
+  "demo_overlap": 0.2,
+  "num_tiles": 9,
+  "num_raw_detections_before_merge": 319,
+  "num_detections_after_soft_nms": 148,
+  "num_detections_single_pass_baseline": 133,
+  "duplicate_reduction_count": 171
+}

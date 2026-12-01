@@ -1,0 +1,1182 @@
+{
+  "num_images": 195,
+  "total_gt": 7348,
+  "total_pred": 8365,
+  "MAE": 5.585,
+  "RMSE": 8.218,
+  "MAPE_percent": 24.145,
+  "counting_accuracy_percent": 75.855,
+  "images_within_5pct_error": 15.9,
+  "per_image": [
+    {
+      "image": "patch_0_0_png.rf.b62a47c35b500a1cc884c80ca31b7609",
+      "gt": 2,
+      "pred": 2,
+      "error": 0
+    },
+    {
+      "image": "patch_0_2_png.rf.180e4f74196dfedf3e9b2539055972cc",
+      "gt": 49,
+      "pred": 80,
+      "error": 31
+    },
+    {
+      "image": "patch_0_IMG20240107112802_jpg.rf.b55ef681778d480310e03c94a60ff803",
+      "gt": 2,
+      "pred": 6,
+      "error": 4
+    },
+    {
+      "image": "patch_10_IMG20240107112534_jpg.rf.4b723e7d465e44157a1f3e4be77aede4",
+      "gt": 71,
+      "pred": 78,
+      "error": 7
+    },
+    {
+      "image": "patch_10_IMG20240107112711_jpg.rf.0b98e443b8fb488fb29e8c89cf318f35",
+      "gt": 76,
+      "pred": 73,
+      "error": -3
+    },
+    {
+      "image": "patch_10_IMG20240107112755_jpg.rf.fcc5791c22143f114f9b0324767127d0",
+      "gt": 101,
+      "pred": 105,
+      "error": 4
+    },
+    {
+      "image": "patch_10_IMG20240107113720_jpg.rf.86a3f2abaa8c6017a7114b55ac2f6854",
+      "gt": 70,
+      "pred": 75,
+      "error": 5
+    },
+    {
+      "image": "patch_10_IMG20240107113840_jpg.rf.82131ff2170c024384b41c511f61c346",
+      "gt": 84,
+      "pred": 85,
+      "error": 1
+    },
+    {
+      "image": "patch_10_IMG20240107113934_jpg.rf.2dd8cedb70ff8c801f6a17f8efe7073d",
+      "gt": 91,
+      "pred": 96,
+      "error": 5
+    },
+    {
+      "image": "patch_10_IMG20240107114000_jpg.rf.af9a507e17ff26c356382cb8309e0f92",
+      "gt": 98,
+      "pred": 106,
+      "error": 8
+    },
+    {
+      "image": "patch_10_IMG20240107114027_jpg.rf.55e2c3c30ccbf42de36830db1938ca16",
+      "gt": 75,
+      "pred": 80,
+      "error": 5
+    },
+    {
+      "image": "patch_10_IMG20240107114113_jpg.rf.fbd25228c6dbed87527ab78de7019281",
+      "gt": 63,
+      "pred": 63,
+      "error": 0
+    },
+    {
+      "image": "patch_10_IMG20240109164258_jpg.rf.5b60ca589ce9efbb8a14375b11f2f2e9",
+      "gt": 81,
+      "pred": 82,
+      "error": 1
+    },
+    {
+      "image": "patch_10_IMG20240109164333_jpg.rf.2f724f79e3e4326119d83a704f77a256",
+      "gt": 128,
+      "pred": 133,
+      "error": 5
+    },
+    {
+      "image": "patch_10_IMG20240109165127_jpg.rf.bd58cadc1636116a8b95c04c4b503087",
+      "gt": 55,
+      "pred": 59,
+      "error": 4
+    },
+    {
+      "image": "patch_10_IMG20240109183652_jpg.rf.f549b3ebf7c78a192f0c0a5ff4916611",
+      "gt": 1,
+      "pred": 1,
+      "error": 0
+    },
+    {
+      "image": "patch_10_IMG20240109183933_jpg.rf.d804e26ee18c2de19fa8529a39621846",
+      "gt": 6,
+      "pred": 9,
+      "error": 3
+    },
+    {
+      "image": "patch_11_IMG20240107112534_jpg.rf.558424eb17f7adf2ca8028682de989b1",
+      "gt": 36,
+      "pred": 39,
+      "error": 3
+    },
+    {
+      "image": "patch_11_IMG20240107113720_jpg.rf.4530c78254ec3ee3d65e4188e68d11ed",
+      "gt": 35,
+      "pred": 38,
+      "error": 3
+    },
+    {
+      "image": "patch_11_IMG20240107113830_jpg.rf.743734f65664e4b52d647165904c48cb",
+      "gt": 21,
+      "pred": 27,
+      "error": 6
+    },
+    {
+      "image": "patch_11_IMG20240107113949_jpg.rf.5df525b084d3c42469f5a2ad614e7d85",
+      "gt": 113,
+      "pred": 133,
+      "error": 20
+    },
+    {
+      "image": "patch_11_IMG20240107113957_jpg.rf.8305b08b8090456f212d7f6b23d6031c",
+      "gt": 66,
+      "pred": 71,
+      "error": 5
+    },
+    {
+      "image": "patch_11_IMG20240107114013_jpg.rf.8013b151c34273410fda84a574da1205",
+      "gt": 167,
+      "pred": 184,
+      "error": 17
+    },
+    {
+      "image": "patch_11_IMG20240107114044_jpg.rf.2390ffe0a2823d5ff153652ea4e4ba3f",
+      "gt": 262,
+      "pred": 300,
+      "error": 38
+    },
+    {
+      "image": "patch_12_IMG20240107112204_jpg.rf.fef40235b9f1b94b5accf1f98a27b09c",
+      "gt": 19,
+      "pred": 23,
+      "error": 4
+    },
+    {
+      "image": "patch_12_IMG20240107112525_jpg.rf.f17373bf5bee3cea4d2791abf2ec235a",
+      "gt": 6,
+      "pred": 6,
+      "error": 0
+    },
+    {
+      "image": "patch_12_IMG20240107113635_jpg.rf.aa647ae588ff4cb9c94395ecf7d3204c",
+      "gt": 1,
+      "pred": 1,
+      "error": 0
+    },
+    {
+      "image": "patch_12_IMG20240107113821_jpg.rf.bde5bb4aae419f61465ec5d84c3152d7",
+      "gt": 20,
+      "pred": 20,
+      "error": 0
+    },
+    {
+      "image": "patch_12_IMG20240107113945_jpg.rf.c4c439bfe63a7e225da0e2b3a817a0f8",
+      "gt": 155,
+      "pred": 183,
+      "error": 28
+    },
+    {
+      "image": "patch_13_IMG20240107112146_jpg.rf.29ce71ed883176531839eb8568e211d7",
+      "gt": 17,
+      "pred": 16,
+      "error": -1
+    },
+    {
+      "image": "patch_13_IMG20240107112204_jpg.rf.2f4ac48fca47976d6d6c0460f32f33f5",
+      "gt": 23,
+      "pred": 30,
+      "error": 7
+    },
+    {
+      "image": "patch_13_IMG20240107112706_jpg.rf.71a545600bbaa03fda280dab42f978eb",
+      "gt": 35,
+      "pred": 39,
+      "error": 4
+    },
+    {
+      "image": "patch_13_IMG20240107112711_jpg.rf.edfeb9e08d0ae56e4ab07b9e6a93b762",
+      "gt": 34,
+      "pred": 42,
+      "error": 8
+    },
+    {
+      "image": "patch_13_IMG20240107113840_jpg.rf.d4cd66ed22641f9b940bb452bd40db90",
+      "gt": 15,
+      "pred": 19,
+      "error": 4
+    },
+    {
+      "image": "patch_13_IMG20240107113905_jpg.rf.3d9bd0eb91b4d09d6cfc9bca1384ea6c",
+      "gt": 97,
+      "pred": 105,
+      "error": 8
+    },
+    {
+      "image": "patch_13_IMG20240107113949_jpg.rf.95b7e7adc98b142f12a3f928427abfcd",
+      "gt": 62,
+      "pred": 69,
+      "error": 7
+    },
+    {
+      "image": "patch_13_IMG20240107114108_jpg.rf.b653acd38e3ab5ca8eef4c2769b910f3",
+      "gt": 17,
+      "pred": 29,
+      "error": 12
+    },
+    {
+      "image": "patch_14_IMG20240107112204_jpg.rf.1a6e8e2bec0a7c5dca50ed89a777c46e",
+      "gt": 37,
+      "pred": 40,
+      "error": 3
+    },
+    {
+      "image": "patch_14_IMG20240107112651_jpg.rf.6393e96a72df6752336f2a31047420a8",
+      "gt": 16,
+      "pred": 20,
+      "error": 4
+    },
+    {
+      "image": "patch_14_IMG20240107113635_jpg.rf.f2f54964580d728de7c10a6452167686",
+      "gt": 8,
+      "pred": 12,
+      "error": 4
+    },
+    {
+      "image": "patch_14_IMG20240107113729_jpg.rf.01f6038b771aa2948a72a8dc8f3a912b",
+      "gt": 35,
+      "pred": 42,
+      "error": 7
+    },
+    {
+      "image": "patch_15_IMG20240107112119_jpg.rf.486a48eff7454caf238f755302fb991e",
+      "gt": 2,
+      "pred": 3,
+      "error": 1
+    },
+    {
+      "image": "patch_15_IMG20240107113635_jpg.rf.d935b9000373b906891975bc4b1651ef",
+      "gt": 7,
+      "pred": 8,
+      "error": 1
+    },
+    {
+      "image": "patch_15_IMG20240107113649_jpg.rf.994304aaebd330a4eabfca9c345ba156",
+      "gt": 1,
+      "pred": 4,
+      "error": 3
+    },
+    {
+      "image": "patch_16_IMG20240107112525_jpg.rf.75b4b123f0f967e4bc44c97e84291098",
+      "gt": 17,
+      "pred": 13,
+      "error": -4
+    },
+    {
+      "image": "patch_16_IMG20240107113750_jpg.rf.c30a8898ab6473bd7bebbbd6b72837e3",
+      "gt": 99,
+      "pred": 119,
+      "error": 20
+    },
+    {
+      "image": "patch_17_IMG20240107113704_jpg.rf.e2cc9269cdf0bafe030130de53d9c2ce",
+      "gt": 11,
+      "pred": 11,
+      "error": 0
+    },
+    {
+      "image": "patch_17_IMG20240107113726_jpg.rf.af837614f1876a378f504a935151fd28",
+      "gt": 21,
+      "pred": 22,
+      "error": 1
+    },
+    {
+      "image": "patch_18_IMG20240107112558_jpg.rf.66b78076d81d4db128fa51fe1514022b",
+      "gt": 19,
+      "pred": 19,
+      "error": 0
+    },
+    {
+      "image": "patch_18_IMG20240107112651_jpg.rf.610bb37c0e5b71e1cf2fe9c0a96cce68",
+      "gt": 50,
+      "pred": 53,
+      "error": 3
+    },
+    {
+      "image": "patch_18_IMG20240107113750_jpg.rf.3eb94bc6ecdf0dc8f4b02f900dd10ee5",
+      "gt": 59,
+      "pred": 76,
+      "error": 17
+    },
+    {
+      "image": "patch_18_IMG20240107113821_jpg.rf.b02453ade0855acf85208e6aa079b484",
+      "gt": 51,
+      "pred": 53,
+      "error": 2
+    },
+    {
+      "image": "patch_18_IMG20240107114040_jpg.rf.68383243dbfd7e1c3b3f7ea2907f0ea8",
+      "gt": 52,
+      "pred": 59,
+      "error": 7
+    },
+    {
+      "image": "patch_18_IMG20240107114111_jpg.rf.1c332fe9e3873aef7bd77a870eb1f190",
+      "gt": 140,
+      "pred": 159,
+      "error": 19
+    },
+    {
+      "image": "patch_19_IMG20240107112622_jpg.rf.f32c13b637e49fa0ffdb48383bff1350",
+      "gt": 20,
+      "pred": 24,
+      "error": 4
+    },
+    {
+      "image": "patch_19_IMG20240107113750_jpg.rf.9c736c5ab77fa03222708c3c98a2a025",
+      "gt": 59,
+      "pred": 72,
+      "error": 13
+    },
+    {
+      "image": "patch_19_IMG20240107113957_jpg.rf.12623a0efaf1cbc16a9b9314e0f6867d",
+      "gt": 19,
+      "pred": 28,
+      "error": 9
+    },
+    {
+      "image": "patch_1_2_png.rf.fa827c37338e62838358ae62707c91c1",
+      "gt": 41,
+      "pred": 52,
+      "error": 11
+    },
+    {
+      "image": "patch_20_IMG20240107112230_jpg.rf.c61f42c9857928dea7d4c52b620be254",
+      "gt": 29,
+      "pred": 37,
+      "error": 8
+    },
+    {
+      "image": "patch_20_IMG20240107112622_jpg.rf.a351a5e5e99306a78dbf8c12075d83f8",
+      "gt": 17,
+      "pred": 20,
+      "error": 3
+    },
+    {
+      "image": "patch_20_IMG20240107112758_jpg.rf.d7b7b87c3f6a8528bc52bb991d048d71",
+      "gt": 62,
+      "pred": 68,
+      "error": 6
+    },
+    {
+      "image": "patch_20_IMG20240107113649_jpg.rf.69fcbb7bd24d334a7764c2f9b3c53baa",
+      "gt": 8,
+      "pred": 9,
+      "error": 1
+    },
+    {
+      "image": "patch_20_IMG20240107113905_jpg.rf.bcd9d5711ab54cd5a1d26630150ccf95",
+      "gt": 68,
+      "pred": 82,
+      "error": 14
+    },
+    {
+      "image": "patch_20_IMG20240107114108_jpg.rf.31aac3522c3c01abea302677d986c2bc",
+      "gt": 21,
+      "pred": 23,
+      "error": 2
+    },
+    {
+      "image": "patch_21_IMG20240107112711_jpg.rf.bdb6e166a47daa715291d4d810734201",
+      "gt": 36,
+      "pred": 41,
+      "error": 5
+    },
+    {
+      "image": "patch_21_IMG20240107114044_jpg.rf.ddf0249c9ae586c09327a2911ba14d2b",
+      "gt": 143,
+      "pred": 164,
+      "error": 21
+    },
+    {
+      "image": "patch_22_IMG20240107112525_jpg.rf.5a185cbe8df90a46821a007ed9d33a25",
+      "gt": 1,
+      "pred": 1,
+      "error": 0
+    },
+    {
+      "image": "patch_22_IMG20240107113840_jpg.rf.5910061eb614cc9cf5b77ffaa5729522",
+      "gt": 26,
+      "pred": 31,
+      "error": 5
+    },
+    {
+      "image": "patch_22_IMG20240107113905_jpg.rf.358063f9641bb8dd88b668ad9739e6db",
+      "gt": 53,
+      "pred": 58,
+      "error": 5
+    },
+    {
+      "image": "patch_22_IMG20240107114000_jpg.rf.86aa66766bcb725e9578ffc9456226ca",
+      "gt": 50,
+      "pred": 55,
+      "error": 5
+    },
+    {
+      "image": "patch_23_IMG20240107113920_jpg.rf.81c97e9619d71ccbbcc75d501a02fde5",
+      "gt": 33,
+      "pred": 36,
+      "error": 3
+    },
+    {
+      "image": "patch_23_IMG20240107113945_jpg.rf.67c4de25430f17f57a2c7d592a363263",
+      "gt": 10,
+      "pred": 11,
+      "error": 1
+    },
+    {
+      "image": "patch_24_IMG20240107112706_jpg.rf.a56ffa34e786a3ee67d181ae11ed086f",
+      "gt": 6,
+      "pred": 7,
+      "error": 1
+    },
+    {
+      "image": "patch_24_IMG20240107113934_jpg.rf.cef1aac6d9711b5e62c4cbd9aceccd0d",
+      "gt": 6,
+      "pred": 3,
+      "error": -3
+    },
+    {
+      "image": "patch_25_IMG20240107112725_jpg.rf.1725e45dd394d02c643fc4690cf67afc",
+      "gt": 23,
+      "pred": 27,
+      "error": 4
+    },
+    {
+      "image": "patch_25_IMG20240107113905_jpg.rf.2619f8c73d8d55f9ea96b46e4c6d4aec",
+      "gt": 57,
+      "pred": 60,
+      "error": 3
+    },
+    {
+      "image": "patch_25_IMG20240107114040_jpg.rf.1fe8b3354d61327dad81dd0466308c69",
+      "gt": 4,
+      "pred": 4,
+      "error": 0
+    },
+    {
+      "image": "patch_26_IMG20240107112204_jpg.rf.532d9131a660e6adf9ae5e91c715a22a",
+      "gt": 41,
+      "pred": 51,
+      "error": 10
+    },
+    {
+      "image": "patch_26_IMG20240107112730_jpg.rf.97a4e196b9e3b7df25c712d8d31eb123",
+      "gt": 59,
+      "pred": 66,
+      "error": 7
+    },
+    {
+      "image": "patch_26_IMG20240107112758_jpg.rf.a5bcf437fbd7e50142007fbf1d10e58f",
+      "gt": 22,
+      "pred": 26,
+      "error": 4
+    },
+    {
+      "image": "patch_26_IMG20240107113945_jpg.rf.394c9856857c4cf85010f820e3b4d8f5",
+      "gt": 76,
+      "pred": 84,
+      "error": 8
+    },
+    {
+      "image": "patch_27_IMG20240107112222_jpg.rf.b1c63a8bce9be74c39dee656f69b342d",
+      "gt": 20,
+      "pred": 28,
+      "error": 8
+    },
+    {
+      "image": "patch_27_IMG20240107112230_jpg.rf.85389c60c81bb770906a0011ff75abd7",
+      "gt": 18,
+      "pred": 21,
+      "error": 3
+    },
+    {
+      "image": "patch_27_IMG20240107112540_jpg.rf.4138842c6dba8a617ba1e0699cd89557",
+      "gt": 5,
+      "pred": 2,
+      "error": -3
+    },
+    {
+      "image": "patch_27_IMG20240107112755_jpg.rf.60e2bdd86d4703f989b5f182a129c2e9",
+      "gt": 37,
+      "pred": 33,
+      "error": -4
+    },
+    {
+      "image": "patch_27_IMG20240107112758_jpg.rf.50ced17a0235a1665ef8324bab9a0774",
+      "gt": 51,
+      "pred": 79,
+      "error": 28
+    },
+    {
+      "image": "patch_27_IMG20240107113649_jpg.rf.e7cccc644b9ae2caee4d8c80b4750f07",
+      "gt": 14,
+      "pred": 16,
+      "error": 2
+    },
+    {
+      "image": "patch_27_IMG20240107113905_jpg.rf.0a8a70eec1755dbd190d1c7d0a64a613",
+      "gt": 23,
+      "pred": 29,
+      "error": 6
+    },
+    {
+      "image": "patch_27_IMG20240107113945_jpg.rf.338ba4fc37ee0b9d0febe46cf2333e36",
+      "gt": 53,
+      "pred": 66,
+      "error": 13
+    },
+    {
+      "image": "patch_28_IMG20240107112525_jpg.rf.8e844a12e9191ceca03f864fddd39bdc",
+      "gt": 6,
+      "pred": 4,
+      "error": -2
+    },
+    {
+      "image": "patch_28_IMG20240107112706_jpg.rf.97fc2ac512cba5d24d5b7ff1d9d45714",
+      "gt": 13,
+      "pred": 7,
+      "error": -6
+    },
+    {
+      "image": "patch_28_IMG20240107113750_jpg.rf.b76e77280026d7d85f83d75cf151901c",
+      "gt": 27,
+      "pred": 37,
+      "error": 10
+    },
+    {
+      "image": "patch_28_IMG20240107113830_jpg.rf.e7615696cda0cc015f5638f328455a6e",
+      "gt": 11,
+      "pred": 11,
+      "error": 0
+    },
+    {
+      "image": "patch_28_IMG20240107113840_jpg.rf.7246108215424fa90e9b634b4d5ef8fc",
+      "gt": 15,
+      "pred": 19,
+      "error": 4
+    },
+    {
+      "image": "patch_28_IMG20240107113949_jpg.rf.c62b2327b588f2807c2fb1b887ef12b7",
+      "gt": 65,
+      "pred": 75,
+      "error": 10
+    },
+    {
+      "image": "patch_28_IMG20240107114013_jpg.rf.c396c1e636b869e6eb25ba76b40dbffc",
+      "gt": 26,
+      "pred": 30,
+      "error": 4
+    },
+    {
+      "image": "patch_28_IMG20240107114027_jpg.rf.bce66a1eb521056b0ee394260c8b45d4",
+      "gt": 12,
+      "pred": 20,
+      "error": 8
+    },
+    {
+      "image": "patch_29_IMG20240107112358_jpg.rf.adfde42582a86a2822a66ff0b43e49cb",
+      "gt": 32,
+      "pred": 41,
+      "error": 9
+    },
+    {
+      "image": "patch_29_IMG20240107112540_jpg.rf.06e49a8be8ce929af1b26f90166fa1a8",
+      "gt": 21,
+      "pred": 27,
+      "error": 6
+    },
+    {
+      "image": "patch_29_IMG20240107112755_jpg.rf.7dd8c8d09d3d4429b61f12dd990c16b5",
+      "gt": 38,
+      "pred": 42,
+      "error": 4
+    },
+    {
+      "image": "patch_29_IMG20240107113726_jpg.rf.0831e21a120f175764d60758c334a4a3",
+      "gt": 22,
+      "pred": 25,
+      "error": 3
+    },
+    {
+      "image": "patch_29_IMG20240107113911_jpg.rf.7063a8ac2e87698cab350b8ae4776478",
+      "gt": 142,
+      "pred": 176,
+      "error": 34
+    },
+    {
+      "image": "patch_29_IMG20240107114016_jpg.rf.0fc6c2a20020a72618ef4323287eb895",
+      "gt": 18,
+      "pred": 25,
+      "error": 7
+    },
+    {
+      "image": "patch_29_IMG20240107114027_jpg.rf.603035901b60994d41d1f4ae74d2941f",
+      "gt": 14,
+      "pred": 20,
+      "error": 6
+    },
+    {
+      "image": "patch_29_IMG20240107114111_jpg.rf.48ab3ea683040c8d438cd472c36fdde4",
+      "gt": 25,
+      "pred": 28,
+      "error": 3
+    },
+    {
+      "image": "patch_2_IMG20240107112749_jpg.rf.87b554df20191ecf0b6009c787578c55",
+      "gt": 8,
+      "pred": 11,
+      "error": 3
+    },
+    {
+      "image": "patch_2_IMG20240107113635_jpg.rf.55d075904dee332764a158304679878d",
+      "gt": 2,
+      "pred": 3,
+      "error": 1
+    },
+    {
+      "image": "patch_2_IMG20240107113726_jpg.rf.9d46fa44ec232354ecb1e0ca055d9191",
+      "gt": 11,
+      "pred": 11,
+      "error": 0
+    },
+    {
+      "image": "patch_2_IMG20240107113911_jpg.rf.9f225d64079c1143d0814abf7d0bf4a5",
+      "gt": 47,
+      "pred": 56,
+      "error": 9
+    },
+    {
+      "image": "patch_2_IMG20240107113949_jpg.rf.c1c144e925b39265cf8ba76046ce7fab",
+      "gt": 28,
+      "pred": 30,
+      "error": 2
+    },
+    {
+      "image": "patch_2_IMG20240107114000_jpg.rf.43cbe6dc9f7ac706dd1cf2b20c0634b8",
+      "gt": 16,
+      "pred": 17,
+      "error": 1
+    },
+    {
+      "image": "patch_2_IMG20240107114013_jpg.rf.859eb19b8f8f1fd65f8789a077fbc1e8",
+      "gt": 62,
+      "pred": 67,
+      "error": 5
+    },
+    {
+      "image": "patch_30_IMG20240107112101_jpg.rf.fd8366936b9c4aebbae2bfe7fc0a1871",
+      "gt": 5,
+      "pred": 7,
+      "error": 2
+    },
+    {
+      "image": "patch_30_IMG20240107112358_jpg.rf.959abcba26b414be0f76a195e19a949e",
+      "gt": 39,
+      "pred": 41,
+      "error": 2
+    },
+    {
+      "image": "patch_30_IMG20240107112741_jpg.rf.b4ca678265519c662f7ee473eef74aaf",
+      "gt": 40,
+      "pred": 44,
+      "error": 4
+    },
+    {
+      "image": "patch_30_IMG20240107112758_jpg.rf.df6d69910b18e7f1ea23f325c2f5834b",
+      "gt": 51,
+      "pred": 57,
+      "error": 6
+    },
+    {
+      "image": "patch_30_IMG20240107112802_jpg.rf.f1a436d39f857a3985c21bbe441e6577",
+      "gt": 65,
+      "pred": 73,
+      "error": 8
+    },
+    {
+      "image": "patch_30_IMG20240107113726_jpg.rf.bbe8e4b05633f9f6a81a368f399513f2",
+      "gt": 61,
+      "pred": 67,
+      "error": 6
+    },
+    {
+      "image": "patch_30_IMG20240107113750_jpg.rf.9fb7443bba17e8e47200cb3a6230930f",
+      "gt": 77,
+      "pred": 86,
+      "error": 9
+    },
+    {
+      "image": "patch_30_IMG20240107113911_jpg.rf.7e95d1f0a841663d09a6f4093c63b553",
+      "gt": 13,
+      "pred": 14,
+      "error": 1
+    },
+    {
+      "image": "patch_30_IMG20240107114044_jpg.rf.88290b54339935185d14a843d9685c6e",
+      "gt": 85,
+      "pred": 89,
+      "error": 4
+    },
+    {
+      "image": "patch_31_IMG20240107112119_jpg.rf.cc5e645cfc0ffe1648b3f504d3c7bc52",
+      "gt": 2,
+      "pred": 3,
+      "error": 1
+    },
+    {
+      "image": "patch_31_IMG20240107112622_jpg.rf.907fd7647188289e45b32f09a1ada42d",
+      "gt": 4,
+      "pred": 5,
+      "error": 1
+    },
+    {
+      "image": "patch_31_IMG20240107113729_jpg.rf.9f5595c9b97bcd25ff6cc4c6c59887f5",
+      "gt": 15,
+      "pred": 21,
+      "error": 6
+    },
+    {
+      "image": "patch_31_IMG20240107114000_jpg.rf.cdbf937300662353fceaff83c8811c2b",
+      "gt": 16,
+      "pred": 26,
+      "error": 10
+    },
+    {
+      "image": "patch_31_IMG20240107114113_jpg.rf.bf67dc78b2564551c5a7a64f5958d9ab",
+      "gt": 23,
+      "pred": 23,
+      "error": 0
+    },
+    {
+      "image": "patch_33_IMG20240107112802_jpg.rf.a2d96ea98e2e489dd45cd1fdc23622ae",
+      "gt": 5,
+      "pred": 5,
+      "error": 0
+    },
+    {
+      "image": "patch_33_IMG20240107113905_jpg.rf.ab04bff6b0d791df96087945732ae980",
+      "gt": 6,
+      "pred": 9,
+      "error": 3
+    },
+    {
+      "image": "patch_33_IMG20240107113911_jpg.rf.5ca4d42ec764476cd896b47d50d351a8",
+      "gt": 17,
+      "pred": 23,
+      "error": 6
+    },
+    {
+      "image": "patch_33_IMG20240107114000_jpg.rf.bbe62cfc6b62a9af2a7f6caf7d5a62cf",
+      "gt": 3,
+      "pred": 3,
+      "error": 0
+    },
+    {
+      "image": "patch_33_IMG20240107114113_jpg.rf.dfc592a86725abe65e6cec1ad8cf5863",
+      "gt": 15,
+      "pred": 16,
+      "error": 1
+    },
+    {
+      "image": "patch_34_IMG20240107112730_jpg.rf.e9b5b58c9ad3c9d950b4af0ad21b3ea0",
+      "gt": 45,
+      "pred": 52,
+      "error": 7
+    },
+    {
+      "image": "patch_34_IMG20240107113920_jpg.rf.85a1d7ff42ed8455af6488bf9322b190",
+      "gt": 106,
+      "pred": 112,
+      "error": 6
+    },
+    {
+      "image": "patch_34_IMG20240107114013_jpg.rf.f0d1c3eac5589f6a3a40fece5efcb0f4",
+      "gt": 30,
+      "pred": 36,
+      "error": 6
+    },
+    {
+      "image": "patch_35_IMG20240107112119_jpg.rf.09fe54ec2236f59c805e1977af7e31b4",
+      "gt": 15,
+      "pred": 20,
+      "error": 5
+    },
+    {
+      "image": "patch_35_IMG20240107113635_jpg.rf.2b285b4450e8bd362f1a7804da217270",
+      "gt": 34,
+      "pred": 40,
+      "error": 6
+    },
+    {
+      "image": "patch_35_IMG20240107113830_jpg.rf.10c7a2c23e7d769a062ff0d3c32183f6",
+      "gt": 10,
+      "pred": 14,
+      "error": 4
+    },
+    {
+      "image": "patch_35_IMG20240107114027_jpg.rf.d514e97a8e1d34917b714a9992d8b227",
+      "gt": 115,
+      "pred": 126,
+      "error": 11
+    },
+    {
+      "image": "patch_36_IMG20240107112552_jpg.rf.b315788d5027042914ce09ac41c809e6",
+      "gt": 8,
+      "pred": 12,
+      "error": 4
+    },
+    {
+      "image": "patch_36_IMG20240107112706_jpg.rf.30d52392d40a198a424602d2cae079d7",
+      "gt": 28,
+      "pred": 33,
+      "error": 5
+    },
+    {
+      "image": "patch_36_IMG20240107112730_jpg.rf.59ce12d3996f03301c3954cd311a524f",
+      "gt": 24,
+      "pred": 34,
+      "error": 10
+    },
+    {
+      "image": "patch_36_IMG20240107113635_jpg.rf.41c9de470d4162881458fd17cc16eb95",
+      "gt": 18,
+      "pred": 19,
+      "error": 1
+    },
+    {
+      "image": "patch_36_IMG20240107113945_jpg.rf.534c6599f0b19895c206449cffacc65e",
+      "gt": 31,
+      "pred": 36,
+      "error": 5
+    },
+    {
+      "image": "patch_36_IMG20240107114000_jpg.rf.5013e2c4dd2a483d47d0263eed4d44e7",
+      "gt": 41,
+      "pred": 45,
+      "error": 4
+    },
+    {
+      "image": "patch_36_IMG20240107114027_jpg.rf.1d68db2ca04687b1353c61ebc4458c80",
+      "gt": 58,
+      "pred": 70,
+      "error": 12
+    },
+    {
+      "image": "patch_37_IMG20240107112525_jpg.rf.2c7aab3a03115e17b4626ec21f9d466f",
+      "gt": 4,
+      "pred": 3,
+      "error": -1
+    },
+    {
+      "image": "patch_37_IMG20240107113635_jpg.rf.c8515c6c70f70b524de8d5e8cde67e98",
+      "gt": 1,
+      "pred": 3,
+      "error": 2
+    },
+    {
+      "image": "patch_37_IMG20240107113957_jpg.rf.8bad3b77a5019ec692bfe749281d0591",
+      "gt": 51,
+      "pred": 55,
+      "error": 4
+    },
+    {
+      "image": "patch_38_IMG20240107112204_jpg.rf.a25cae67d92df3cbb4c899cece5015af",
+      "gt": 25,
+      "pred": 23,
+      "error": -2
+    },
+    {
+      "image": "patch_38_IMG20240107112802_jpg.rf.1c94bb4f751fb8dc5109119e3821d417",
+      "gt": 61,
+      "pred": 69,
+      "error": 8
+    },
+    {
+      "image": "patch_38_IMG20240107114111_jpg.rf.c58eb4249aef70d40b516274cab1a425",
+      "gt": 47,
+      "pred": 52,
+      "error": 5
+    },
+    {
+      "image": "patch_39_IMG20240107113704_jpg.rf.ed9f1c399013668d83b285de1f0ac067",
+      "gt": 5,
+      "pred": 4,
+      "error": -1
+    },
+    {
+      "image": "patch_3_4_png.rf.627ac69d5bb1e05b2b10b9b503990595",
+      "gt": 33,
+      "pred": 47,
+      "error": 14
+    },
+    {
+      "image": "patch_3_IMG20240107113729_jpg.rf.b33e756948f51dac6f206f8a9a2ff2d0",
+      "gt": 27,
+      "pred": 39,
+      "error": 12
+    },
+    {
+      "image": "patch_3_IMG20240107113949_jpg.rf.09e2e959282bcf02e6e7671ea0235dfc",
+      "gt": 94,
+      "pred": 99,
+      "error": 5
+    },
+    {
+      "image": "patch_3_IMG20240107114016_jpg.rf.a0006d52827551d508da7d8fa9353925",
+      "gt": 79,
+      "pred": 86,
+      "error": 7
+    },
+    {
+      "image": "patch_42_IMG20240107112119_jpg.rf.0e40854af96c4cb312dc2c671db942ba",
+      "gt": 2,
+      "pred": 2,
+      "error": 0
+    },
+    {
+      "image": "patch_42_IMG20240107112552_jpg.rf.9bd5ed220922eb2ffe68b489059dc642",
+      "gt": 9,
+      "pred": 10,
+      "error": 1
+    },
+    {
+      "image": "patch_42_IMG20240107112706_jpg.rf.56f942fe536a971aebe40e31ca577737",
+      "gt": 1,
+      "pred": 1,
+      "error": 0
+    },
+    {
+      "image": "patch_42_IMG20240107112730_jpg.rf.63ca8c2d1dad539fb9b7cb5c7dc81324",
+      "gt": 3,
+      "pred": 6,
+      "error": 3
+    },
+    {
+      "image": "patch_42_IMG20240107112802_jpg.rf.d250c28f0d18ce72236ac61716e61c49",
+      "gt": 13,
+      "pred": 12,
+      "error": -1
+    },
+    {
+      "image": "patch_43_IMG20240107112204_jpg.rf.27cb5390fe5e62530002f6ada94ee377",
+      "gt": 29,
+      "pred": 28,
+      "error": -1
+    },
+    {
+      "image": "patch_43_IMG20240107113635_jpg.rf.3bf6e3209a3c24863690dcc043106e7d",
+      "gt": 23,
+      "pred": 30,
+      "error": 7
+    },
+    {
+      "image": "patch_44_IMG20240107112358_jpg.rf.25d3c4cd0dacb1b1ed3daf7e4a6b2fad",
+      "gt": 34,
+      "pred": 38,
+      "error": 4
+    },
+    {
+      "image": "patch_44_IMG20240107112552_jpg.rf.1be511871f4ea0a569a52abe02ed067a",
+      "gt": 38,
+      "pred": 47,
+      "error": 9
+    },
+    {
+      "image": "patch_44_IMG20240107112755_jpg.rf.12cc2066ac7b8d221d26c59e712cc52c",
+      "gt": 37,
+      "pred": 42,
+      "error": 5
+    },
+    {
+      "image": "patch_44_IMG20240107113830_jpg.rf.f3befa09cb1f60e8e4a2cc0b9a96c4be",
+      "gt": 13,
+      "pred": 19,
+      "error": 6
+    },
+    {
+      "image": "patch_44_IMG20240107113920_jpg.rf.d3906a21a62a85a255e6891934cf20fc",
+      "gt": 85,
+      "pred": 94,
+      "error": 9
+    },
+    {
+      "image": "patch_45_IMG20240107112101_jpg.rf.b5f45cf5296eab3eb8a13282344f554d",
+      "gt": 7,
+      "pred": 8,
+      "error": 1
+    },
+    {
+      "image": "patch_45_IMG20240107112204_jpg.rf.da5d9e3f3ce2b228bc13ded0a7b647d1",
+      "gt": 13,
+      "pred": 13,
+      "error": 0
+    },
+    {
+      "image": "patch_45_IMG20240107112651_jpg.rf.b8c0029db0a8eb6c18cc4d60fd49641e",
+      "gt": 33,
+      "pred": 36,
+      "error": 3
+    },
+    {
+      "image": "patch_45_IMG20240107112730_jpg.rf.ad4bfdc6cf21e2a96d7765ed1b80b4d7",
+      "gt": 23,
+      "pred": 26,
+      "error": 3
+    },
+    {
+      "image": "patch_45_IMG20240107112732_jpg.rf.f4db7db0746f5e730b718f09d4c8a514",
+      "gt": 34,
+      "pred": 34,
+      "error": 0
+    },
+    {
+      "image": "patch_45_IMG20240107114113_jpg.rf.36f2ec25186b9069568a300b59520df2",
+      "gt": 84,
+      "pred": 94,
+      "error": 10
+    },
+    {
+      "image": "patch_46_IMG20240107112358_jpg.rf.4e1cddb5e3dbba2212cac75890949ab7",
+      "gt": 1,
+      "pred": 2,
+      "error": 1
+    },
+    {
+      "image": "patch_46_IMG20240107112525_jpg.rf.c7b90eb3eb9c668dc1c5a4f7d1d2d8c8",
+      "gt": 3,
+      "pred": 4,
+      "error": 1
+    },
+    {
+      "image": "patch_4_4_png.rf.88e1428c0b7e42357548c0642559c340",
+      "gt": 46,
+      "pred": 61,
+      "error": 15
+    },
+    {
+      "image": "patch_4_IMG20240107112558_jpg.rf.f271a1be49a3b4eec133f91f077c63ad",
+      "gt": 61,
+      "pred": 65,
+      "error": 4
+    },
+    {
+      "image": "patch_4_IMG20240107112622_jpg.rf.51baf4bc03adbb5ef87712da3d3a5880",
+      "gt": 72,
+      "pred": 70,
+      "error": -2
+    },
+    {
+      "image": "patch_4_IMG20240107113635_jpg.rf.446a24079efc1577992141f6e1ee5b68",
+      "gt": 1,
+      "pred": 1,
+      "error": 0
+    },
+    {
+      "image": "patch_4_IMG20240107113840_jpg.rf.3cb992b66ca844508e4f96b406dbe02a",
+      "gt": 40,
+      "pred": 43,
+      "error": 3
+    },
+    {
+      "image": "patch_4_IMG20240107113911_jpg.rf.c9d67e33a76f49c8cc8f0affe123aed0",
+      "gt": 87,
+      "pred": 92,
+      "error": 5
+    },
+    {
+      "image": "patch_4_IMG20240107113949_jpg.rf.4432b82ae7bd364956b15aac5d893511",
+      "gt": 62,
+      "pred": 78,
+      "error": 16
+    },
+    {
+      "image": "patch_5_1_png.rf.bf6116f0b7345b0d35279df887d4e274",
+      "gt": 8,
+      "pred": 14,
+      "error": 6
+    },
+    {
+      "image": "patch_5_IMG20240107112222_jpg.rf.821b271769b429c51f81bddb7144c489",
+      "gt": 41,
+      "pred": 43,
+      "error": 2
+    },
+    {
+      "image": "patch_5_IMG20240107112749_jpg.rf.4e48e4686e096928d9106131acf81dd3",
+      "gt": 38,
+      "pred": 43,
+      "error": 5
+    },
+    {
+      "image": "patch_5_IMG20240107113720_jpg.rf.875338dd0dbcf67903ace774371e761f",
+      "gt": 34,
+      "pred": 41,
+      "error": 7
+    },
+    {
+      "image": "patch_5_IMG20240107113750_jpg.rf.7e0b4f2489a828e2871a813fde50100d",
+      "gt": 1,
+      "pred": 0,
+      "error": -1
+    },
+    {
+      "image": "patch_5_IMG20240107113920_jpg.rf.7c48b3207e3ebbecbdd08c6fa0e7e106",
+      "gt": 15,
+      "pred": 20,
+      "error": 5
+    },
+    {
+      "image": "patch_5_IMG20240107114044_jpg.rf.f7edc96dd0052fab929f1ae4cc94effe",
+      "gt": 44,
+      "pred": 54,
+      "error": 10
+    },
+    {
+      "image": "patch_6_IMG20240107112358_jpg.rf.f3458bb1824e67002457aa4a833bf7ce",
+      "gt": 4,
+      "pred": 3,
+      "error": -1
+    },
+    {
+      "image": "patch_6_IMG20240107112706_jpg.rf.04624723a30094c3c4a38e32f565c05d",
+      "gt": 10,
+      "pred": 12,
+      "error": 2
+    },
+    {
+      "image": "patch_6_IMG20240107113704_jpg.rf.007236e1b4c01c7f8b4429f44c7078e0",
+      "gt": 1,
+      "pred": 3,
+      "error": 2
+    },
+    {
+      "image": "patch_9_IMG20240107112622_jpg.rf.6a9021370c1e8f2737931f211f2cec86",
+      "gt": 6,
+      "pred": 8,
+      "error": 2
+    },
+    {
+      "image": "patch_9_IMG20240107113840_jpg.rf.d2ea831cb3c2e06bf1866e025674c3a7",
+      "gt": 9,
+      "pred": 11,
+      "error": 2
+    }
+  ]
+}

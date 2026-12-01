@@ -1,0 +1,129 @@
+{
+  "grid": 2,
+  "canvas_px": 1280,
+  "num_canvases": 10,
+  "sampling": "without_replacement",
+  "Baseline (resize 640, Hard-NMS, max_det=3000)": {
+    "MAE": 12.8,
+    "RMSE": 14.792,
+    "MAPE_percent": 9.18,
+    "coverage_recall_proxy_percent": 99.719
+  },
+  "Tiling + Hard-NMS": {
+    "MAE": 23.6,
+    "RMSE": 26.518,
+    "MAPE_percent": 16.057,
+    "coverage_recall_proxy_percent": 100.0
+  },
+  "Tiling + Soft-NMS": {
+    "MAE": 24.0,
+    "RMSE": 27.118,
+    "MAPE_percent": 16.455,
+    "coverage_recall_proxy_percent": 100.0
+  },
+  "Tiling + WBF": {
+    "MAE": 24.2,
+    "RMSE": 27.122,
+    "MAPE_percent": 16.492,
+    "coverage_recall_proxy_percent": 100.0
+  },
+  "Tiling + Geometric-Adjacency (non-IoU)": {
+    "MAE": 6.5,
+    "RMSE": 10.849,
+    "MAPE_percent": 4.909,
+    "coverage_recall_proxy_percent": 99.76
+  },
+  "per_canvas": [
+    {
+      "canvas_id": 0,
+      "gt": 39,
+      "baseline": 42,
+      "tiling_hard_nms": 45,
+      "tiling_soft_nms": 46,
+      "tiling_wbf": 45,
+      "tiling_geometric_adjacency": 41
+    },
+    {
+      "canvas_id": 1,
+      "gt": 292,
+      "baseline": 313,
+      "tiling_hard_nms": 326,
+      "tiling_soft_nms": 326,
+      "tiling_wbf": 328,
+      "tiling_geometric_adjacency": 285
+    },
+    {
+      "canvas_id": 2,
+      "gt": 131,
+      "baseline": 146,
+      "tiling_hard_nms": 151,
+      "tiling_soft_nms": 149,
+      "tiling_wbf": 153,
+      "tiling_geometric_adjacency": 131
+    },
+    {
+      "canvas_id": 3,
+      "gt": 118,
+      "baseline": 126,
+      "tiling_hard_nms": 139,
+      "tiling_soft_nms": 141,
+      "tiling_wbf": 139,
+      "tiling_geometric_adjacency": 127
+    },
+    {
+      "canvas_id": 4,
+      "gt": 149,
+      "baseline": 157,
+      "tiling_hard_nms": 168,
+      "tiling_soft_nms": 168,
+      "tiling_wbf": 168,
+      "tiling_geometric_adjacency": 149
+    },
+    {
+      "canvas_id": 5,
+      "gt": 281,
+      "baseline": 309,
+      "tiling_hard_nms": 321,
+      "tiling_soft_nms": 323,
+      "tiling_wbf": 322,
+      "tiling_geometric_adjacency": 285
+    },
+    {
+      "canvas_id": 6,
+      "gt": 95,
+      "baseline": 111,
+      "tiling_hard_nms": 111,
+      "tiling_soft_nms": 111,
+      "tiling_wbf": 111,
+      "tiling_geometric_adjacency": 102
+    },
+    {
+      "canvas_id": 7,
+      "gt": 56,
+      "baseline": 64,
+      "tiling_hard_nms": 65,
+      "tiling_soft_nms": 65,
+      "tiling_wbf": 66,
+      "tiling_geometric_adjacency": 60
+    },
+    {
+      "canvas_id": 8,
+      "gt": 170,
+      "baseline": 186,
+      "tiling_hard_nms": 196,
+      "tiling_soft_nms": 195,
+      "tiling_wbf": 196,
+      "tiling_geometric_adjacency": 171
+    },
+    {
+      "canvas_id": 9,
+      "gt": 178,
+      "baseline": 173,
+      "tiling_hard_nms": 223,
+      "tiling_soft_nms": 225,
+      "tiling_wbf": 223,
+      "tiling_geometric_adjacency": 209
+    }
+  ],
+  "note": "Canvas 2x2 ghep tu anh that co nhan (640x640 moi anh), max_det=3000 cho ca baseline va tiling (da sua bug max_det=300). WBF (Weighted Boxes Fusion, Solovyev et al. 2021, iou_thresh=0.55) them vao de kiem chung gia thuyet Muc 5.1: hop nhat box bang trung binh co trong so co giam duoc dem du so voi Hard/Soft-NMS (dua tren IoU) khong. Geometric-Adjacency (geometric_adjacency_merge trong core_pipeline.py) la co che hop nhat PHI IoU duoc trien khai de kiem chung thuc nghiem huong khac phuc de xuat o Muc 5.1/6.2: Hard-NMS truoc, roi gop them cac cap box lien ke hinh hoc (khe ho nho, chong lap truc vuong goc cao) ma IoU khong phat hien duoc."
+}

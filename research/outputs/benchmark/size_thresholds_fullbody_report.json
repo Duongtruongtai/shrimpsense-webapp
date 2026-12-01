@@ -1,0 +1,16 @@
+{
+  "source_dataset": "datatom_gan_nhan_toan_than (toan than, dau->duoi)",
+  "num_instances": 168773,
+  "area_normalized_mean": 0.006794404655493248,
+  "area_normalized_std": 0.00770111922120229,
+  "tertile_small_max": 0.001098625,
+  "tertile_medium_max": 0.008215874066867202,
+  "percentiles": {
+    "10": 0.0005468749999999999,
+    "25": 0.000811761328,
+    "50": 0.004874303205,
+    "75": 0.010320558622,
+    "90": 0.0163497456516
+  },
+  "note": "area la dien tich chuan hoa (ti le tren tong dien tich anh). CHI DUNG CHO BAO CAO, khong dung cho app."
+}

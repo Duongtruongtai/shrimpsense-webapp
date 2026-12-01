@@ -1,0 +1,3 @@
+model,layers,params,gflops,file_size_mb,cpu_latency_ms,cpu_fps
+YOLOv8n,129,3011043,8.2,5.978,54.24,18.44
+YOLOv11n,181,2590035,6.5,5.236,55.49,18.02

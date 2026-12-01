@@ -9,10 +9,10 @@
 export const TRAIN_PATCH_SIZE = 640;
 
 // Nguong hinh thai hoc suy ra TU DU LIEU (p99.5 cua dien tich/aspect ratio
-// tren 168.708 nhan that, xem scripts/compute_size_thresholds.py) - PHAI
-// khop voi gia tri trong core_pipeline.py.
-const AREA_NORM_P995 = 0.007402;
-const ASPECT_RATIO_P995 = 3.247;
+// tren 147.567 nhan that CHI CUA TAP TRAIN, xem research/scripts/
+// compute_morph_thresholds.py) - PHAI khop voi gia tri trong core_pipeline.py.
+const AREA_NORM_P995 = 0.007334;
+const ASPECT_RATIO_P995 = 3.238;
 export const DEFAULT_MAX_MERGED_AREA_PX2 = AREA_NORM_P995 * TRAIN_PATCH_SIZE * TRAIN_PATCH_SIZE;
 export const DEFAULT_MAX_MERGED_ASPECT_RATIO = ASPECT_RATIO_P995;
 export const DEFAULT_SEAM_MARGIN = 128.0; // = S * alpha = 640 * 0.2 (do rong vung chong lap)

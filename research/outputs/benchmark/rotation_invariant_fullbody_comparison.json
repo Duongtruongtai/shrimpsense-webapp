@@ -1,0 +1,40 @@
+[
+  {
+    "image": "patch_0_2_png.rf.180e4f74196dfedf3e9b2539055972cc.jpg",
+    "old_model_headonly": {
+      "num_detections": 80,
+      "fallback_count": 0,
+      "mean_box_length_px": 91.2,
+      "median_box_length_px": 97.2,
+      "mean_rotated_length_px": 94.4,
+      "median_rotated_length_px": 96.7
+    },
+    "new_model_fullbody": {
+      "num_detections": 66,
+      "fallback_count": 0,
+      "mean_box_length_px": 94.3,
+      "median_box_length_px": 95.1,
+      "mean_rotated_length_px": 94.9,
+      "median_rotated_length_px": 97.2
+    }
+  },
+  {
+    "image": "patch_10_IMG20240109164333_jpg.rf.2f724f79e3e4326119d83a704f77a256.jpg",
+    "old_model_headonly": {
+      "num_detections": 133,
+      "fallback_count": 0,
+      "mean_box_length_px": 17.4,
+      "median_box_length_px": 17.0,
+      "mean_rotated_length_px": 19.5,
+      "median_rotated_length_px": 18.6
+    },
+    "new_model_fullbody": {
+      "num_detections": 150,
+      "fallback_count": 0,
+      "mean_box_length_px": 24.7,
+      "median_box_length_px": 17.6,
+      "mean_rotated_length_px": 23.5,
+      "median_rotated_length_px": 20.0
+    }
+  }
+]

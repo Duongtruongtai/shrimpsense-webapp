@@ -6,3 +6,7 @@ venv/
 *.onnx
 app/data/
 node_modules/
+
+# du lieu Roboflow tai ve de tai lap thuc nghiem
+research/Dataset/
+research/runs/

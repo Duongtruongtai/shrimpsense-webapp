@@ -1,0 +1,87 @@
+{
+  "machine_info": {
+    "hostname": "LAPTOP-JF8KTE3G",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python_version": "3.12.7",
+    "onnxruntime_version": "1.22.1",
+    "available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "results": [
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 31.515,
+      "file_size_mb": 11.698,
+      "model": "YOLOv8n",
+      "format": "ONNX FP32"
+    },
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 45.784,
+      "file_size_mb": 5.884,
+      "model": "YOLOv8n",
+      "format": "ONNX FP16"
+    },
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 62.556,
+      "file_size_mb": 3.232,
+      "model": "YOLOv8n",
+      "format": "ONNX INT8"
+    },
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 41.267,
+      "file_size_mb": 10.113,
+      "model": "YOLOv11n",
+      "format": "ONNX FP32"
+    },
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 53.786,
+      "file_size_mb": 5.108,
+      "model": "YOLOv11n",
+      "format": "ONNX FP16"
+    },
+    {
+      "requested_providers": [
+        "CPUExecutionProvider"
+      ],
+      "actual_providers": [
+        "CPUExecutionProvider"
+      ],
+      "latency_ms": 56.771,
+      "file_size_mb": 2.923,
+      "model": "YOLOv11n",
+      "format": "ONNX INT8"
+    }
+  ]
+}

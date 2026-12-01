@@ -1,0 +1,7 @@
+{
+  "image_w": 1280,
+  "image_h": 1280,
+  "num_tiles": 9,
+  "tiled_latency_ms": 453.0,
+  "single_pass_latency_ms": 48.2
+}

@@ -1,0 +1,5 @@
+model,format,file_size_mb,cpu_latency_ms
+YOLOv8n,PyTorch (.pt),5.978,51.62
+YOLOv8n,ONNX,11.698,59.53
+YOLOv11n,PyTorch (.pt),5.236,49.94
+YOLOv11n,ONNX,10.113,44.99

@@ -1,0 +1,48 @@
+{
+  "grid": 3,
+  "canvas_px": 1920,
+  "results": [
+    {
+      "gt": 466,
+      "baseline": 300,
+      "hard": 524,
+      "soft": 525
+    },
+    {
+      "gt": 345,
+      "baseline": 300,
+      "hard": 380,
+      "soft": 386
+    },
+    {
+      "gt": 271,
+      "baseline": 287,
+      "hard": 331,
+      "soft": 324
+    },
+    {
+      "gt": 343,
+      "baseline": 300,
+      "hard": 407,
+      "soft": 413
+    },
+    {
+      "gt": 227,
+      "baseline": 241,
+      "hard": 271,
+      "soft": 269
+    }
+  ],
+  "baseline": {
+    "MAE": 56.8,
+    "MAPE": 14.65
+  },
+  "tiling_hard": {
+    "MAE": 52.2,
+    "MAPE": 16.55
+  },
+  "tiling_soft": {
+    "MAE": 53.0,
+    "MAPE": 16.6
+  }
+}

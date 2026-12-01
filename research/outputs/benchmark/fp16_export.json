@@ -1,0 +1,8 @@
+{
+  "YOLOv8n": {
+    "fp16_onnx_size_mb": 5.884
+  },
+  "YOLOv11n": {
+    "fp16_onnx_size_mb": 5.108
+  }
+}

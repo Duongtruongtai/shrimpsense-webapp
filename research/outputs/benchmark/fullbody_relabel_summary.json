@@ -1,0 +1,56 @@
+{
+  "label_format_audit": {
+    "note": "Kiem tra tren toan bo Dataset/train/labels (4.339 file)",
+    "bbox_only_files": 4104,
+    "polygon_pure_files": 33,
+    "mixed_files": 102,
+    "bbox_head_only_objects": 143523,
+    "polygon_fullbody_objects": 4044,
+    "pct_head_only_objects": 97.3
+  },
+  "teacher_model": {
+    "base_weights": "yolo11n.pt",
+    "train_images": 23,
+    "val_images": 10,
+    "source_domain": "1 anh khay goc duy nhat (33 file nhan polygon toan than tinh khiet)",
+    "epochs_run": 126,
+    "epochs_configured": 150,
+    "val_precision": 0.91452,
+    "val_recall": 0.93943,
+    "val_mAP50": 0.97113,
+    "val_mAP50_95": 0.73519,
+    "caveat": "Validation cung mien anh goc (lac quan) - da kiem chung rieng bang quan sat dinh tinh tren anh khac nguon (IMG20240107...), cho ket qua khai quat hoa tot."
+  },
+  "fullbody_dataset_build": {
+    "name": "datatom_gan_nhan_toan_than",
+    "extended_from_head_only": 95303,
+    "kept_head_only_no_confident_match": 68822,
+    "already_fullbody_from_polygon": 4580,
+    "merged_from_individual_photos": 63,
+    "total_images": 4784,
+    "train_images": 4191,
+    "valid_images": 392,
+    "test_images": 201,
+    "extension_rate_pct": 58.08
+  },
+  "production_fullbody_detector": {
+    "base_weights": "yolo11n.pt",
+    "epochs_configured": 150,
+    "epochs_stopped": 115,
+    "best_epoch": 75,
+    "val_images": 392,
+    "val_instances": 13796,
+    "val_precision": 0.716,
+    "val_recall": 0.777,
+    "val_mAP50": 0.803,
+    "val_mAP50_95": 0.53
+  },
+  "size_area_comparison": {
+    "note": "Dien tich nhan chuan hoa (ti le tren dien tich anh), tinh tren toan bo nhan",
+    "head_only_mixed_mean_area": 0.0010809846551576852,
+    "head_only_mixed_std_area": 0.0010330925753834165,
+    "fullbody_mean_area": 0.006794404655493248,
+    "fullbody_std_area": 0.00770111922120229,
+    "area_increase_factor": 6.285
+  }
+}

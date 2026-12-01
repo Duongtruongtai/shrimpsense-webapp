@@ -1,0 +1,1511 @@
+[
+  {
+    "image": "patch_0_2_png.rf.180e4f74196dfedf3e9b2539055972cc.jpg",
+    "num_detections": 80,
+    "fallback_count": 7,
+    "mean_inflation_ratio": 3.584,
+    "max_inflation_ratio": 11.95,
+    "records": [
+      {
+        "axis_area_px2": 5634.1,
+        "rotated_area_px2": 472.4,
+        "inflation_ratio": 11.93,
+        "angle_deg": -8.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 11417.0,
+        "rotated_area_px2": 4478.6,
+        "inflation_ratio": 2.55,
+        "angle_deg": -50.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 8787.6,
+        "rotated_area_px2": 3852.9,
+        "inflation_ratio": 2.28,
+        "angle_deg": -40.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7937.6,
+        "rotated_area_px2": 7937.6,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 9549.2,
+        "rotated_area_px2": 12808.6,
+        "inflation_ratio": 0.75,
+        "angle_deg": -62.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3583.4,
+        "rotated_area_px2": 501.0,
+        "inflation_ratio": 7.15,
+        "angle_deg": -7.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 8300.6,
+        "rotated_area_px2": 3572.9,
+        "inflation_ratio": 2.32,
+        "angle_deg": -72.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7412.1,
+        "rotated_area_px2": 4881.6,
+        "inflation_ratio": 1.52,
+        "angle_deg": -14.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5272.1,
+        "rotated_area_px2": 739.0,
+        "inflation_ratio": 7.13,
+        "angle_deg": -27.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7482.7,
+        "rotated_area_px2": 8000.0,
+        "inflation_ratio": 0.94,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5244.6,
+        "rotated_area_px2": 5244.6,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 8779.7,
+        "rotated_area_px2": 3594.8,
+        "inflation_ratio": 2.44,
+        "angle_deg": -56.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 6074.9,
+        "rotated_area_px2": 4120.5,
+        "inflation_ratio": 1.47,
+        "angle_deg": -10.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 8171.0,
+        "rotated_area_px2": 9798.9,
+        "inflation_ratio": 0.83,
+        "angle_deg": -51.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 6748.8,
+        "rotated_area_px2": 2171.2,
+        "inflation_ratio": 3.11,
+        "angle_deg": -79.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 9621.5,
+        "rotated_area_px2": 5932.8,
+        "inflation_ratio": 1.62,
+        "angle_deg": -41.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4385.9,
+        "rotated_area_px2": 1646.3,
+        "inflation_ratio": 2.66,
+        "angle_deg": -59.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7616.6,
+        "rotated_area_px2": 5441.7,
+        "inflation_ratio": 1.4,
+        "angle_deg": -21.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4711.8,
+        "rotated_area_px2": 2165.6,
+        "inflation_ratio": 2.18,
+        "angle_deg": -87.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 10843.5,
+        "rotated_area_px2": 8091.9,
+        "inflation_ratio": 1.34,
+        "angle_deg": -10.2,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3903.4,
+        "rotated_area_px2": 396.4,
+        "inflation_ratio": 9.85,
+        "angle_deg": -60.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 10067.7,
+        "rotated_area_px2": 7953.7,
+        "inflation_ratio": 1.27,
+        "angle_deg": -13.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4281.2,
+        "rotated_area_px2": 4826.4,
+        "inflation_ratio": 0.89,
+        "angle_deg": -19.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3623.0,
+        "rotated_area_px2": 535.4,
+        "inflation_ratio": 6.77,
+        "angle_deg": -53.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3030.5,
+        "rotated_area_px2": 397.3,
+        "inflation_ratio": 7.63,
+        "angle_deg": -88.8,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3986.3,
+        "rotated_area_px2": 2405.6,
+        "inflation_ratio": 1.66,
+        "angle_deg": -25.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4553.1,
+        "rotated_area_px2": 2988.6,
+        "inflation_ratio": 1.52,
+        "angle_deg": -28.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4484.9,
+        "rotated_area_px2": 1812.5,
+        "inflation_ratio": 2.47,
+        "angle_deg": -78.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3417.6,
+        "rotated_area_px2": 337.3,
+        "inflation_ratio": 10.13,
+        "angle_deg": -25.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3958.6,
+        "rotated_area_px2": 567.0,
+        "inflation_ratio": 6.98,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3784.2,
+        "rotated_area_px2": 1363.7,
+        "inflation_ratio": 2.77,
+        "angle_deg": -88.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7418.6,
+        "rotated_area_px2": 7042.9,
+        "inflation_ratio": 1.05,
+        "angle_deg": -20.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3394.3,
+        "rotated_area_px2": 402.8,
+        "inflation_ratio": 8.43,
+        "angle_deg": -79.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 6745.6,
+        "rotated_area_px2": 3494.5,
+        "inflation_ratio": 1.93,
+        "angle_deg": -56.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 8603.7,
+        "rotated_area_px2": 10879.0,
+        "inflation_ratio": 0.79,
+        "angle_deg": -71.8,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3603.2,
+        "rotated_area_px2": 496.8,
+        "inflation_ratio": 7.25,
+        "angle_deg": -63.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5605.2,
+        "rotated_area_px2": 5001.4,
+        "inflation_ratio": 1.12,
+        "angle_deg": -47.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4179.7,
+        "rotated_area_px2": 364.4,
+        "inflation_ratio": 11.47,
+        "angle_deg": -32.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3805.8,
+        "rotated_area_px2": 3597.7,
+        "inflation_ratio": 1.06,
+        "angle_deg": -42.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3960.0,
+        "rotated_area_px2": 3960.0,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 4287.4,
+        "rotated_area_px2": 3125.6,
+        "inflation_ratio": 1.37,
+        "angle_deg": -61.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 6346.1,
+        "rotated_area_px2": 2242.7,
+        "inflation_ratio": 2.83,
+        "angle_deg": -59.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3620.5,
+        "rotated_area_px2": 337.3,
+        "inflation_ratio": 10.73,
+        "angle_deg": -25.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3738.7,
+        "rotated_area_px2": 790.9,
+        "inflation_ratio": 4.73,
+        "angle_deg": -1.2,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2218.8,
+        "rotated_area_px2": 201.7,
+        "inflation_ratio": 11.0,
+        "angle_deg": -50.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3556.2,
+        "rotated_area_px2": 4558.0,
+        "inflation_ratio": 0.78,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2209.2,
+        "rotated_area_px2": 348.0,
+        "inflation_ratio": 6.35,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5772.8,
+        "rotated_area_px2": 2508.0,
+        "inflation_ratio": 2.3,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 11102.0,
+        "rotated_area_px2": 2658.1,
+        "inflation_ratio": 4.18,
+        "angle_deg": -58.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 9097.6,
+        "rotated_area_px2": 2459.6,
+        "inflation_ratio": 3.7,
+        "angle_deg": -59.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2807.0,
+        "rotated_area_px2": 3240.0,
+        "inflation_ratio": 0.87,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4028.8,
+        "rotated_area_px2": 4028.8,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 1556.3,
+        "rotated_area_px2": 477.1,
+        "inflation_ratio": 3.26,
+        "angle_deg": -5.2,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 1071.0,
+        "rotated_area_px2": 122.8,
+        "inflation_ratio": 8.72,
+        "angle_deg": -78.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2230.9,
+        "rotated_area_px2": 2805.0,
+        "inflation_ratio": 0.8,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 1295.3,
+        "rotated_area_px2": 689.3,
+        "inflation_ratio": 1.88,
+        "angle_deg": -15.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 1250.8,
+        "rotated_area_px2": 263.8,
+        "inflation_ratio": 4.74,
+        "angle_deg": -86.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 3584.4,
+        "rotated_area_px2": 4113.0,
+        "inflation_ratio": 0.87,
+        "angle_deg": -20.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4168.4,
+        "rotated_area_px2": 4168.4,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 5313.3,
+        "rotated_area_px2": 4820.9,
+        "inflation_ratio": 1.1,
+        "angle_deg": -28.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5724.8,
+        "rotated_area_px2": 7227.0,
+        "inflation_ratio": 0.79,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 713.5,
+        "rotated_area_px2": 122.8,
+        "inflation_ratio": 5.81,
+        "angle_deg": -78.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 9647.3,
+        "rotated_area_px2": 12363.1,
+        "inflation_ratio": 0.78,
+        "angle_deg": -67.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2055.0,
+        "rotated_area_px2": 504.0,
+        "inflation_ratio": 4.08,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2906.1,
+        "rotated_area_px2": 3422.6,
+        "inflation_ratio": 0.85,
+        "angle_deg": -36.2,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 9465.4,
+        "rotated_area_px2": 7375.6,
+        "inflation_ratio": 1.28,
+        "angle_deg": -58.8,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5512.9,
+        "rotated_area_px2": 7623.0,
+        "inflation_ratio": 0.72,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5608.6,
+        "rotated_area_px2": 5154.4,
+        "inflation_ratio": 1.09,
+        "angle_deg": -17.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5464.9,
+        "rotated_area_px2": 5040.0,
+        "inflation_ratio": 1.08,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4166.2,
+        "rotated_area_px2": 4615.4,
+        "inflation_ratio": 0.9,
+        "angle_deg": -3.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 1755.5,
+        "rotated_area_px2": 263.8,
+        "inflation_ratio": 6.65,
+        "angle_deg": -86.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 8769.9,
+        "rotated_area_px2": 733.9,
+        "inflation_ratio": 11.95,
+        "angle_deg": -27.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 7100.5,
+        "rotated_area_px2": 4972.7,
+        "inflation_ratio": 1.43,
+        "angle_deg": -38.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 4011.6,
+        "rotated_area_px2": 4011.6,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 7260.8,
+        "rotated_area_px2": 7260.8,
+        "inflation_ratio": 1.0,
+        "angle_deg": 0.0,
+        "fallback_used": true
+      },
+      {
+        "axis_area_px2": 3029.3,
+        "rotated_area_px2": 521.2,
+        "inflation_ratio": 5.81,
+        "angle_deg": -84.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 1085.8,
+        "rotated_area_px2": 241.1,
+        "inflation_ratio": 4.5,
+        "angle_deg": -15.5,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 2792.3,
+        "rotated_area_px2": 3477.4,
+        "inflation_ratio": 0.8,
+        "angle_deg": -79.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 11423.7,
+        "rotated_area_px2": 3979.2,
+        "inflation_ratio": 2.87,
+        "angle_deg": -77.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 5262.4,
+        "rotated_area_px2": 3899.9,
+        "inflation_ratio": 1.35,
+        "angle_deg": -42.1,
+        "fallback_used": false
+      }
+    ]
+  },
+  {
+    "image": "patch_10_IMG20240109164333_jpg.rf.2f724f79e3e4326119d83a704f77a256.jpg",
+    "num_detections": 133,
+    "fallback_count": 0,
+    "mean_inflation_ratio": 3.175,
+    "max_inflation_ratio": 6.61,
+    "records": [
+      {
+        "axis_area_px2": 198.1,
+        "rotated_area_px2": 35.0,
+        "inflation_ratio": 5.66,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 295.9,
+        "rotated_area_px2": 84.0,
+        "inflation_ratio": 3.52,
+        "angle_deg": -63.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 293.7,
+        "rotated_area_px2": 104.0,
+        "inflation_ratio": 2.82,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 291.9,
+        "rotated_area_px2": 99.0,
+        "inflation_ratio": 2.95,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 336.3,
+        "rotated_area_px2": 150.0,
+        "inflation_ratio": 2.24,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 318.9,
+        "rotated_area_px2": 112.0,
+        "inflation_ratio": 2.85,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 349.7,
+        "rotated_area_px2": 143.0,
+        "inflation_ratio": 2.45,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 283.4,
+        "rotated_area_px2": 105.0,
+        "inflation_ratio": 2.7,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 274.7,
+        "rotated_area_px2": 91.0,
+        "inflation_ratio": 3.02,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 193.8,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 4.31,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 243.7,
+        "rotated_area_px2": 60.0,
+        "inflation_ratio": 4.06,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 245.0,
+        "rotated_area_px2": 63.0,
+        "inflation_ratio": 3.89,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 187.0,
+        "rotated_area_px2": 36.0,
+        "inflation_ratio": 5.2,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 308.9,
+        "rotated_area_px2": 140.0,
+        "inflation_ratio": 2.21,
+        "angle_deg": -26.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 376.6,
+        "rotated_area_px2": 162.5,
+        "inflation_ratio": 2.32,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 349.3,
+        "rotated_area_px2": 135.0,
+        "inflation_ratio": 2.59,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 236.1,
+        "rotated_area_px2": 76.8,
+        "inflation_ratio": 3.07,
+        "angle_deg": -36.9,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 351.8,
+        "rotated_area_px2": 130.0,
+        "inflation_ratio": 2.71,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 284.5,
+        "rotated_area_px2": 98.0,
+        "inflation_ratio": 2.9,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 218.0,
+        "rotated_area_px2": 44.0,
+        "inflation_ratio": 4.95,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 474.6,
+        "rotated_area_px2": 273.4,
+        "inflation_ratio": 1.74,
+        "angle_deg": -74.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 254.0,
+        "rotated_area_px2": 103.5,
+        "inflation_ratio": 2.45,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 221.9,
+        "rotated_area_px2": 36.0,
+        "inflation_ratio": 6.17,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 305.4,
+        "rotated_area_px2": 119.0,
+        "inflation_ratio": 2.57,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 304.8,
+        "rotated_area_px2": 119.6,
+        "inflation_ratio": 2.55,
+        "angle_deg": -26.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 260.5,
+        "rotated_area_px2": 72.0,
+        "inflation_ratio": 3.62,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 342.0,
+        "rotated_area_px2": 165.0,
+        "inflation_ratio": 2.07,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 279.4,
+        "rotated_area_px2": 66.0,
+        "inflation_ratio": 4.23,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 269.9,
+        "rotated_area_px2": 95.5,
+        "inflation_ratio": 2.83,
+        "angle_deg": -14.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 267.2,
+        "rotated_area_px2": 94.5,
+        "inflation_ratio": 2.83,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 190.5,
+        "rotated_area_px2": 55.0,
+        "inflation_ratio": 3.46,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 246.9,
+        "rotated_area_px2": 91.0,
+        "inflation_ratio": 2.71,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 298.4,
+        "rotated_area_px2": 98.0,
+        "inflation_ratio": 3.04,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 340.7,
+        "rotated_area_px2": 126.0,
+        "inflation_ratio": 2.7,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 364.7,
+        "rotated_area_px2": 156.0,
+        "inflation_ratio": 2.34,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 345.3,
+        "rotated_area_px2": 144.0,
+        "inflation_ratio": 2.4,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 254.3,
+        "rotated_area_px2": 85.5,
+        "inflation_ratio": 2.97,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 396.5,
+        "rotated_area_px2": 180.0,
+        "inflation_ratio": 2.2,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 218.2,
+        "rotated_area_px2": 61.4,
+        "inflation_ratio": 3.55,
+        "angle_deg": -56.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 196.4,
+        "rotated_area_px2": 63.0,
+        "inflation_ratio": 3.12,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 190.4,
+        "rotated_area_px2": 48.0,
+        "inflation_ratio": 3.97,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 347.4,
+        "rotated_area_px2": 144.0,
+        "inflation_ratio": 2.41,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 219.8,
+        "rotated_area_px2": 72.0,
+        "inflation_ratio": 3.05,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 298.9,
+        "rotated_area_px2": 105.0,
+        "inflation_ratio": 2.85,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 293.0,
+        "rotated_area_px2": 162.0,
+        "inflation_ratio": 1.81,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 357.9,
+        "rotated_area_px2": 173.6,
+        "inflation_ratio": 2.06,
+        "angle_deg": -71.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 420.6,
+        "rotated_area_px2": 187.0,
+        "inflation_ratio": 2.25,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 216.3,
+        "rotated_area_px2": 55.0,
+        "inflation_ratio": 3.93,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 457.9,
+        "rotated_area_px2": 240.0,
+        "inflation_ratio": 1.91,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 231.1,
+        "rotated_area_px2": 81.0,
+        "inflation_ratio": 2.85,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 331.0,
+        "rotated_area_px2": 160.0,
+        "inflation_ratio": 2.07,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 222.4,
+        "rotated_area_px2": 49.0,
+        "inflation_ratio": 4.54,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 267.2,
+        "rotated_area_px2": 135.0,
+        "inflation_ratio": 1.98,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 217.7,
+        "rotated_area_px2": 64.0,
+        "inflation_ratio": 3.4,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 458.2,
+        "rotated_area_px2": 234.0,
+        "inflation_ratio": 1.96,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 196.7,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 4.37,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 307.0,
+        "rotated_area_px2": 140.7,
+        "inflation_ratio": 2.18,
+        "angle_deg": -50.2,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 286.5,
+        "rotated_area_px2": 90.0,
+        "inflation_ratio": 3.18,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 395.8,
+        "rotated_area_px2": 170.0,
+        "inflation_ratio": 2.33,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 230.4,
+        "rotated_area_px2": 82.7,
+        "inflation_ratio": 2.78,
+        "angle_deg": -38.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 176.0,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 4.4,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 195.0,
+        "rotated_area_px2": 90.0,
+        "inflation_ratio": 2.17,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 272.3,
+        "rotated_area_px2": 84.0,
+        "inflation_ratio": 3.24,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 184.2,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 4.09,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 316.0,
+        "rotated_area_px2": 112.0,
+        "inflation_ratio": 2.82,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 189.3,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 4.73,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 294.0,
+        "rotated_area_px2": 135.0,
+        "inflation_ratio": 2.18,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 266.7,
+        "rotated_area_px2": 76.0,
+        "inflation_ratio": 3.51,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 240.1,
+        "rotated_area_px2": 95.2,
+        "inflation_ratio": 2.52,
+        "angle_deg": -26.6,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 354.3,
+        "rotated_area_px2": 167.5,
+        "inflation_ratio": 2.11,
+        "angle_deg": -56.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 231.2,
+        "rotated_area_px2": 50.0,
+        "inflation_ratio": 4.62,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 207.7,
+        "rotated_area_px2": 64.0,
+        "inflation_ratio": 3.25,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 172.0,
+        "rotated_area_px2": 42.0,
+        "inflation_ratio": 4.09,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 241.5,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 4.31,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 472.1,
+        "rotated_area_px2": 209.0,
+        "inflation_ratio": 2.26,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 251.4,
+        "rotated_area_px2": 77.0,
+        "inflation_ratio": 3.26,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 154.7,
+        "rotated_area_px2": 28.0,
+        "inflation_ratio": 5.52,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 378.2,
+        "rotated_area_px2": 167.7,
+        "inflation_ratio": 2.26,
+        "angle_deg": -8.1,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 243.6,
+        "rotated_area_px2": 50.0,
+        "inflation_ratio": 4.87,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 207.8,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 3.71,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 224.8,
+        "rotated_area_px2": 76.2,
+        "inflation_ratio": 2.95,
+        "angle_deg": -56.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 283.2,
+        "rotated_area_px2": 108.8,
+        "inflation_ratio": 2.6,
+        "angle_deg": -63.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 199.9,
+        "rotated_area_px2": 100.0,
+        "inflation_ratio": 2.0,
+        "angle_deg": -18.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 200.2,
+        "rotated_area_px2": 54.0,
+        "inflation_ratio": 3.71,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 212.1,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 3.79,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 246.0,
+        "rotated_area_px2": 77.0,
+        "inflation_ratio": 3.19,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 260.0,
+        "rotated_area_px2": 102.0,
+        "inflation_ratio": 2.55,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 235.7,
+        "rotated_area_px2": 70.0,
+        "inflation_ratio": 3.37,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 282.8,
+        "rotated_area_px2": 112.0,
+        "inflation_ratio": 2.53,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 217.3,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 5.43,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 169.8,
+        "rotated_area_px2": 48.0,
+        "inflation_ratio": 3.54,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 202.0,
+        "rotated_area_px2": 80.0,
+        "inflation_ratio": 2.53,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 201.7,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 5.04,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 191.3,
+        "rotated_area_px2": 52.5,
+        "inflation_ratio": 3.64,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 192.7,
+        "rotated_area_px2": 66.0,
+        "inflation_ratio": 2.92,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 318.2,
+        "rotated_area_px2": 180.4,
+        "inflation_ratio": 1.76,
+        "angle_deg": -5.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 195.8,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 4.35,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 207.3,
+        "rotated_area_px2": 60.0,
+        "inflation_ratio": 3.46,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 176.8,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 3.93,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 251.2,
+        "rotated_area_px2": 72.0,
+        "inflation_ratio": 3.49,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 180.4,
+        "rotated_area_px2": 82.5,
+        "inflation_ratio": 2.19,
+        "angle_deg": -11.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 308.2,
+        "rotated_area_px2": 192.0,
+        "inflation_ratio": 1.61,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 287.0,
+        "rotated_area_px2": 126.0,
+        "inflation_ratio": 2.28,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 242.7,
+        "rotated_area_px2": 128.0,
+        "inflation_ratio": 1.9,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 234.2,
+        "rotated_area_px2": 80.0,
+        "inflation_ratio": 2.93,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 115.5,
+        "rotated_area_px2": 32.0,
+        "inflation_ratio": 3.61,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 189.8,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 3.39,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 165.6,
+        "rotated_area_px2": 35.0,
+        "inflation_ratio": 4.73,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 182.2,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 4.55,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 105.7,
+        "rotated_area_px2": 16.0,
+        "inflation_ratio": 6.61,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 258.3,
+        "rotated_area_px2": 77.0,
+        "inflation_ratio": 3.35,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 412.4,
+        "rotated_area_px2": 226.8,
+        "inflation_ratio": 1.82,
+        "angle_deg": -38.7,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 306.3,
+        "rotated_area_px2": 137.5,
+        "inflation_ratio": 2.23,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 186.4,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 3.33,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 202.1,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 4.49,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 203.3,
+        "rotated_area_px2": 72.0,
+        "inflation_ratio": 2.82,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 159.5,
+        "rotated_area_px2": 54.0,
+        "inflation_ratio": 2.95,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 220.6,
+        "rotated_area_px2": 56.0,
+        "inflation_ratio": 3.94,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 335.6,
+        "rotated_area_px2": 150.0,
+        "inflation_ratio": 2.24,
+        "angle_deg": -76.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 256.6,
+        "rotated_area_px2": 74.5,
+        "inflation_ratio": 3.45,
+        "angle_deg": -56.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 178.6,
+        "rotated_area_px2": 40.0,
+        "inflation_ratio": 4.47,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 202.5,
+        "rotated_area_px2": 52.8,
+        "inflation_ratio": 3.84,
+        "angle_deg": -63.4,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 206.6,
+        "rotated_area_px2": 63.0,
+        "inflation_ratio": 3.28,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 224.3,
+        "rotated_area_px2": 99.0,
+        "inflation_ratio": 2.27,
+        "angle_deg": -45.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 168.4,
+        "rotated_area_px2": 99.0,
+        "inflation_ratio": 1.7,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 178.5,
+        "rotated_area_px2": 45.0,
+        "inflation_ratio": 3.97,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 275.4,
+        "rotated_area_px2": 118.0,
+        "inflation_ratio": 2.33,
+        "angle_deg": -56.3,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 266.3,
+        "rotated_area_px2": 90.0,
+        "inflation_ratio": 2.96,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 78.1,
+        "rotated_area_px2": 25.0,
+        "inflation_ratio": 3.12,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 173.5,
+        "rotated_area_px2": 30.0,
+        "inflation_ratio": 5.78,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 278.2,
+        "rotated_area_px2": 90.0,
+        "inflation_ratio": 3.09,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 188.4,
+        "rotated_area_px2": 135.0,
+        "inflation_ratio": 1.4,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      },
+      {
+        "axis_area_px2": 280.4,
+        "rotated_area_px2": 266.0,
+        "inflation_ratio": 1.05,
+        "angle_deg": -90.0,
+        "fallback_used": false
+      }
+    ]
+  }
+]

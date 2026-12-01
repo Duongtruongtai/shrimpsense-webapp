@@ -220,15 +220,18 @@ def _near_any_seam(coord, seam_coords, margin):
 
 
 # Nguong hinh thai hoc (morphological constraint) suy ra TU DU LIEU: p99.5
-# cua dien tich va ty le khung-rong (aspect ratio) tinh tren 168.708 nhan
-# that trong Dataset/*/labels (xem scripts/compute_size_thresholds.py).
+# cua dien tich va ty le khung-rong (aspect ratio) tinh CHI TREN TAP TRAIN
+# (147.567 nhan trong Dataset/train/labels; KHONG dung nhan valid/test) -
+# xem research/scripts/compute_morph_thresholds.py va research/outputs/benchmark/morph_thresholds.json.
+# Nhan da giac: dien tich = Shoelace, AR tinh tren khung bao cua da giac.
 # Dien tich chuan hoa theo patch TRAIN_PATCH_SIZE x TRAIN_PATCH_SIZE (640).
+# (Ban truoc dung 0.007402 / 3.247 tinh tren ca train+valid+test.)
 # Muc dich: tu choi mot phep gop hinh hoc neu khung bao KET QUA lon/dai
 # hon han bat ky ca the don le thuc te nao tung quan sat duoc trong tap
 # nhan - dau hieu cho thay day la 2 ca the THAT SU khac nhau bi gop nham,
 # chu khong phai 2 manh cua CUNG mot ca the bi cat doi.
-_AREA_NORM_P995 = 0.007402
-_ASPECT_RATIO_P995 = 3.247
+_AREA_NORM_P995 = 0.007334
+_ASPECT_RATIO_P995 = 3.238
 DEFAULT_MAX_MERGED_AREA_PX2 = _AREA_NORM_P995 * TRAIN_PATCH_SIZE * TRAIN_PATCH_SIZE
 DEFAULT_MAX_MERGED_ASPECT_RATIO = _ASPECT_RATIO_P995
 
@@ -274,7 +277,7 @@ def geometric_adjacency_merge(
          tile cu the).
       2) Rang buoc hinh thai hoc (morphological constraint): SAU khi hop
          nhat mot cap/chum, kiem tra dien tich va ty le khung-rong cua
-         khung bao hop so voi nguong p99.5 suy ra tu 168.708 nhan that
+         khung bao hop so voi nguong p99.5 suy ra tu 147.567 nhan that tap train
          (DEFAULT_MAX_MERGED_AREA_PX2 / DEFAULT_MAX_MERGED_ASPECT_RATIO).
          Neu vuot nguong, TU CHOI phep gop va giu nguyen 2 box rieng biet.
 

@@ -1,0 +1,147 @@
+{
+  "grid": 2,
+  "num_canvases": 10,
+  "seed": 42,
+  "thresholds": {
+    "all_splits": [
+      0.007402,
+      3.247
+    ],
+    "train_only": [
+      0.007334,
+      3.238
+    ]
+  },
+  "ga_all_splits": {
+    "MAE": 6.5,
+    "RMSE": 10.849,
+    "MAPE_percent": 4.909,
+    "coverage_recall_proxy_percent": 99.76
+  },
+  "ga_train_only": {
+    "MAE": 6.5,
+    "RMSE": 10.849,
+    "MAPE_percent": 4.909,
+    "coverage_recall_proxy_percent": 99.76
+  },
+  "global_no_constr": {
+    "MAE": 17.8,
+    "RMSE": 21.977,
+    "MAPE_percent": 10.428,
+    "coverage_recall_proxy_percent": 90.583
+  },
+  "global_morph": {
+    "MAE": 13.4,
+    "RMSE": 17.024,
+    "MAPE_percent": 7.663,
+    "coverage_recall_proxy_percent": 93.461
+  },
+  "seam_no_morph": {
+    "MAE": 7.7,
+    "RMSE": 11.528,
+    "MAPE_percent": 5.692,
+    "coverage_recall_proxy_percent": 98.716
+  },
+  "per_canvas": [
+    {
+      "canvas_id": 0,
+      "gt": 39,
+      "raw_detections": 83,
+      "ga_all_splits": 41,
+      "ga_train_only": 41,
+      "global_no_constr": 36,
+      "global_morph": 36,
+      "seam_no_morph": 41
+    },
+    {
+      "canvas_id": 1,
+      "gt": 292,
+      "raw_detections": 801,
+      "ga_all_splits": 285,
+      "ga_train_only": 285,
+      "global_no_constr": 253,
+      "global_morph": 262,
+      "seam_no_morph": 281
+    },
+    {
+      "canvas_id": 2,
+      "gt": 131,
+      "raw_detections": 377,
+      "ga_all_splits": 131,
+      "ga_train_only": 131,
+      "global_no_constr": 104,
+      "global_morph": 116,
+      "seam_no_morph": 120
+    },
+    {
+      "canvas_id": 3,
+      "gt": 118,
+      "raw_detections": 247,
+      "ga_all_splits": 127,
+      "ga_train_only": 127,
+      "global_no_constr": 109,
+      "global_morph": 116,
+      "seam_no_morph": 126
+    },
+    {
+      "canvas_id": 4,
+      "gt": 149,
+      "raw_detections": 345,
+      "ga_all_splits": 149,
+      "ga_train_only": 149,
+      "global_no_constr": 131,
+      "global_morph": 134,
+      "seam_no_morph": 148
+    },
+    {
+      "canvas_id": 5,
+      "gt": 281,
+      "raw_detections": 628,
+      "ga_all_splits": 285,
+      "ga_train_only": 285,
+      "global_no_constr": 243,
+      "global_morph": 252,
+      "seam_no_morph": 283
+    },
+    {
+      "canvas_id": 6,
+      "gt": 95,
+      "raw_detections": 274,
+      "ga_all_splits": 102,
+      "ga_train_only": 102,
+      "global_no_constr": 89,
+      "global_morph": 93,
+      "seam_no_morph": 101
+    },
+    {
+      "canvas_id": 7,
+      "gt": 56,
+      "raw_detections": 91,
+      "ga_all_splits": 60,
+      "ga_train_only": 60,
+      "global_no_constr": 55,
+      "global_morph": 55,
+      "seam_no_morph": 60
+    },
+    {
+      "canvas_id": 8,
+      "gt": 170,
+      "raw_detections": 448,
+      "ga_all_splits": 171,
+      "ga_train_only": 171,
+      "global_no_constr": 151,
+      "global_morph": 153,
+      "seam_no_morph": 171
+    },
+    {
+      "canvas_id": 9,
+      "gt": 178,
+      "raw_detections": 514,
+      "ga_all_splits": 209,
+      "ga_train_only": 209,
+      "global_no_constr": 196,
+      "global_morph": 198,
+      "seam_no_morph": 209
+    }
+  ]
+}

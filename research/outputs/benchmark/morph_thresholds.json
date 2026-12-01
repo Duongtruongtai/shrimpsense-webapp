@@ -1,0 +1,15 @@
+{
+  "train": {
+    "num_labels": 147567,
+    "P99.5_area_norm": 0.007334,
+    "P99.5_area_px2_on_640": 3003.9,
+    "P99.5_aspect_ratio": 3.238
+  },
+  "train_valid_test": {
+    "num_labels": 168708,
+    "P99.5_area_norm": 0.007402,
+    "P99.5_area_px2_on_640": 3031.8,
+    "P99.5_aspect_ratio": 3.247
+  },
+  "used_in_code": "train"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "model": "YOLOv8n",
+    "format": "PyTorch FP32",
+    "size_mb": 5.98,
+    "latency_ms": 250.66
+  },
+  {
+    "model": "YOLOv8n",
+    "format": "ONNX FP32",
+    "size_mb": 5.88,
+    "latency_ms": 262.85
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "PyTorch FP32",
+    "size_mb": 5.24,
+    "latency_ms": 64.15
+  },
+  {
+    "model": "YOLOv11n",
+    "format": "ONNX FP32",
+    "size_mb": 10.11,
+    "latency_ms": 54.71
+  }
+]
