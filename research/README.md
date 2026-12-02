@@ -49,3 +49,20 @@ Các script tự tìm package `app` ở thư mục cha (gốc repo) nên chạy 
 | Chỉ seam ±128 px, không ràng buộc hình thái | 7,7 | 7,9 | 98,7% / 99,2% |
 
 Chi tiết theo từng canvas ở `ablation_{2x2,3x3}_fixed.json` và `ablation_revision_{2x2,3x3}.json`.
+
+## Xác thực trên 6 ảnh khay thật (chạy lại ngày 02/12/2026)
+
+Ảnh `data_tom/tray_photos_jpg/tray_01–05, tray_24` (ảnh chụp tại trạm, không đưa lên repo), đếm tay ghi ở
+`data_tom/dem_tay/dem_tay.csv`. Bộ ảnh này **thay cho** bộ 6 ảnh của Bảng 3 cũ (13/17/17/17/19/33), vì không còn
+xác định được bộ ảnh cũ. Chạy lại:
+
+```bash
+python scripts/real_tray_validation.py data_tom/tray_photos_jpg/tray_0{1,2,3,4,5}.jpg data_tom/tray_photos_jpg/tray_24.jpg
+python scripts/real_tray_metrics.py
+```
+
+Số đếm từng ảnh: `outputs/benchmark/real_tray_counts.json`; MAE/RMSE/MAPE (n = 6 và n = 5, bỏ tray_24):
+`outputs/benchmark/real_tray_metrics.json`.
+
+Điều kiện đường cắt của Geometric-Adjacency: **điểm giữa khe hở** giữa hai khung nằm trong ±128 px quanh một
+đường cắt mảnh (`_near_any_seam(gap_mid, …)` trong `app/core_pipeline.py`), không phải hai tâm khung.

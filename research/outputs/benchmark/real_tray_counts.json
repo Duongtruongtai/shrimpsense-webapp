@@ -1,0 +1,542 @@
+[
+  {
+    "image": "data_tom/tray_photos_jpg/tray_01.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 72,
+    "baseline": 17,
+    "hard_nms": 44,
+    "soft_nms": 44,
+    "wbf": 44,
+    "geom_old_all_splits": 40,
+    "geom_new_train_only": 40
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_02.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 71,
+    "baseline": 23,
+    "hard_nms": 51,
+    "soft_nms": 49,
+    "wbf": 52,
+    "geom_old_all_splits": 42,
+    "geom_new_train_only": 42
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_03.jpg",
+    "size": [
+      4032,
+      3024
+    ],
+    "tiles": 48,
+    "raw": 101,
+    "baseline": 12,
+    "hard_nms": 66,
+    "soft_nms": 66,
+    "wbf": 67,
+    "geom_old_all_splits": 61,
+    "geom_new_train_only": 62
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_04.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 65,
+    "baseline": 19,
+    "hard_nms": 45,
+    "soft_nms": 45,
+    "wbf": 45,
+    "geom_old_all_splits": 40,
+    "geom_new_train_only": 40
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_05.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 88,
+    "baseline": 19,
+    "hard_nms": 63,
+    "soft_nms": 62,
+    "wbf": 64,
+    "geom_old_all_splits": 50,
+    "geom_new_train_only": 50
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_06.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 353,
+    "baseline": 53,
+    "hard_nms": 220,
+    "soft_nms": 218,
+    "wbf": 221,
+    "geom_old_all_splits": 193,
+    "geom_new_train_only": 193
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_07.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 318,
+    "baseline": 54,
+    "hard_nms": 202,
+    "soft_nms": 205,
+    "wbf": 202,
+    "geom_old_all_splits": 186,
+    "geom_new_train_only": 186
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_08.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 313,
+    "baseline": 51,
+    "hard_nms": 205,
+    "soft_nms": 205,
+    "wbf": 207,
+    "geom_old_all_splits": 180,
+    "geom_new_train_only": 180
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_09.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 242,
+    "baseline": 48,
+    "hard_nms": 149,
+    "soft_nms": 151,
+    "wbf": 151,
+    "geom_old_all_splits": 126,
+    "geom_new_train_only": 126
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_10.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 218,
+    "baseline": 67,
+    "hard_nms": 137,
+    "soft_nms": 136,
+    "wbf": 139,
+    "geom_old_all_splits": 114,
+    "geom_new_train_only": 114
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_11.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 246,
+    "baseline": 69,
+    "hard_nms": 154,
+    "soft_nms": 153,
+    "wbf": 156,
+    "geom_old_all_splits": 137,
+    "geom_new_train_only": 137
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_12.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 165,
+    "baseline": 28,
+    "hard_nms": 99,
+    "soft_nms": 99,
+    "wbf": 100,
+    "geom_old_all_splits": 86,
+    "geom_new_train_only": 86
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_13.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 239,
+    "baseline": 37,
+    "hard_nms": 151,
+    "soft_nms": 151,
+    "wbf": 151,
+    "geom_old_all_splits": 138,
+    "geom_new_train_only": 138
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_14.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 179,
+    "baseline": 45,
+    "hard_nms": 121,
+    "soft_nms": 123,
+    "wbf": 121,
+    "geom_old_all_splits": 116,
+    "geom_new_train_only": 116
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_15.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 155,
+    "baseline": 28,
+    "hard_nms": 116,
+    "soft_nms": 116,
+    "wbf": 116,
+    "geom_old_all_splits": 110,
+    "geom_new_train_only": 110
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_16.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 224,
+    "baseline": 48,
+    "hard_nms": 158,
+    "soft_nms": 160,
+    "wbf": 160,
+    "geom_old_all_splits": 137,
+    "geom_new_train_only": 138
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_17.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 180,
+    "baseline": 52,
+    "hard_nms": 130,
+    "soft_nms": 130,
+    "wbf": 130,
+    "geom_old_all_splits": 121,
+    "geom_new_train_only": 121
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_18.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 173,
+    "baseline": 49,
+    "hard_nms": 130,
+    "soft_nms": 127,
+    "wbf": 132,
+    "geom_old_all_splits": 122,
+    "geom_new_train_only": 122
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_19.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 69,
+    "baseline": 44,
+    "hard_nms": 47,
+    "soft_nms": 46,
+    "wbf": 48,
+    "geom_old_all_splits": 46,
+    "geom_new_train_only": 46
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_20.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 93,
+    "baseline": 30,
+    "hard_nms": 65,
+    "soft_nms": 65,
+    "wbf": 65,
+    "geom_old_all_splits": 61,
+    "geom_new_train_only": 62
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_21.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 278,
+    "baseline": 27,
+    "hard_nms": 185,
+    "soft_nms": 186,
+    "wbf": 186,
+    "geom_old_all_splits": 175,
+    "geom_new_train_only": 175
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_22.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 0,
+    "baseline": 12,
+    "hard_nms": 0,
+    "soft_nms": 0,
+    "wbf": 0,
+    "geom_old_all_splits": 0,
+    "geom_new_train_only": 0
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_23.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 100,
+    "baseline": 28,
+    "hard_nms": 62,
+    "soft_nms": 57,
+    "wbf": 62,
+    "geom_old_all_splits": 58,
+    "geom_new_train_only": 58
+  },
+  {
+    "image": "data_tom/tray_photos_jpg/tray_24.jpg",
+    "size": [
+      3024,
+      4032
+    ],
+    "tiles": 48,
+    "raw": 66,
+    "baseline": 31,
+    "hard_nms": 47,
+    "soft_nms": 47,
+    "wbf": 47,
+    "geom_old_all_splits": 46,
+    "geom_new_train_only": 46
+  },
+  {
+    "image": "calibration/1791978476066_838388910082953900_5870091278341119096_f62d31e94449571daa11185bd1493677.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 5,
+    "baseline": 0,
+    "hard_nms": 3,
+    "soft_nms": 3,
+    "wbf": 3,
+    "geom_old_all_splits": 3,
+    "geom_new_train_only": 3
+  },
+  {
+    "image": "calibration/1791978476077_838388910082953900_5870091278341119096_dcb7da8b6065433311c7f3d8b06c304c.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 4,
+    "baseline": 0,
+    "hard_nms": 3,
+    "soft_nms": 3,
+    "wbf": 3,
+    "geom_old_all_splits": 3,
+    "geom_new_train_only": 3
+  },
+  {
+    "image": "calibration/1791978476086_838388910082953900_5870091278341119096_b4fe4ab446ce2b556c905d0f2b4cac31.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 2,
+    "baseline": 0,
+    "hard_nms": 1,
+    "soft_nms": 1,
+    "wbf": 1,
+    "geom_old_all_splits": 1,
+    "geom_new_train_only": 1
+  },
+  {
+    "image": "calibration/1791978476094_838388910082953900_5870091278341119096_900870c7d43ea1f5f0681e50f888a60f.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 3,
+    "baseline": 0,
+    "hard_nms": 2,
+    "soft_nms": 2,
+    "wbf": 2,
+    "geom_old_all_splits": 2,
+    "geom_new_train_only": 2
+  },
+  {
+    "image": "calibration/1792124429188_2803396435547486953_2803396435547486953_45b520b7bd1dae91cffe812d5c348fc5.jpg",
+    "size": [
+      946,
+      2048
+    ],
+    "tiles": 8,
+    "raw": 872,
+    "baseline": 10,
+    "hard_nms": 573,
+    "soft_nms": 572,
+    "wbf": 576,
+    "geom_old_all_splits": 434,
+    "geom_new_train_only": 434
+  },
+  {
+    "image": "data_tom/tom_mat_do_day/1792310970560_2326017435290524745_2326017435290524745_6ea0df99208913d178211260cc25d3ab.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 1765,
+    "baseline": 37,
+    "hard_nms": 1041,
+    "soft_nms": 1035,
+    "wbf": 1049,
+    "geom_old_all_splits": 772,
+    "geom_new_train_only": 772
+  },
+  {
+    "image": "data_tom/tom_mat_do_day/1792310998409_2326017435290524745_2326017435290524745_a6be9d5f2b31825893fd69f67545b29a.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 1781,
+    "baseline": 362,
+    "hard_nms": 937,
+    "soft_nms": 941,
+    "wbf": 950,
+    "geom_old_all_splits": 632,
+    "geom_new_train_only": 632
+  },
+  {
+    "image": "data_tom/tom_mat_do_day/1792311168786_2326017435290524745_2326017435290524745_404a84679c05c6dad846f7a63a3f935a.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 3012,
+    "baseline": 366,
+    "hard_nms": 1594,
+    "soft_nms": 1567,
+    "wbf": 1614,
+    "geom_old_all_splits": 1054,
+    "geom_new_train_only": 1054
+  },
+  {
+    "image": "data_tom/tom_mat_do_day/1792311168947_2326017435290524745_2326017435290524745_f413387ab040d1503b63537c1093d6d4.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 2765,
+    "baseline": 131,
+    "hard_nms": 1521,
+    "soft_nms": 1507,
+    "wbf": 1537,
+    "geom_old_all_splits": 1088,
+    "geom_new_train_only": 1088
+  },
+  {
+    "image": "Tom_Test/1000 (2).jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 3012,
+    "baseline": 366,
+    "hard_nms": 1594,
+    "soft_nms": 1567,
+    "wbf": 1614,
+    "geom_old_all_splits": 1054,
+    "geom_new_train_only": 1054
+  },
+  {
+    "image": "Tom_Test/1000.jpg",
+    "size": [
+      1920,
+      2560
+    ],
+    "tiles": 20,
+    "raw": 2765,
+    "baseline": 131,
+    "hard_nms": 1521,
+    "soft_nms": 1507,
+    "wbf": 1537,
+    "geom_old_all_splits": 1088,
+    "geom_new_train_only": 1088
+  },
+  {
+    "image": "Tom_Test/images.jpg",
+    "size": [
+      692,
+      443
+    ],
+    "tiles": 2,
+    "raw": 4,
+    "baseline": 1,
+    "hard_nms": 3,
+    "soft_nms": 3,
+    "wbf": 3,
+    "geom_old_all_splits": 3,
+    "geom_new_train_only": 3
+  }
+]

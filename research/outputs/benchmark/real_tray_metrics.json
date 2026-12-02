@@ -1,0 +1,128 @@
+{
+  "images": [
+    {
+      "image": "data_tom/tray_photos_jpg/tray_01.jpg",
+      "gt": 17,
+      "baseline": 17,
+      "hard_nms": 44,
+      "soft_nms": 44,
+      "wbf": 44,
+      "geom_old_all_splits": 40,
+      "geom_new_train_only": 40
+    },
+    {
+      "image": "data_tom/tray_photos_jpg/tray_02.jpg",
+      "gt": 20,
+      "baseline": 23,
+      "hard_nms": 51,
+      "soft_nms": 49,
+      "wbf": 52,
+      "geom_old_all_splits": 42,
+      "geom_new_train_only": 42
+    },
+    {
+      "image": "data_tom/tray_photos_jpg/tray_03.jpg",
+      "gt": 19,
+      "baseline": 12,
+      "hard_nms": 66,
+      "soft_nms": 66,
+      "wbf": 67,
+      "geom_old_all_splits": 61,
+      "geom_new_train_only": 62
+    },
+    {
+      "image": "data_tom/tray_photos_jpg/tray_04.jpg",
+      "gt": 19,
+      "baseline": 19,
+      "hard_nms": 45,
+      "soft_nms": 45,
+      "wbf": 45,
+      "geom_old_all_splits": 40,
+      "geom_new_train_only": 40
+    },
+    {
+      "image": "data_tom/tray_photos_jpg/tray_05.jpg",
+      "gt": 19,
+      "baseline": 19,
+      "hard_nms": 63,
+      "soft_nms": 62,
+      "wbf": 64,
+      "geom_old_all_splits": 50,
+      "geom_new_train_only": 50
+    },
+    {
+      "image": "data_tom/tray_photos_jpg/tray_24.jpg",
+      "gt": 19,
+      "baseline": 31,
+      "hard_nms": 47,
+      "soft_nms": 47,
+      "wbf": 47,
+      "geom_old_all_splits": 46,
+      "geom_new_train_only": 46
+    }
+  ],
+  "n6": {
+    "baseline": {
+      "MAE": 3.67,
+      "RMSE": 5.8,
+      "MAPE_percent": 19.2
+    },
+    "hard_nms": {
+      "MAE": 33.83,
+      "RMSE": 34.87,
+      "MAPE_percent": 179.5
+    },
+    "soft_nms": {
+      "MAE": 33.33,
+      "RMSE": 34.37,
+      "MAPE_percent": 177.0
+    },
+    "wbf": {
+      "MAE": 34.33,
+      "RMSE": 35.45,
+      "MAPE_percent": 182.1
+    },
+    "geom_old_all_splits": {
+      "MAE": 27.67,
+      "RMSE": 28.6,
+      "MAPE_percent": 147.0
+    },
+    "geom_new_train_only": {
+      "MAE": 27.83,
+      "RMSE": 28.85,
+      "MAPE_percent": 147.9
+    }
+  },
+  "n5": {
+    "baseline": {
+      "MAE": 2.0,
+      "RMSE": 3.41,
+      "MAPE_percent": 10.4
+    },
+    "hard_nms": {
+      "MAE": 35.0,
+      "RMSE": 36.09,
+      "MAPE_percent": 185.9
+    },
+    "soft_nms": {
+      "MAE": 34.4,
+      "RMSE": 35.51,
+      "MAPE_percent": 182.9
+    },
+    "wbf": {
+      "MAE": 35.6,
+      "RMSE": 36.76,
+      "MAPE_percent": 189.0
+    },
+    "geom_old_all_splits": {
+      "MAE": 27.8,
+      "RMSE": 28.91,
+      "MAPE_percent": 148.0
+    },
+    "geom_new_train_only": {
+      "MAE": 28.0,
+      "RMSE": 29.2,
+      "MAPE_percent": 149.1
+    }
+  }
+}
