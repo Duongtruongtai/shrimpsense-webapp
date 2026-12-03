@@ -10,6 +10,12 @@ pinned: false
 
 # ShrimpSense — Quản lý hồ giống & đếm tôm giống bằng AI (PWA cho iPhone)
 
+## Phần nghiên cứu
+
+Mã nguồn thực nghiệm, tham số và file kết quả của bài báo **"ShrimpSense: Pipeline Edge AI đếm và đo
+kích thước tôm giống bất biến góc xoay tại trạm chụp biên"** (Tạp chí Khoa học Lạc Hồng) nằm trong thư mục
+[`research/`](research/README.md). Xem [`research/README.md`](research/README.md).
+
 > **Deploy trên Hugging Face Spaces (khuyến nghị thay cho Render free):**
 > Render free chỉ có 512MB RAM, không đủ cho PyTorch + Ultralytics YOLO khi
 > suy luận ảnh thật — server bị kill (OOM) và trả lỗi 502 mỗi khi nhận
@@ -55,9 +61,9 @@ NMS trước, sau đó chỉ gộp các khung bao (i) nằm trong dải ±128px 
 một đường biên cắt mảnh thật sự (seam-restricted, không áp dụng toàn
 cục) và (ii) tạo ra khung bao hợp có diện tích/tỷ lệ khung-rộng còn nằm
 trong phân bố kích thước tôm giống thật (morphological constraint, suy
-từ 168.708 nhãn huấn luyện) — PHI IoU, dựa trên khoảng cách khe hở và độ
+từ 147.567 nhãn tập train) — PHI IoU, dựa trên khoảng cách khe hở và độ
 liền kề hình học. Kết quả thực nghiệm lại trên đúng bộ ablation (canvas
-mosaic 2×2/3×3): MAE giảm còn 6,5/10,9 (so với đường cơ sở 12,8/26,8 và
+mosaic 2×2/3×3): MAE giảm còn 6,5/11,0 (so với đường cơ sở 12,8/26,8 và
 so với 23,6–51,2 của mọi biến thể dựa trên IoU), recall ~99,6–99,8%. Nhờ
 đó `core_pipeline.run_tiled_detection()` không còn cần so sánh số lượng
 giữa hai chiến lược nữa — cắt mảnh được dùng trực tiếp cho mọi ảnh lớn

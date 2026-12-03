@@ -64,5 +64,10 @@ python scripts/real_tray_metrics.py
 Số đếm từng ảnh: `outputs/benchmark/real_tray_counts.json`; MAE/RMSE/MAPE (n = 6 và n = 5, bỏ tray_24):
 `outputs/benchmark/real_tray_metrics.json`.
 
+> **Lưu ý về phép thử n = 5:** bài báo chỉ báo cáo kết quả **n = 6**. Phép thử n = 5 (bỏ tray_24) đã bị
+> bỏ khỏi bài, vì tiêu chí loại ảnh được đặt ra sau khi đã có kết quả. Số liệu n = 5 vẫn được giữ trong
+> `real_tray_metrics.json`, cột `loai_khi_n5` của `dem_tay.csv` và `scripts/real_tray_metrics.py` chỉ để
+> lưu vết, không dùng trong bài.
+
 Điều kiện đường cắt của Geometric-Adjacency: **điểm giữa khe hở** giữa hai khung nằm trong ±128 px quanh một
 đường cắt mảnh (`_near_any_seam(gap_mid, …)` trong `app/core_pipeline.py`), không phải hai tâm khung.

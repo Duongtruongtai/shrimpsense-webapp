@@ -3,6 +3,8 @@ Tinh MAE / RMSE / MAPE tren anh khay that tu so dem tay (data_tom/dem_tay/dem_ta
 va so dem may (outputs/benchmark/real_tray_counts.json, sinh boi real_tray_validation.py).
 
 dem_tay.csv: image,so_dem_tay,loai_khi_n5,ghi_chu   (loai_khi_n5 = 1 cho anh bo ra khi tinh n=5)
+LUU Y: bai bao chi bao cao n=6. Phep thu n=5 da bi bo vi tieu chi loai anh
+duoc dat SAU khi co ket qua; phan tinh n=5 giu lai chi de luu vet.
 Chay: python scripts/real_tray_metrics.py
 Luu: outputs/benchmark/real_tray_metrics.json va in bang Markdown.
 """
